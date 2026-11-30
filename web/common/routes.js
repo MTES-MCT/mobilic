@@ -610,7 +610,8 @@ export function getBadgeRoutes(adminStore) {
       path: "/admin/activities",
       badge: {
         badgeContent: pendingValidationCount,
-        color: "error"
+        color: "toValidate",
+        tooltip: "Missions à valider"
       }
     }
   ];
