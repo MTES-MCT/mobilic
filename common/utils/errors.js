@@ -240,6 +240,8 @@ export function defaultFormatGraphQLApiError(graphQLError, store) {
         };
       case CONTROL_WITH_SAME_CONTROL_TIME_ERROR_CODE:
         return "Un contrôle a déjà été enregistré à la même heure.";
+      case "NO_COMPANY_ADMIN_FOR_CONTROL_BULLETIN":
+        return "Aucun gestionnaire Mobilic n'est rattaché à l'entreprise de ce bulletin. Vérifiez le SIREN saisi sur le bulletin.";
       default:
         return null;
     }
