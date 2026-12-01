@@ -187,35 +187,6 @@ function InternalAdmin() {
     if (adminStore.companyId) loadDataCompanyEssentials();
   }, [adminStore.companyId]);
 
-
-  React.useEffect(() => {
-    const { userId, companyId, employments } = adminStore;
-    if (!userId || !companyId || !employments || employments.length === 0) {
-      return;
-    }
-    const employment = employments.find(
-      (employment) =>
-        employment.companyId === companyId && employment.user?.id === userId
-    );
-    if (!employment) {
-      return;
-    }
-    const { shouldSeeCertificateInfo, shouldForceNbWorkerInfo, id } =
-      employment;
-    adminStore.dispatch({
-      type: ADMIN_ACTIONS.updateShouldSeeCertificateInfo,
-      payload: { shouldSeeCertificateInfo }
-    });
-    adminStore.dispatch({
-      type: ADMIN_ACTIONS.updateShouldForceNbWorkerInfo,
-      payload: { shouldForceNbWorkerInfo }
-    });
-    adminStore.dispatch({
-      type: ADMIN_ACTIONS.updateEmploymentId,
-      payload: { employmentId: id }
-    });
-  }, [adminStore.userId, adminStore.companyId, adminStore.employments]);
-
   React.useEffect(() => {
     if (adminStore.areEmploymentsLoaded && adminStore.areTeamsLoaded) {
       adminStore.dispatch({

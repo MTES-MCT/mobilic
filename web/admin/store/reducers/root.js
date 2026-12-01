@@ -19,9 +19,6 @@ import {
   updateCompanyIdReducer,
   updateCompanyNameAndPhoneNumberReducer,
   updateCompanyNbWorkerSnoozeReducer,
-  updateEmploymentIdReducer,
-  updateShouldSeeCertificateInfoReducer,
-  updateShouldForceNbWorkerInfoReducer,
   updatePendingValidationsCountReducer
 } from "./sync";
 import {
@@ -63,9 +60,6 @@ export const ADMIN_ACTIONS = {
   updateCompanyTeams: updateCompanyTeamsReducer,
   updateCompaniesList: updateCompaniesListReducer,
   updateCompanyId: updateCompanyIdReducer,
-  updateShouldSeeCertificateInfo: updateShouldSeeCertificateInfoReducer,
-  updateShouldForceNbWorkerInfo: updateShouldForceNbWorkerInfoReducer,
-  updateEmploymentId: updateEmploymentIdReducer,
   updateActivitiesFilters: updateActivitiesFiltersReducer,
   updateValidationsFilters: updateValidationsFiltersReducer,
   updateTeams: updateTeamsReducer,
