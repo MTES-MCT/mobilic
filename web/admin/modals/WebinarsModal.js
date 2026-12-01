@@ -1,12 +1,10 @@
 import React from "react";
 import Modal from "../../common/Modal";
 import { WebinarList } from "../../landing/components/WebinarList";
+import { useWebinars } from "../../landing/useWebinars";
 
 export default function WebinarsModal({ open, handleClose, handleSubmit }) {
-  const [
-    cantDisplayWebinarsBecauseNoneOrError,
-    setCantDisplayWebinarsBecauseNoneOrError
-  ] = React.useState();
+  const { webinars } = useWebinars();
 
   return (
     <Modal
@@ -18,13 +16,7 @@ export default function WebinarsModal({ open, handleClose, handleSubmit }) {
           Inscrivez-vous à l’un de nos webinaires pour assister à une
           démonstration de l’usage de Mobilic et obtenir toutes les réponses à
           vos questions :
-          {!cantDisplayWebinarsBecauseNoneOrError && (
-            <WebinarList
-              setCantDisplayWebinarsBecauseNoneOrError={
-                setCantDisplayWebinarsBecauseNoneOrError
-              }
-            />
-          )}
+          <WebinarList webinars={webinars} />
         </>
       }
     />

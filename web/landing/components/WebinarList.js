@@ -8,12 +8,10 @@ import {
   SHORT_DAYS,
   SHORT_MONTHS
 } from "common/utils/time";
-import Skeleton from "@mui/material/Skeleton";
 import List from "@mui/material/List";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 
 import { makeStyles } from "@mui/styles";
-import { useWebinars } from "../useWebinars";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import { fr } from "@codegouvfr/react-dsfr";
@@ -58,19 +56,14 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-export const WebinarList = ({ setCantDisplayWebinarsBecauseNoneOrError }) => {
+export const WebinarList = ({ webinars }) => {
   const classes = useStyles();
 
-  const [webinars, webinarsLoaded] = useWebinars(
-    setCantDisplayWebinarsBecauseNoneOrError
-  );
-
-  if (webinars.length === 0 && webinarsLoaded) return null;
+  if (!webinars || webinars.length === 0) return null;
 
   return (
     <List>
-      {webinars.length > 0
-        ? webinars.slice(0, 10).map((webinar, index) => {
+      {webinars.slice(0, 10).map((webinar, index) => {
             const webinarDate = new Date(webinar.time * 1000);
             return (
               <ListItem key={index} target="_blank" sx={{ paddingX: 0 }}>
@@ -127,15 +120,7 @@ export const WebinarList = ({ setCantDisplayWebinarsBecauseNoneOrError }) => {
                 </ButtonBase>
               </ListItem>
             );
-          })
-        : [
-            <ListItem key={-1}>
-              <Skeleton variant="rectangular" width="100%" height={100} />
-            </ListItem>,
-            <ListItem key={-2}>
-              <Skeleton variant="rectangular" width="100%" height={100} />
-            </ListItem>
-          ]}
+          })}
     </List>
   );
 };

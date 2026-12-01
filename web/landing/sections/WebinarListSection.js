@@ -4,14 +4,12 @@ import { WebinarList } from "../components/WebinarList";
 import { OuterContainer } from "../components/OuterContainer";
 import { InnerContainer } from "../components/InnerContainer";
 import { Stack } from "@mui/material";
+import { useWebinars } from "../useWebinars";
 
 export function WebinarListSection() {
-  const [
-    cantDisplayWebinarsBecauseNoneOrError,
-    setCantDisplayWebinarsBecauseNoneOrError,
-  ] = React.useState();
+  const { webinars, hasWebinars } = useWebinars();
 
-  if (cantDisplayWebinarsBecauseNoneOrError) return null;
+  if (!hasWebinars) return null;
 
   return (
     <OuterContainer id="webinaires" style={{ scrollMarginTop: "100px" }}>
@@ -25,11 +23,7 @@ export function WebinarListSection() {
             démonstration de l’usage de Mobilic et obtenir toutes les réponses à
             vos questions :
           </Typography>
-          <WebinarList
-            setCantDisplayWebinarsBecauseNoneOrError={
-              setCantDisplayWebinarsBecauseNoneOrError
-            }
-          />
+          <WebinarList webinars={webinars} />
         </Stack>
       </InnerContainer>
     </OuterContainer>
