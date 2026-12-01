@@ -1,6 +1,7 @@
 import Badge from "@mui/material/Badge";
 import React from "react";
 import { makeStyles } from "@mui/styles";
+import { fr } from "@codegouvfr/react-dsfr";
 
 const useStyles = makeStyles(theme => ({
   customBadge: {
@@ -8,18 +9,30 @@ const useStyles = makeStyles(theme => ({
   },
   success: {
     backgroundColor: theme.palette.success.main
+  },
+  toValidate: {
+    color: fr.colors.decisions.background.flat.yellowTournesol.default,
+    backgroundColor:
+      fr.colors.decisions.background.contrast.yellowTournesol.default,
+    fontWeight: "bold"
   }
 }));
-export function TextWithBadge({ children, ...props }) {
+
+const CUSTOM_COLORS = ["success", "toValidate"];
+
+export function TextWithBadge({ children, tooltip, ...props }) {
   const classes = useStyles();
+  const customColorClass = CUSTOM_COLORS.includes(props.color)
+    ? classes[props.color]
+    : "";
 
   return (
     <Badge
       {...props}
+      color={props.color === "toValidate" ? "default" : props.color}
+      title={tooltip}
       classes={{
-        badge: `${classes.customBadge} ${
-          props.color === "success" ? classes.success : ""
-        }`
+        badge: `${classes.customBadge} ${customColorClass}`
       }}
     >
       {children}
