@@ -26,38 +26,23 @@ const fetchWebinars = api => {
   return webinarsPromise;
 };
 
-export const webinarsEnabled = () => !!process.env.REACT_APP_FETCH_WEBINARS;
+const webinarsEnabled = () => !!process.env.REACT_APP_FETCH_WEBINARS;
 
-/**
- * Returns the upcoming webinars.
- * `hasWebinars` is only true once webinars are loaded and the list is not
- * empty, so callers can hide webinar-related blocks while loading, on error,
- * or when no webinar is scheduled.
- */
 export const useWebinars = () => {
   const api = useApi();
 
   const [webinars, setWebinars] = React.useState(cachedWebinars ?? []);
-  const [webinarsLoaded, setWebinarsLoaded] = React.useState(
-    !webinarsEnabled() || cachedWebinars !== null
-  );
 
   React.useEffect(() => {
     if (!webinarsEnabled()) return;
     let cancelled = false;
     fetchWebinars(api).then(newWebinars => {
-      if (cancelled) return;
-      setWebinars(newWebinars);
-      setWebinarsLoaded(true);
+      if (!cancelled) setWebinars(newWebinars);
     });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  return {
-    webinars,
-    webinarsLoaded,
-    hasWebinars: webinarsLoaded && webinars.length > 0
-  };
+  return { webinars, hasWebinars: webinars.length > 0 };
 };
