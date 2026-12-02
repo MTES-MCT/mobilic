@@ -33,13 +33,13 @@ const useStyles = makeStyles(theme => ({
     fontWeight: 500,
     fontSize: "0.625rem",
     textTransform: "uppercase",
-    lineHeight: 1,
+    lineHeight: 1
   },
   webinarDate: {
     fontSize: "2rem",
     lineHeight: 1,
     fontWeight: "bold",
-    color: fr.colors.decisions.background.flat.blueFrance.default,
+    color: fr.colors.decisions.background.flat.blueFrance.default
   },
   webinarTime: {
     fontWeight: "bold"
@@ -64,63 +64,60 @@ export const WebinarList = ({ webinars }) => {
   return (
     <List>
       {webinars.slice(0, 10).map((webinar, index) => {
-            const webinarDate = new Date(webinar.time * 1000);
-            return (
-              <ListItem key={index} target="_blank" sx={{ paddingX: 0 }}>
-                <ButtonBase
-                  className={classes.webinarButton}
-                  href={webinar.link}
-                  target="_blank"
+        const webinarDate = new Date(webinar.time * 1000);
+        return (
+          <ListItem key={index} target="_blank" sx={{ paddingX: 0 }}>
+            <ButtonBase
+              className={classes.webinarButton}
+              href={webinar.link}
+              target="_blank"
+            >
+              <Box className={classes.webinarCard}>
+                <Stack
+                  direction={{ xs: "column", md: "row" }}
+                  justifyContent="space-between"
+                  alignItems={{ xs: "flex-start", md: "center" }}
+                  columnGap={2}
+                  rowGap={2}
                 >
-                  <Box className={classes.webinarCard}>
+                  <Stack direction="row" alignItems="center" columnGap={3}>
+                    <Stack
+                      direction="column"
+                      alignItems="center"
+                      minWidth="50px"
+                    >
+                      <Typography className={classes.webinarDateDay}>
+                        {SHORT_DAYS[webinarDate.getDay()]}
+                      </Typography>
+                      <Typography className={classes.webinarDate}>
+                        {addZero(webinarDate.getDate())}
+                      </Typography>
+                      <Typography className={classes.webinarDateMonth}>
+                        {SHORT_MONTHS[webinarDate.getMonth()]}{" "}
+                        {webinarDate.getFullYear()}
+                      </Typography>
+                    </Stack>
                     <Stack
                       direction={{ xs: "column", md: "row" }}
-                      justifyContent="space-between"
-                      alignItems={{ xs: "flex-start", md: "center" }}
                       columnGap={2}
-                      rowGap={2}
                     >
-                      <Stack direction="row" alignItems="center" columnGap={3}>
-                        <Stack
-                          direction="column"
-                          alignItems="center"
-                          minWidth="50px"
-                        >
-                          <Typography className={classes.webinarDateDay}>
-                            {SHORT_DAYS[webinarDate.getDay()]}
-                          </Typography>
-                          <Typography className={classes.webinarDate}>
-                            {addZero(webinarDate.getDate())}
-                          </Typography>
-                          <Typography className={classes.webinarDateMonth}>
-                            {SHORT_MONTHS[webinarDate.getMonth()]}{" "}
-                            {webinarDate.getFullYear()}
-                          </Typography>
-                        </Stack>
-                        <Stack
-                          direction={{ xs: "column", md: "row" }}
-                          columnGap={2}
-                        >
-                        <Typography className={classes.webinarTime}>
-                          {formatTimeOfDay(webinar.time)}
-                        </Typography>
-                          <Typography
-                            className={classes.webinarTitle}
-                            flexGrow={1}
-                          >
-                            {webinar.title}
-                          </Typography>
-                        </Stack>
-                      </Stack>
-                      <Button priority="secondary" size="medium">
-                        M'inscrire
-                      </Button>
+                      <Typography className={classes.webinarTime}>
+                        {formatTimeOfDay(webinar.time)}
+                      </Typography>
+                      <Typography className={classes.webinarTitle} flexGrow={1}>
+                        {webinar.title}
+                      </Typography>
                     </Stack>
-                  </Box>
-                </ButtonBase>
-              </ListItem>
-            );
-          })}
+                  </Stack>
+                  <Button priority="secondary" size="medium">
+                    M'inscrire
+                  </Button>
+                </Stack>
+              </Box>
+            </ButtonBase>
+          </ListItem>
+        );
+      })}
     </List>
   );
 };
