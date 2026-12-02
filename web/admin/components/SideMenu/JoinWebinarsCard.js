@@ -1,13 +1,15 @@
 import React from "react";
 import { useModals } from "common/utils/modals";
 import WebinardsSvg from "common/assets/images/picto-community.svg";
+import { useWebinars } from "../../../landing/useWebinars";
 
 export function JoinWebinarsCard() {
   const modals = useModals();
+  const { hasWebinars } = useWebinars();
 
+  if (!hasWebinars) return null;
 
   return (
-
     <button
       type="button"
       onClick={() => modals.open("webinars", {})}

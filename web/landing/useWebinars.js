@@ -3,44 +3,46 @@ import { HTTP_QUERIES } from "common/utils/apiQueries/httpQueries";
 import { captureSentryException } from "common/utils/sentry";
 import React from "react";
 
-export const useWebinars = (setCantDisplayWebinarsBecauseNoneOrError) => {
+// Shared across all components so that the landing page, the signup page and
+// the admin side menu only trigger one request.
+let cachedWebinars = null;
+let webinarsPromise = null;
+
+const fetchWebinars = api => {
+  if (!webinarsPromise) {
+    webinarsPromise = api
+      .jsonHttpQuery(HTTP_QUERIES.webinars, {}, true)
+      .then(webinars => {
+        cachedWebinars = Array.isArray(webinars) ? webinars : [];
+        return cachedWebinars;
+      })
+      .catch(err => {
+        // Reset so that a later mount can retry.
+        webinarsPromise = null;
+        captureSentryException(err);
+        return [];
+      });
+  }
+  return webinarsPromise;
+};
+
+const webinarsEnabled = () => !!process.env.REACT_APP_FETCH_WEBINARS;
+
+export const useWebinars = () => {
   const api = useApi();
 
-  const [webinars, setWebinars] = React.useState([]);
-  const [webinarsLoaded, setWebinarsLoaded] = React.useState(false);
-  const [webinarsLoadError, setWebinarsLoadError] = React.useState(false);
-
-  async function fetchWebinars() {
-    try {
-      const newWebinars = await api.jsonHttpQuery(
-        HTTP_QUERIES.webinars,
-        {},
-        true
-      );
-      setWebinars(newWebinars);
-      setWebinarsLoaded(true);
-      setWebinarsLoadError(false);
-    } catch (err) {
-      setWebinarsLoadError(true);
-      captureSentryException(err);
-    }
-  }
+  const [webinars, setWebinars] = React.useState(cachedWebinars ?? []);
 
   React.useEffect(() => {
-    if (!process.env.REACT_APP_FETCH_WEBINARS) {
-      setWebinarsLoaded(true);
-      return;
-    }
-    if (webinars.length === 0 && !webinarsLoaded) {
-      fetchWebinars();
-    }
+    if (!webinarsEnabled()) return;
+    let cancelled = false;
+    fetchWebinars(api).then(newWebinars => {
+      if (!cancelled) setWebinars(newWebinars);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  React.useEffect(() => {
-    if ((webinarsLoaded && webinars.length === 0) || webinarsLoadError) {
-      setCantDisplayWebinarsBecauseNoneOrError(true);
-    } else setCantDisplayWebinarsBecauseNoneOrError(false);
-  }, [webinars, webinarsLoaded, webinarsLoadError]);
-
-  return [webinars, webinarsLoaded];
+  return { webinars, hasWebinars: webinars.length > 0 };
 };

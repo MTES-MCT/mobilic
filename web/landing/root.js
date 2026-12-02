@@ -7,11 +7,13 @@ import { TalkingAboutUsSection } from "./sections/TalkingAboutUsSection";
 import { usePageTitle } from "../common/UsePageTitle";
 import { VideoSection } from "./sections/VideoSection";
 import { Main } from "../common/semantics/Main";
+import { useWebinars } from "./useWebinars";
 import { AdminSection } from "./sections/AdminSection";
 import { SoftwareSection } from "./sections/SoftwareSection";
 
 export const Landing = () => {
   usePageTitle("Accueil - Mobilic");
+  const { hasWebinars } = useWebinars();
   return (
     <>
       <MobilicHeader />
@@ -20,10 +22,8 @@ export const Landing = () => {
         <VideoSection />
         <AdminSection />
         <SoftwareSection />
-        {process.env.REACT_APP_FETCH_WEBINARS && <WebinarListSection />}
-        <TalkingAboutUsSection
-          grayBackground={process.env.REACT_APP_FETCH_WEBINARS}
-        />
+        <WebinarListSection />
+        <TalkingAboutUsSection grayBackground={hasWebinars} />
       </Main>
       <Footer />
     </>

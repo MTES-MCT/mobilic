@@ -8,6 +8,7 @@ import { ExternalLink } from "../../common/ExternalLink";
 import { LinkButton } from "../../common/LinkButton";
 import { makeStyles } from "@mui/styles";
 import { Box } from "@mui/material";
+import { useWebinars } from "../useWebinars";
 
 const useStyles = makeStyles((theme) => ({
   linkButton: {
@@ -35,6 +36,7 @@ const ListItemIcon = () => (
 
 export function VideoSection() {
   const classes = useStyles();
+  const { hasWebinars } = useWebinars();
 
   const { id, title } = VIDEOS.Home_Mobilic;
   return (
@@ -88,7 +90,7 @@ export function VideoSection() {
               </Typography>
             </Stack>
             {
-              process.env.REACT_APP_FETCH_WEBINARS && (
+              hasWebinars && (
                 <LinkButton
                   to="/#webinaires"
                   priority="tertiary-no-outline"

@@ -10,6 +10,7 @@ import ButtonGoHome from "../common/ButtonGoHome";
 import { usePageTitle } from "../common/UsePageTitle";
 import { Stack } from "@mui/material";
 import { WebinarList } from "../landing/components/WebinarList";
+import { useWebinars } from "../landing/useWebinars";
 
 const useStyles = makeStyles(theme => ({
   title: {
@@ -46,6 +47,7 @@ export function Complete({ type }) {
 
   const companiesName = location.state ? location.state.companiesName : null;
   const userHasActivatedEmail = store.userInfo().hasActivatedEmail ?? false;
+  const { webinars, hasWebinars } = useWebinars();
   
   return (
     <Container className={`centered ${classes.container}`} maxWidth="md">
@@ -71,15 +73,19 @@ export function Complete({ type }) {
           <Typography>{getCompaniesText(companiesName)}</Typography>
         )}
         {type === "user" && !userHasActivatedEmail && <AlertEmailDelay />}
-        <Typography fontWeight="700" fontSize="1.25rem" mt={2}>
-          Offrez-vous une formation gratuite de 45 minutes !
-        </Typography>
-        <Typography>
-          <b>Apprenez à maîtriser Mobilic</b> grâce à un accompagnement
-          personnalisé et <b>gagnez du temps</b>&nbsp;: formation à la mise en
-          place, démonstration et réponse à toutes vos questions !
-        </Typography>
-        <WebinarList setCantDisplayWebinarsBecauseNoneOrError={() => {}} />
+        {hasWebinars && (
+          <>
+            <Typography fontWeight="700" fontSize="1.25rem" mt={2}>
+              Offrez-vous une formation gratuite de 45 minutes !
+            </Typography>
+            <Typography>
+              <b>Apprenez à maîtriser Mobilic</b> grâce à un accompagnement
+              personnalisé et <b>gagnez du temps</b>&nbsp;: formation à la mise
+              en place, démonstration et réponse à toutes vos questions !
+            </Typography>
+            <WebinarList webinars={webinars} />
+          </>
+        )}
         <ButtonGoHome />
       </Stack>
     </Container>
