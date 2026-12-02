@@ -3,32 +3,27 @@ import { HTTP_QUERIES } from "common/utils/apiQueries/httpQueries";
 import { captureSentryException } from "common/utils/sentry";
 import React from "react";
 
-const CACHE_TTL_MS = 60 * 60 * 1000;
-
 // Shared across all components so that the landing page, the signup page and
 // the admin side menu only trigger one request.
 let cachedWebinars = null;
-let cachedAt = 0;
-let pendingRequest = null;
-
-const isCacheFresh = () =>
-  cachedWebinars !== null && Date.now() - cachedAt < CACHE_TTL_MS;
+let webinarsPromise = null;
 
 const fetchWebinars = api => {
-  if (isCacheFresh()) return Promise.resolve(cachedWebinars);
-  if (!pendingRequest) {
-    pendingRequest = api
+  if (!webinarsPromise) {
+    webinarsPromise = api
       .jsonHttpQuery(HTTP_QUERIES.webinars, {}, true)
       .then(webinars => {
         cachedWebinars = Array.isArray(webinars) ? webinars : [];
-        cachedAt = Date.now();
         return cachedWebinars;
       })
-      .finally(() => {
-        pendingRequest = null;
+      .catch(err => {
+        // Reset so that a later mount can retry.
+        webinarsPromise = null;
+        captureSentryException(err);
+        return [];
       });
   }
-  return pendingRequest;
+  return webinarsPromise;
 };
 
 export const webinarsEnabled = () => !!process.env.REACT_APP_FETCH_WEBINARS;
@@ -42,28 +37,19 @@ export const webinarsEnabled = () => !!process.env.REACT_APP_FETCH_WEBINARS;
 export const useWebinars = () => {
   const api = useApi();
 
-  const [webinars, setWebinars] = React.useState(
-    isCacheFresh() ? cachedWebinars : []
-  );
+  const [webinars, setWebinars] = React.useState(cachedWebinars ?? []);
   const [webinarsLoaded, setWebinarsLoaded] = React.useState(
-    !webinarsEnabled() || isCacheFresh()
+    !webinarsEnabled() || cachedWebinars !== null
   );
 
   React.useEffect(() => {
     if (!webinarsEnabled()) return;
     let cancelled = false;
-    fetchWebinars(api)
-      .then(newWebinars => {
-        if (cancelled) return;
-        setWebinars(newWebinars);
-        setWebinarsLoaded(true);
-      })
-      .catch(err => {
-        if (cancelled) return;
-        setWebinars([]);
-        setWebinarsLoaded(true);
-        captureSentryException(err);
-      });
+    fetchWebinars(api).then(newWebinars => {
+      if (cancelled) return;
+      setWebinars(newWebinars);
+      setWebinarsLoaded(true);
+    });
     return () => {
       cancelled = true;
     };
