@@ -1,0 +1,35 @@
+name: Lier la PR à Trello
+on:
+  pull_request:
+    types: [opened, edited]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  trello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attacher la PR aux cartes
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          KEY: ${{ secrets.TRELLO_KEY }}
+          TOKEN: ${{ secrets.TRELLO_TOKEN }}
+        run: |
+          API="https://api.trello.com/1/cards"
+          AUTH="key=$KEY&token=$TOKEN"
+          for CARD in $(printf '%s' "$PR_BODY" | grep -oE 'trello\.com/c/[A-Za-z0-9]+' | cut -d/ -f3 | sort -u); do
+            echo "Carte : $CARD"
+            if curl -sS "$API/$CARD/attachments?$AUTH" \
+                | jq -e --arg u "$PR_URL" 'any(.[]; .url == $u)' >/dev/null 2>&1; then
+              echo "Déjà liée"; continue
+            fi
+            CODE=$(curl -sS -o resp.txt -w '%{http_code}' -X POST \
+              --data-urlencode "url=$PR_URL" \
+              --data-urlencode "name=PR : $PR_TITLE" \
+              "$API/$CARD/attachments?$AUTH")
+            echo "HTTP $CODE : $(cat resp.txt)"
+            [ "$CODE" -lt 300 ] || exit 1
+          done
