@@ -45,7 +45,7 @@ import {
 
 const useStyles = makeStyles((theme) => ({
   innerContainer: {
-    paddingTop: theme.spacing(4),
+    paddingTop: theme.spacing(6),
     paddingBottom: theme.spacing(6)
   },
   pageTitle: {
@@ -136,7 +136,7 @@ export default function Home() {
             Mes informations
           </Typography>
         </Container>
-        <PaperContainer>
+        <PaperContainer sx={{ "& > .MuiPaper-root": { boxShadow: "none" } }}>
           <Container
             className={`centered ${classes.innerContainer}`}
             maxWidth="sm"
