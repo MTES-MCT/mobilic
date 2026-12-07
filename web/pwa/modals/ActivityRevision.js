@@ -99,7 +99,7 @@ export default function ActivityRevisionOrCreationModal({
       ]
     : [newUserTime, newUserEndTime];
   const motifRequired =
-    !adminMode &&
+    (!adminMode || userId === store.userId()) &&
     writtenTimes.some(
       time => time && now() - time > 5 * MINUTE && now() - time <= 24 * HOUR
     );
