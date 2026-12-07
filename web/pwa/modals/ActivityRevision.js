@@ -92,11 +92,17 @@ export default function ActivityRevisionOrCreationModal({
 
   const activityType = event ? event.type : newActivityType;
 
+  const writtenTimes = event
+    ? [
+        newUserTime !== event.startTime && newUserTime,
+        newUserEndTime !== event.endTime && newUserEndTime
+      ]
+    : [newUserTime, newUserEndTime];
   const motifRequired =
     !adminMode &&
-    !!newUserTime &&
-    now() - newUserTime > 5 * MINUTE &&
-    now() - newUserTime <= 24 * HOUR;
+    writtenTimes.some(
+      time => time && now() - time > 5 * MINUTE && now() - time <= 24 * HOUR
+    );
 
   async function changeActivities(sideEffectOperations, actionType) {
     adminMode
@@ -113,7 +119,7 @@ export default function ActivityRevisionOrCreationModal({
             startTime: op.startTime,
             endTime: op.endTime,
             driverId: op.driverId,
-            userComment,
+            comment: userComment,
             splitFrom: op.splitFrom || false,
             originalStartTime: op.originalStartTime || null,
             team:
@@ -142,7 +148,7 @@ export default function ActivityRevisionOrCreationModal({
           startTime: newUserTime,
           endTime: newUserEndTime,
           driverId: driverId,
-          userComment: userComment,
+          comment: userComment,
           team: teamMode && team.length > 1 ? team : [userId]
         });
       } else {
