@@ -20,7 +20,9 @@ jobs:
         run: |
           API="https://api.trello.com/1/cards"
           AUTH="key=$KEY&token=$TOKEN"
-          for CARD in $(printf '%s' "$PR_BODY" | grep -oE 'trello\.com/c/[A-Za-z0-9]+' | cut -d/ -f3 | sort -u); do
+          CARDS=$(printf '%s' "$PR_BODY" | { grep -oE 'trello\.com/c/[A-Za-z0-9]+' || true; } | cut -d/ -f3 | sort -u)
+          [ -n "$CARDS" ] || echo "::notice::Aucune carte Trello dans le corps de la PR"
+          for CARD in $CARDS; do
             echo "Carte : $CARD"
             if curl -sS "$API/$CARD/attachments?$AUTH" \
                 | jq -e --arg u "$PR_URL" 'any(.[]; .url == $u)' >/dev/null 2>&1; then
