@@ -61,6 +61,7 @@ import merge from "lodash/merge";
 import { useScroll } from "./common/hooks/useScroll";
 import { useIsAdmin } from "./common/hooks/useIsAdmin";
 import ChangeGenderModal from "./pwa/modals/ChangeGenderModal";
+import SelectOrganizationModal from "./controller/components/modals/SelectOrganizationModal";
 import { ExportsProvider } from "./admin/utils/contextExports";
 import { StoreMissionsContextProvider } from "common/store/contextMissions";
 
@@ -329,6 +330,17 @@ function RootComponent() {
     () => !isAdmin && !userInfo.gender && userInfo.hasActivatedEmail,
     [userInfo?.gender, userInfo?.hasActivatedEmail, isAdmin]
   );
+  const shouldSeeOrgResolutionModal = React.useMemo(
+    () =>
+      !!controllerInfo?.id &&
+      controllerInfo?.organizationalUnitContactId == null &&
+      !store.organizationalUnitModalDismissed(),
+    [
+      controllerInfo?.id,
+      controllerInfo?.organizationalUnitContactId,
+      store.organizationalUnitModalDismissed()
+    ]
+  );
 
   const routes = getAccessibleRoutes({ userInfo, companies, controllerInfo });
   const shouldRenderLiveChat =
@@ -365,6 +377,7 @@ function RootComponent() {
         showExplanation
       />
       {store.userId() && shouldUpdatePassword() && <UpdatePasswordModal />}
+      <SelectOrganizationModal open={shouldSeeOrgResolutionModal} />
       <Switch>
         {routes.map((route) => (
           <Route

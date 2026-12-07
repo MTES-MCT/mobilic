@@ -18,8 +18,16 @@ export async function loadControllerUserData(api, store, alerts) {
 }
 
 export async function syncControllerUser(controllerUserPayload, api, store) {
-  const { id, firstName, lastName, email, grecoId, isMinistryOfInterior, isCtt } =
-    controllerUserPayload;
+  const {
+    id,
+    firstName,
+    lastName,
+    email,
+    grecoId,
+    isMinistryOfInterior,
+    isCtt,
+    organizationalUnitContactId
+  } = controllerUserPayload;
   const syncActions = [];
   firstName &&
     lastName &&
@@ -32,7 +40,8 @@ export async function syncControllerUser(controllerUserPayload, api, store) {
           email,
           grecoId,
           isMinistryOfInterior,
-          isCtt
+          isCtt,
+          organizationalUnitContactId
         },
         false
       )

@@ -537,6 +537,14 @@ export class StoreSyncedWithLocalStorageProvider extends React.Component {
 
   hasAcceptedCgu = () => this.state.hasAcceptedCgu;
 
+  organizationalUnitModalDismissed = () =>
+    this.state.organizationalUnitModalDismissed;
+
+  dismissOrganizationalUnitModal = () =>
+    new Promise(resolve =>
+      this.setItems({ organizationalUnitModalDismissed: true }, resolve)
+    );
+
   clearHasAcceptedCgu = () => this.setState({ hasAcceptedCgu: null });
 
   identityMap = () => this.nonPersistentState.identityMap;
