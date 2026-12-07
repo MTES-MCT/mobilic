@@ -28,14 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Récupérer l'API (master)
-        uses: actions/checkout@v4
-        with:
-          repository: MTES-MCT/mobilic-api
-          path: api
-
-      - name: Construire l'image de l'API
-        run: docker build -t mobilic-api -f api/dockerfile api
+      # Image publiée par MTES-MCT/mobilic-api sur GHCR.
+      # TODO : passer au tag "master" une fois la PR #910 de l'API mergée.
+      - name: Récupérer l'image de l'API
+        run: |
+          docker pull ghcr.io/mtes-mct/mobilic-api:pr-910
+          docker tag ghcr.io/mtes-mct/mobilic-api:pr-910 mobilic-api
 
       - name: Démarrer l'API avec une base fraîchement seedée
         run: |
