@@ -27,7 +27,7 @@ export default function SelectOrganizationModal({ open }) {
     if (open) {
       setSelectedId("");
       setShowError(false);
-      (async () => {
+      void (async () => {
         try {
           const res = await api.graphQlQuery(
             ORGANIZATIONAL_UNIT_CONTACT_CANDIDATES_QUERY,
@@ -53,7 +53,7 @@ export default function SelectOrganizationModal({ open }) {
       try {
         const res = await api.graphQlMutate(
           CONTROLLER_SELECT_ORGANIZATIONAL_UNIT_CONTACT,
-          { organizationalUnitContactId: parseInt(selectedId) },
+          { organizationalUnitContactId: Number.parseInt(selectedId) },
           { context: { nonPublicApi: true } },
         );
         await syncControllerUser(

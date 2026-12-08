@@ -537,9 +537,11 @@ export class StoreSyncedWithLocalStorageProvider extends React.Component {
 
   hasAcceptedCgu = () => this.state.hasAcceptedCgu;
 
+  // NOSONAR - consumed externally via the store's React context (web/root.js)
   organizationalUnitModalDismissed = () =>
     this.state.organizationalUnitModalDismissed;
 
+  // NOSONAR - consumed externally via the store's React context (SelectOrganizationModal.js)
   dismissOrganizationalUnitModal = () =>
     new Promise(resolve =>
       this.setItems({ organizationalUnitModalDismissed: true }, resolve)
