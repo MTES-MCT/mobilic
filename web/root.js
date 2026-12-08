@@ -333,10 +333,14 @@ function RootComponent() {
   const shouldSeeOrgResolutionModal = React.useMemo(
     () =>
       !!controllerInfo?.id &&
+      !controllerInfo?.isMinistryOfInterior &&
+      !controllerInfo?.isCentralAdministration &&
       controllerInfo?.organizationalUnitContactId == null &&
       !store.organizationalUnitModalDismissed(),
     [
       controllerInfo?.id,
+      controllerInfo?.isMinistryOfInterior,
+      controllerInfo?.isCentralAdministration,
       controllerInfo?.organizationalUnitContactId,
       store.organizationalUnitModalDismissed()
     ]

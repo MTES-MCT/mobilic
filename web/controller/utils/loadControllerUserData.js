@@ -26,6 +26,7 @@ export async function syncControllerUser(controllerUserPayload, api, store) {
     grecoId,
     isMinistryOfInterior,
     isCtt,
+    isCentralAdministration,
     organizationalUnitContactId
   } = controllerUserPayload;
   const syncActions = [];
@@ -41,6 +42,7 @@ export async function syncControllerUser(controllerUserPayload, api, store) {
           grecoId,
           isMinistryOfInterior,
           isCtt,
+          isCentralAdministration,
           organizationalUnitContactId
         },
         false

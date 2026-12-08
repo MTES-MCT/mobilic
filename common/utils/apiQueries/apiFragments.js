@@ -344,6 +344,7 @@ export const CONTROLLER_USER_FRAGMENT = gql`
     grecoId
     isMinistryOfInterior
     isCtt
+    isCentralAdministration
     organizationalUnitContactId
   }
 `;
