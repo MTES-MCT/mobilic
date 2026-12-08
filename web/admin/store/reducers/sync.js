@@ -26,33 +26,6 @@ export function updateCompanyIdReducer(state, { companyId }) {
   };
 }
 
-export function updateShouldSeeCertificateInfoReducer(
-  state,
-  { shouldSeeCertificateInfo }
-) {
-  return {
-    ...state,
-    shouldSeeCertificateInfo
-  };
-}
-
-export function updateShouldForceNbWorkerInfoReducer(
-  state,
-  { shouldForceNbWorkerInfo }
-) {
-  return {
-    ...state,
-    shouldForceNbWorkerInfo
-  };
-}
-
-export function updateEmploymentIdReducer(state, { employmentId }) {
-  return {
-    ...state,
-    employmentId
-  };
-}
-
 export function updateCompaniesListReducer(state, { companiesPayload }) {
   return {
     ...state,
@@ -128,8 +101,15 @@ export function updateCompanyDetailsReducer(
     )
   );
 
+  const adminEmployment = companiesPayload[0].employments?.[0];
+
   return {
     ...state,
+    ...(adminEmployment && {
+      employmentId: adminEmployment.id,
+      shouldForceNbWorkerInfo: adminEmployment.shouldForceNbWorkerInfo,
+      shouldSeeCertificateInfo: adminEmployment.shouldSeeCertificateInfo
+    }),
     users,
     currentUsers,
     vehicles: flatMap(

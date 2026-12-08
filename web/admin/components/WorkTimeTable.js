@@ -85,8 +85,18 @@ const InfractionsWaiting = ({ tooltipTitle }) => (
 );
 
 const InfractionsNumber = ({ nbAlerts }) => (
-  <Badge severity={nbAlerts ? "warning" : "success"} noIcon>
-    {nbAlerts}
+  <Badge severity={nbAlerts ? "error" : "success"} noIcon>
+    {nbAlerts ? (
+      <>
+        <span
+          className={cx("fr-icon-warning-fill", "fr-icon--xs", "fr-mr-1v")}
+          aria-hidden="true"
+        />
+        {nbAlerts}
+      </>
+    ) : (
+      nbAlerts
+    )}
   </Badge>
 );
 

@@ -5,6 +5,7 @@ import { JoinWebinarsCard } from "./JoinWebinarsCard";
 import { getBadgeRoutes } from "../../../common/routes";
 import { useAdminStore } from "../../store/store";
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
+import { Tooltip } from "@codegouvfr/react-dsfr/Tooltip";
 
 export function AdminSideMenu({ views }) {
   const { pathname } = useLocation();
@@ -26,9 +27,11 @@ export function AdminSideMenu({ views }) {
         >
           {view.label}
           {badge && (
-            <Badge noIcon severity="error">
-              {badge.badgeContent}
-            </Badge>
+            <Tooltip title={badge.tooltip}>
+              <Badge noIcon as="span" className="fr-badge--yellow-tournesol">
+                {badge.badgeContent}
+              </Badge>
+            </Tooltip>
           )}
         </p>
       ),

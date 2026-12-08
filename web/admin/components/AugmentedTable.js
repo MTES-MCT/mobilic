@@ -908,14 +908,15 @@ const VirtualizedTable = React.forwardRef(
     }));
 
     const innerTableRef = React.useRef();
-    const setInnerTableRef = React.useCallback(
-      node => {
-        innerTableRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      },
-      [ref]
-    );
+
+    React.useEffect(() => {
+      if (!attachScrollTo) return;
+      const observer = new ResizeObserver(() =>
+        scrollerRef.current?.updatePosition()
+      );
+      [...attachScrollTo.children].forEach(child => observer.observe(child));
+      return () => observer.disconnect();
+    }, [attachScrollTo]);
 
     const prevEntriesLengthRef = React.useRef(entries.length);
     React.useLayoutEffect(() => {
@@ -937,7 +938,7 @@ const VirtualizedTable = React.forwardRef(
                 {({ width }) => (
                   <div ref={registerChild}>
                     <VirtualizedTableComponent
-                      ref={setInnerTableRef}
+                      ref={innerTableRef}
                       columns={columns}
                       entries={entries}
                       classes={classes}
@@ -974,7 +975,7 @@ const VirtualizedTable = React.forwardRef(
             {({ width, height }) => {
               return (
                 <VirtualizedTableComponent
-                  ref={setInnerTableRef}
+                  ref={innerTableRef}
                   columns={columns}
                   entries={entries}
                   classes={classes}
