@@ -114,7 +114,10 @@ export function AugmentedTableEditActions({
           className="no-margin-no-padding"
           onClick={() => onRowDelete(entry)}
         >
-          <span className="fr-icon-delete-line fr-icon--sm" aria-hidden="true" />
+          <span
+            className="fr-icon-delete-line fr-icon--sm"
+            aria-hidden="true"
+          />
         </IconButton>
       )}
     </>

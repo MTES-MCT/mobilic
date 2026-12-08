@@ -3,11 +3,7 @@ import { Input } from "@codegouvfr/react-dsfr/Input";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import Modal from "../../common/Modal";
 
-export default function DisputeModal({
-  open,
-  handleClose,
-  handleSubmit
-}) {
+export default function DisputeModal({ open, handleClose, handleSubmit }) {
   const [text, setText] = React.useState("");
 
   React.useEffect(() => setText(""), [open]);
@@ -32,10 +28,7 @@ export default function DisputeModal({
       }
       actions={
         <>
-          <Button
-            priority="secondary"
-            onClick={handleClose}
-          >
+          <Button priority="secondary" onClick={handleClose}>
             Annuler
           </Button>
           <Button

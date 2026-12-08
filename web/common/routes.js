@@ -66,8 +66,7 @@ const RESOURCES_ROUTE = {
         // is employee
         !!userInfo?.id && !companies?.some(c => c.admin),
       target: "_blank",
-      href:
-        "https://faq.mobilic.beta.gouv.fr/je-suis-salarie/quest-ce-que-mobilic"
+      href: "https://faq.mobilic.beta.gouv.fr/je-suis-salarie/quest-ce-que-mobilic"
     },
     {
       to: "",
@@ -77,7 +76,7 @@ const RESOURCES_ROUTE = {
         !userInfo?.id || companies?.some(c => c.admin),
       target: "_blank",
       href: "https://faq.mobilic.beta.gouv.fr/"
-    },
+    }
   ]
 };
 
@@ -93,9 +92,15 @@ export const CONTROLLER_ROUTE_PREFIX = "/controller";
 // React.lazy avec React Fast Refresh fonctionnel
 const Admin = React.lazy(() => import("../admin/Admin"));
 const OAuth = React.lazy(() => import("../oauth/root"));
-const ImpersonationSearch = React.lazy(() => import("../support/ImpersonationSearch"));
-const NotificationsAdmin = React.lazy(() => import("../support/NotificationsAdmin"));
-const TechnicalIncidentsAdmin = React.lazy(() => import("../support/TechnicalIncidentsAdmin"));
+const ImpersonationSearch = React.lazy(
+  () => import("../support/ImpersonationSearch")
+);
+const NotificationsAdmin = React.lazy(
+  () => import("../support/NotificationsAdmin")
+);
+const TechnicalIncidentsAdmin = React.lazy(
+  () => import("../support/TechnicalIncidentsAdmin")
+);
 
 // Wrapper pour encapsuler chaque composant lazy avec son propre Suspense
 function withSuspense(Component) {
@@ -383,7 +388,7 @@ export const ROUTES = [
         label: "Historique des contrôles"
       },
       {
-        path:"/technical-incidents",
+        path: "/technical-incidents",
         label: "Dysfonctionnements techniques"
       }
     ]
@@ -407,7 +412,7 @@ export const ROUTES = [
     label: "Vérification d'intégrité",
     accessible: () => true,
     component: <XlsxVerifier />,
-    menuItemFilter: () => false,
+    menuItemFilter: () => false
   },
   {
     path: "/certificate",
@@ -498,12 +503,14 @@ export const ROUTES = [
       {
         path: "/support/impersonation",
         label: "Accès au compte",
-        accessible: ({ userInfo }) => !!userInfo?.admin && !!userInfo?.totpEnabled
+        accessible: ({ userInfo }) =>
+          !!userInfo?.admin && !!userInfo?.totpEnabled
       },
       {
         path: "/support/notifications",
         label: "Notifications",
-        accessible: ({ userInfo }) => !!userInfo?.bizdev && !!userInfo?.totpEnabled
+        accessible: ({ userInfo }) =>
+          !!userInfo?.bizdev && !!userInfo?.totpEnabled
       },
       {
         path: "/support/technical-incidents",
@@ -543,8 +550,7 @@ export const ROUTES = [
         label: "Documentation"
       },
       {
-        href:
-          "https://mobilic.gitbook.io/mobilic-faq-dediee-aux-corps-de-controle/",
+        href: "https://mobilic.gitbook.io/mobilic-faq-dediee-aux-corps-de-controle/",
         target: "_blank",
         label: "Foire aux questions"
       },

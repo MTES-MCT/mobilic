@@ -13,7 +13,7 @@ export default function UpdateTemporaryEndDateModal({
   open,
   handleClose,
   employee,
-  onSuccess,
+  onSuccess
 }) {
   const api = useApi();
   const [endDate, setEndDate] = React.useState("");
@@ -45,8 +45,8 @@ export default function UpdateTemporaryEndDateModal({
         UPDATE_TEMPORARY_END_DATE_MUTATION,
         {
           employmentId: employee.employmentId,
-          endDate,
-        },
+          endDate
+        }
       );
 
       const updatedEmployment =
@@ -90,8 +90,8 @@ export default function UpdateTemporaryEndDateModal({
             nativeInputProps={{
               type: "date",
               value: endDate,
-              onChange: (e) => setEndDate(e.target.value),
-              min: todayStr,
+              onChange: e => setEndDate(e.target.value),
+              min: todayStr
             }}
           />
         </>

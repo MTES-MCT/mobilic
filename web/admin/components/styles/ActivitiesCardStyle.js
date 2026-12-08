@@ -118,7 +118,8 @@ export const useActivitiesCardStyles = makeStyles(theme => ({
   },
   tagModification: {
     color: fr.colors.decisions.background.flat.yellowTournesol.default,
-    backgroundColor: fr.colors.decisions.background.contrast.yellowTournesol.default
+    backgroundColor:
+      fr.colors.decisions.background.contrast.yellowTournesol.default
   },
   tagSuppression: {
     color: grey,
@@ -126,8 +127,7 @@ export const useActivitiesCardStyles = makeStyles(theme => ({
   },
   tagAjout: {
     color: fr.colors.decisions.background.flat.blueFrance.default,
-    backgroundColor:
-      fr.colors.decisions.background.contrast.blueFrance.default
+    backgroundColor: fr.colors.decisions.background.contrast.blueFrance.default
   },
   durationCell: {
     display: "inline-flex",

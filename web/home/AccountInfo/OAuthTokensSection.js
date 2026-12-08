@@ -17,7 +17,7 @@ import {
   OAUTH_TOKEN_QUERY
 } from "common/utils/apiQueries/auth";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   mainTitle: {
     marginBottom: theme.spacing(3),
     textAlign: "left"
@@ -81,7 +81,7 @@ export function OAuthTokenSection() {
           { context: { nonPublicApi: true } }
         );
         const apiAccessTokens = apiResponse.data.createOauthToken;
-        const processedApiAccessTokens = apiAccessTokens.map((at) =>
+        const processedApiAccessTokens = apiAccessTokens.map(at =>
           at.clientId?.toString() === newClientId ? { ...at, open: true } : at
         );
         const newKeyCreated =
@@ -145,7 +145,7 @@ export function OAuthTokenSection() {
                   size="small"
                   style={{ width: "100%" }}
                   value={newClientId}
-                  onChange={(e) => {
+                  onChange={e => {
                     setNewClientId(e.target.value);
                   }}
                   className={classes.newClientIdField}
@@ -156,7 +156,7 @@ export function OAuthTokenSection() {
                   type="submit"
                   size="small"
                   disabled={!newClientId}
-                  onClick={async (e) => {
+                  onClick={async e => {
                     e.stopPropagation();
                     await onValidateNewClientId();
                   }}
@@ -192,7 +192,7 @@ export function OAuthTokenSection() {
                 CLÉ(S) API GÉNÉRÉE(S)
               </Typography>
             )}
-            {accessTokens.map((at) => (
+            {accessTokens.map(at => (
               <Grid item xs={12} key={at.token} mb={2}>
                 <OAuthTokenCard
                   accessTokenInfo={at}

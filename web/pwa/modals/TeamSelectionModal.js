@@ -128,9 +128,9 @@ export default function TeamSelectionModal({
               (coworker, index) => (
                 <ListItem
                   disableGutters
-                  className={`${classes.teamMate} ${isTeamMateChecked(
-                    coworker
-                  ) && classes.selected}`}
+                  className={`${classes.teamMate} ${
+                    isTeamMateChecked(coworker) && classes.selected
+                  }`}
                   key={index}
                   onClick={toggleAddCoworkerToTeam(coworker, index)}
                 >

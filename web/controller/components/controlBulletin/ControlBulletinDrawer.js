@@ -20,20 +20,19 @@ export function ControlBulletinDrawer({
 }) {
   const classes = useStyles();
   const { cancelInfractions, saveInfractions } = useInfractions();
-  const [mustConfirmBeforeClosing, setMustConfirmBeforeClosing] = useState(
-    false
-  );
+  const [mustConfirmBeforeClosing, setMustConfirmBeforeClosing] =
+    useState(false);
   const modals = useModals();
 
   const closeDrawer = async (forceClose = false) => {
     if (!forceClose && mustConfirmBeforeClosing) {
-      return new Promise(resolve =>{
+      return new Promise(resolve => {
         modals.open("confirmationCancelControlBulletinModal", {
           confirmButtonLabel: "Revenir à mes modifications",
           handleCancel: () => {
             cancelInfractions({ forceCancel: true });
             onClose();
-            resolve(true)
+            resolve(true);
           },
           handleConfirm: () => resolve(false)
         });

@@ -2,11 +2,7 @@ import React, { useState, useMemo } from "react";
 import MenuItem from "@mui/material/MenuItem";
 import { makeStyles } from "@mui/styles";
 import { formatPersonName } from "common/utils/coworkers";
-import {
-  DAY,
-  isoFormatLocalDate,
-  unixToJSTimestamp
-} from "common/utils/time";
+import { DAY, isoFormatLocalDate, unixToJSTimestamp } from "common/utils/time";
 import { DropdownMenu } from "common/components/DropdownMenu";
 
 const THRESHOLD_30_DAYS = DAY * 30;
@@ -82,7 +78,7 @@ function getInactiveEmployeesToday(employments, workDays) {
   }
 
   const results = [];
-  
+
   for (const emp of employments) {
     // Quick rejections
     if (!emp?.user?.id) continue;

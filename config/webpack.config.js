@@ -47,7 +47,7 @@ const sassModuleRegex = /\.module\.(scss|sass)$/;
 
 // This is the production and development configuration.
 // It is focused on developer experience, fast rebuilds, and a minimal bundle.
-module.exports = function(webpackEnv) {
+module.exports = function (webpackEnv) {
   const isEnvDevelopment = webpackEnv === "development";
   const isEnvProduction = webpackEnv === "production";
 
@@ -88,8 +88,8 @@ module.exports = function(webpackEnv) {
         options: {
           ...cssOptions,
           url: {
-            filter: (url) => {
-              if (url.startsWith('data:')) {
+            filter: url => {
+              if (url.startsWith("data:")) {
                 return false;
               }
               return true;
@@ -142,7 +142,7 @@ module.exports = function(webpackEnv) {
   };
 
   // Add playground entry if requested (dev or prod)
-  if (process.env.REACT_APP_BUILD_TARGET === 'playground') {
+  if (process.env.REACT_APP_BUILD_TARGET === "playground") {
     entries.playground = paths.playgroundIndexJs;
   }
 
@@ -294,14 +294,10 @@ module.exports = function(webpackEnv) {
         buffer: require.resolve("buffer"),
         path: require.resolve("path-browserify")
       },
-      plugins: [
-        PnpWebpackPlugin
-      ]
+      plugins: [PnpWebpackPlugin]
     },
     resolveLoader: {
-      plugins: [
-        PnpWebpackPlugin.moduleLoader(module)
-      ]
+      plugins: [PnpWebpackPlugin.moduleLoader(module)]
     },
     module: {
       strictExportPresence: true,
@@ -320,7 +316,7 @@ module.exports = function(webpackEnv) {
           oneOf: [
             {
               test: [/\.bmp$/, /\.gif$/, /\.jpe?g$/, /\.png$/],
-              // Exclude images using inline url-loader 
+              // Exclude images using inline url-loader
               exclude: /partner-logos|sponsor-logos|interfaced-logos/,
               type: "asset",
               parser: {
@@ -342,18 +338,18 @@ module.exports = function(webpackEnv) {
                 }
               },
               generator: {
-                filename: (pathData) => {
+                filename: pathData => {
                   const filePath = pathData.filename;
-                  if (filePath.includes('partner-logos')) {
-                    return 'static/partner-logos/[name].[contenthash:8][ext]';
+                  if (filePath.includes("partner-logos")) {
+                    return "static/partner-logos/[name].[contenthash:8][ext]";
                   }
-                  if (filePath.includes('sponsor-logos')) {
-                    return 'static/sponsor-logos/[name].[contenthash:8][ext]';
+                  if (filePath.includes("sponsor-logos")) {
+                    return "static/sponsor-logos/[name].[contenthash:8][ext]";
                   }
-                  if (filePath.includes('interfaced-logos')) {
-                    return 'static/interfaced-logos/[name].[contenthash:8][ext]';
+                  if (filePath.includes("interfaced-logos")) {
+                    return "static/interfaced-logos/[name].[contenthash:8][ext]";
                   }
-                  return 'static/media/[name].[contenthash:8][ext]';
+                  return "static/media/[name].[contenthash:8][ext]";
                 }
               }
             },
@@ -366,9 +362,8 @@ module.exports = function(webpackEnv) {
               ].filter(Boolean),
               loader: require.resolve("babel-loader"),
               options: {
-                customize: require.resolve(
-                  "babel-preset-react-app/webpack-overrides"
-                ),
+                customize:
+                  require.resolve("babel-preset-react-app/webpack-overrides"),
                 plugins: [
                   [
                     require.resolve("babel-plugin-named-asset-import"),
@@ -380,7 +375,7 @@ module.exports = function(webpackEnv) {
                         }
                       }
                     }
-                  ],
+                  ]
                   // React Fast Refresh géré par babel.config.js automatiquement en développement
                 ].filter(Boolean),
                 cacheDirectory: true,
@@ -472,36 +467,38 @@ module.exports = function(webpackEnv) {
     },
     plugins: [
       // Generate playground.html if requested (dev or prod)
-      ...(process.env.REACT_APP_BUILD_TARGET === 'playground' ? [
-        new HtmlWebpackPlugin(
-          Object.assign(
-            {},
-            {
-              inject: true,
-              filename: "api-playground.html",
-              excludeChunks: ["main"],
-              template: paths.playgroundHtml
-            },
-            isEnvProduction
-              ? {
-                  minify: {
-                    removeComments: true,
-                    collapseWhitespace: true,
-                    removeRedundantAttributes: true,
-                    useShortDoctype: true,
-                    removeEmptyAttributes: true,
-                    removeStyleLinkTypeAttributes: true,
-                    keepClosingSlash: true,
-                    minifyJS: true,
-                    minifyCSS: true,
-                    minifyURLs: true
-                  }
-                }
-              : undefined
-          )
-        )
-      ] : []),
-      
+      ...(process.env.REACT_APP_BUILD_TARGET === "playground"
+        ? [
+            new HtmlWebpackPlugin(
+              Object.assign(
+                {},
+                {
+                  inject: true,
+                  filename: "api-playground.html",
+                  excludeChunks: ["main"],
+                  template: paths.playgroundHtml
+                },
+                isEnvProduction
+                  ? {
+                      minify: {
+                        removeComments: true,
+                        collapseWhitespace: true,
+                        removeRedundantAttributes: true,
+                        useShortDoctype: true,
+                        removeEmptyAttributes: true,
+                        removeStyleLinkTypeAttributes: true,
+                        keepClosingSlash: true,
+                        minifyJS: true,
+                        minifyCSS: true,
+                        minifyURLs: true
+                      }
+                    }
+                  : undefined
+              )
+            )
+          ]
+        : []),
+
       new HtmlWebpackPlugin(
         Object.assign(
           {},
@@ -535,28 +532,31 @@ module.exports = function(webpackEnv) {
       new ModuleNotFoundPlugin(paths.appPath),
       new webpack.DefinePlugin({
         ...env.stringified,
-        'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
-        'process.browser': JSON.stringify(true)
+        "process.env.NODE_ENV": JSON.stringify(
+          process.env.NODE_ENV || "development"
+        ),
+        "process.browser": JSON.stringify(true)
       }),
       new webpack.ProvidePlugin({
-        process: 'process/browser',
-        Buffer: ['buffer', 'Buffer']
+        process: "process/browser",
+        Buffer: ["buffer", "Buffer"]
       }),
       isEnvDevelopment && new CaseSensitivePathsPlugin(),
       // React Fast Refresh automatique en développement
-      isEnvDevelopment && new ReactRefreshWebpackPlugin({
-        overlay: false,
-        // Configuration sécurisée pour éviter les problèmes avec les stores/API
-        exclude: [
-          /node_modules/,
-          // Exclusions ciblées pour les parties sensibles
-          /\/store\//,
-          /\/utils\/api/,
-          /\/utils\/actions/,
-          /root\.js$/,
-          /routes\.js$/
-        ],
-      }),
+      isEnvDevelopment &&
+        new ReactRefreshWebpackPlugin({
+          overlay: false,
+          // Configuration sécurisée pour éviter les problèmes avec les stores/API
+          exclude: [
+            /node_modules/,
+            // Exclusions ciblées pour les parties sensibles
+            /\/store\//,
+            /\/utils\/api/,
+            /\/utils\/actions/,
+            /root\.js$/,
+            /routes\.js$/
+          ]
+        }),
       new ESLintPlugin({
         extensions: ["js", "mjs", "jsx", "ts", "tsx"],
         formatter: require.resolve("react-dev-utils/eslintFormatter"),

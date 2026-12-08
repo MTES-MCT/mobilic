@@ -23,7 +23,7 @@ export const useHolidays = () => {
   const openHolidaysModal = () => {
     modals.open("logHoliday", {
       companies,
-      handleContinue: async (payload) => {
+      handleContinue: async payload => {
         const logHolidayProcess = async () => {
           await alerts.withApiErrorHandling(
             async () => {
@@ -54,7 +54,7 @@ export const useHolidays = () => {
               }, 1000);
             },
             "logHoliday",
-            (graphQLError) => {
+            graphQLError => {
               if (
                 graphQLErrorMatchesCode(graphQLError, "OVERLAPPING_MISSIONS")
               ) {

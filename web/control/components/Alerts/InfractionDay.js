@@ -17,11 +17,8 @@ import { useCalendarStyles } from "../../../common/styles/calendarStyles";
 
 export const InfractionDay = ({ alerts, sanction }) => {
   const classes = useCalendarStyles();
-  const {
-    isReportingInfractions,
-    onAddInfraction,
-    onRemoveInfraction
-  } = useInfractions();
+  const { isReportingInfractions, onAddInfraction, onRemoveInfraction } =
+    useInfractions();
   const { controlData } = useControl();
 
   const initialDays = useMemo(
@@ -29,9 +26,10 @@ export const InfractionDay = ({ alerts, sanction }) => {
     [alerts]
   );
 
-  const initialTimestamps = useMemo(() => initialDays.map(unixToJSTimestamp), [
-    initialDays
-  ]);
+  const initialTimestamps = useMemo(
+    () => initialDays.map(unixToJSTimestamp),
+    [initialDays]
+  );
 
   const maxDate = new Date(unixToJSTimestamp(controlData.controlTime));
   const minDate = addDaysToDate(new Date(maxDate), -CONTROL_HISTORY_DEPTH);

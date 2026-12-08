@@ -39,15 +39,12 @@ export default function EndMissionModal({
   const [loading, setLoading] = React.useState(false);
   const [address, setAddress] = React.useState(false);
   const [kilometerReading, setKilometerReading] = React.useState(false);
-  const [kilometerReadingError, setKilometerReadingError] = React.useState(
-    null
-  );
+  const [kilometerReadingError, setKilometerReadingError] =
+    React.useState(null);
   const [missionEndTimeError, setMissionEndTimeError] = React.useState("");
   const [currentPosition, setCurrentPosition] = React.useState(null);
-  const [
-    pastRegistrationJustification,
-    setPastRegistrationJustification
-  ] = React.useState("");
+  const [pastRegistrationJustification, setPastRegistrationJustification] =
+    React.useState("");
 
   const isPastMission = useMemo(
     () => isDateBeforeToday(currentMission.startTime),

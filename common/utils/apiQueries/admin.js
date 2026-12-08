@@ -153,11 +153,7 @@ export const THIRD_PARTY_CLIENTS_COMPANY_QUERY = gql`
 
 export const ADMIN_COMPANIES_QUERY = gql`
   ${COMPANY_SETTINGS_FRAGMENT}
-  query adminCompanies(
-    $id: Int!
-    $activityAfter: Date
-    $companyIds: [Int]
-  ) {
+  query adminCompanies($id: Int!, $activityAfter: Date, $companyIds: [Int]) {
     user(id: $id) {
       adminedCompanies(companyIds: $companyIds) {
         id
@@ -259,11 +255,21 @@ export const ADMIN_REFRESH_REGULATION_COMPUTATIONS_QUERY = gql`
 export const ADMIN_DELETED_MISSIONS_QUERY = gql`
   ${FRAGMENT_LOCATION_FULL}
   ${FRAGMENT_ACTIVITY}
-  query refreshDeletedMissions($id: Int!, $companyIds: [Int], $first: Int, $fromTime: TimeStamp, $untilTime: TimeStamp) {
+  query refreshDeletedMissions(
+    $id: Int!
+    $companyIds: [Int]
+    $first: Int
+    $fromTime: TimeStamp
+    $untilTime: TimeStamp
+  ) {
     user(id: $id) {
       adminedCompanies(companyIds: $companyIds) {
         id
-        missionsDeleted(first: $first, fromTime: $fromTime, untilTime: $untilTime) {
+        missionsDeleted(
+          first: $first
+          fromTime: $fromTime
+          untilTime: $untilTime
+        ) {
           edges {
             node {
               id
@@ -342,10 +348,20 @@ export const ADMIN_WORK_DAYS_QUERY = gql`
           firstName
           lastName
         }
-        workDays(fromDate: $activityAfter, untilDate: $activityBefore, first: $maxWorkDaysRange, after: $workDaysAfter, userIds: $workDaysUserIds) {
+        workDays(
+          fromDate: $activityAfter
+          untilDate: $activityBefore
+          first: $maxWorkDaysRange
+          after: $workDaysAfter
+          userIds: $workDaysUserIds
+        ) {
           ...WorkDayData
         }
-        missions(fromTime: $endedMissionsAfter, untilTime: $endedMissionsBefore, onlyEndedMissions: false) {
+        missions(
+          fromTime: $endedMissionsAfter
+          untilTime: $endedMissionsBefore
+          onlyEndedMissions: false
+        ) {
           edges {
             node {
               id
@@ -674,7 +690,11 @@ export const DASHBOARD_HOME_QUERY = gql`
           pendingInvitationEmploymentIds
           hasAnyMissionThisWeek
         }
-        regulatoryAlertsRecap(month: $month, fromDate: $fromDate, toDate: $toDate) {
+        regulatoryAlertsRecap(
+          month: $month
+          fromDate: $fromDate
+          toDate: $toDate
+        ) {
           hasAnyComputation
           dailyAlerts {
             alertsType

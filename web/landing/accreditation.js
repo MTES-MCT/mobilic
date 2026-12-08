@@ -23,9 +23,8 @@ const InnerSecurityAccreditation = () => {
     <>
       <h1>Sécurité</h1>
       <p>
-        Mobilic a obtenu l’homologation sécurité décernée par l’Agence 
-        nationale de la sécurité des systèmes d’information (ANSSI) 
-        le 22 décembre 2025.
+        Mobilic a obtenu l’homologation sécurité décernée par l’Agence nationale
+        de la sécurité des systèmes d’information (ANSSI) le 22 décembre 2025.
       </p>
       <p>
         Mobilic est hébergé chez{" "}

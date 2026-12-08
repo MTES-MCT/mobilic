@@ -6,7 +6,7 @@ import { useSnackbarAlerts } from "../../common/Snackbar";
 import { formatApiError } from "common/utils/errors";
 import { ToggleSwitch } from "@codegouvfr/react-dsfr/ToggleSwitch";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   hint: {
     color: fr.colors.decisions.text.mention.grey.default,
     fontSize: "0.875rem",

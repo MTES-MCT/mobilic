@@ -50,7 +50,7 @@ class Api {
       this.apolloClient = new ApolloClient({
         uri: this.uri,
         link: ApolloLink.from([
-          onError((error) => {
+          onError(error => {
             if (isAuthenticationError(error)) {
               this.logout({});
             }
@@ -66,7 +66,7 @@ class Api {
             return forward(operation);
           }),
           ApolloLink.split(
-            (operation) => !!operation.getContext().nonPublicApi,
+            operation => !!operation.getContext().nonPublicApi,
             new HttpLink({
               uri: this.nonPublicUri,
               credentials: "same-origin"
@@ -203,7 +203,7 @@ class Api {
 
   async downloadFileHttpQuery(queryInfo, options = {}) {
     const response = await this.httpQuery(queryInfo, options);
-    const blob = await response.blob().catch((err) => console.log(err));
+    const blob = await response.blob().catch(err => console.log(err));
     const fileName = response.headers
       .get("Content-Disposition")
       .split("filename=")[1]
@@ -285,13 +285,13 @@ class Api {
       this.responseHandlers[request.apiResponseHandlerName] || {};
     // 0. Resolve temporary IDs if they exist
     const identityMap = this.store.identityMap();
-    ["storeInfo", "variables"].forEach((requestProp) => {
+    ["storeInfo", "variables"].forEach(requestProp => {
       [
         "activityId",
         "missionId",
         "currentActivityId",
         "missionLocationId"
-      ].forEach((field) => {
+      ].forEach(field => {
         if (request[requestProp] && identityMap[request[requestProp][field]]) {
           request[requestProp][field] =
             identityMap[request[requestProp][field]];
@@ -365,13 +365,13 @@ class Api {
     if (hasFcToken) {
       window.location.href = buildFCLogoutUrl(postFCLogoutRedirect);
       // Effectively stop JS execution
-      const waitUntilLocationChange = new Promise((resolve) =>
+      const waitUntilLocationChange = new Promise(resolve =>
         setTimeout(resolve, 5000)
       );
       await waitUntilLocationChange;
     } else if (hasAcToken) {
       window.location.href = buildAgentConnectLogoutUrl(postFCLogoutRedirect);
-      const waitUntilLocationChange = new Promise((resolve) =>
+      const waitUntilLocationChange = new Promise(resolve =>
         setTimeout(resolve, 5000)
       );
       await waitUntilLocationChange;

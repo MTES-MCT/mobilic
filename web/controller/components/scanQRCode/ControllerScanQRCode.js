@@ -18,7 +18,7 @@ import { Main } from "../../../common/semantics/Main";
 import { ControllerBackButton } from "./ControllerBackButton";
 import { CONTROLLER_SCAN_CODE } from "common/utils/apiQueries/controller";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   container: {
     paddingTop: theme.spacing(3),
     paddingBottom: theme.spacing(7),
@@ -66,18 +66,17 @@ export function ControllerScanQRCode() {
     );
   };
 
-  const managePermissionState = (state) => {
+  const managePermissionState = state => {
     if (state === "denied") {
       displayCameraDeniedAlert();
     }
   };
 
-  const isPermissionDeniedOnSafari = (error) =>
-    error?.name === "NotAllowedError";
+  const isPermissionDeniedOnSafari = error => error?.name === "NotAllowedError";
 
   React.useEffect(() => {
     if (navigator.permissions) {
-      navigator.permissions.query({ name: "camera" }).then((res) => {
+      navigator.permissions.query({ name: "camera" }).then(res => {
         managePermissionState(res.state);
         res.onchange = () => {
           managePermissionState(res.state);
@@ -86,7 +85,7 @@ export function ControllerScanQRCode() {
     }
   }, []);
 
-  const getNewTokenFromOldQRCode = (scannedCode) => {
+  const getNewTokenFromOldQRCode = scannedCode => {
     try {
       if (
         scannedCode.startsWith(`${window.location.origin}/control/user-history`)
@@ -102,7 +101,7 @@ export function ControllerScanQRCode() {
     }
   };
 
-  const onScanQRCode = async (scannedResult) => {
+  const onScanQRCode = async scannedResult => {
     withLoadingScreen(async () => {
       try {
         const scannedCode = Array.isArray(scannedResult)
@@ -156,8 +155,8 @@ export function ControllerScanQRCode() {
             <div className={"camera-box"}>
               <Scanner
                 constraints={{
-                  facingMode: 'environment',
-                  aspectRatio: 1,
+                  facingMode: "environment",
+                  aspectRatio: 1
                 }}
                 styles={{
                   container: {
@@ -169,12 +168,12 @@ export function ControllerScanQRCode() {
                     zIndex: -1
                   }
                 }}
-                onScan={(result) => {
+                onScan={result => {
                   if (result) {
                     onScanQRCode(result);
                   }
                 }}
-                onError={(error) => {
+                onError={error => {
                   if (error) {
                     if (isPermissionDeniedOnSafari(error)) {
                       displayCameraDeniedAlert();
@@ -184,7 +183,7 @@ export function ControllerScanQRCode() {
                 }}
                 className={classes.qrCodeScan}
                 components={{
-                   finder: false,
+                  finder: false
                 }}
                 allowMultiple={false}
                 scanDelay={500}

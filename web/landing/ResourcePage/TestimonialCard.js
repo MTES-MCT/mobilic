@@ -8,7 +8,7 @@ export function TestimonialCard({
   ImageComponent,
   sentence,
   author,
-  position,
+  position
 }) {
   const classes = resourceCardsClasses();
 

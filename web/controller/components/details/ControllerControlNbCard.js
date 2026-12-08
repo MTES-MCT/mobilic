@@ -34,7 +34,7 @@ const useStyles = makeStyles(theme => ({
   compactCard: {
     "& .fr-card__content": {
       padding: "0.75rem 1rem 0",
-      fontSize: props => props.isOnDesktop ? "1rem" : "0.875rem"
+      fontSize: props => (props.isOnDesktop ? "1rem" : "0.875rem")
     },
     "& .fr-card__end": {
       display: "none"
@@ -46,7 +46,8 @@ const useStyles = makeStyles(theme => ({
   },
   smallIcon: {
     "&::before": {
-      "--icon-size": props => props.isOnDesktop ? "1rem !important" : "0.75rem !important"
+      "--icon-size": props =>
+        props.isOnDesktop ? "1rem !important" : "0.75rem !important"
     }
   },
   details: {
@@ -97,55 +98,103 @@ export function ControllerControlNbCards({
   const classes = useStyles({ isOnDesktop });
   return (
     <Stack direction="row" columnGap={1}>
-      
       {(nbWorkingDays || nbWorkingDays === 0) && (
-        <Card 
-        className={`fr-card ${classes.compactCard}`} style={{ flexGrow: 1, boxShadow: "0 5px var(--text-action-high-blue-france)" }}
-        background
-        border
-        desc={
-          <Stack direction="column" rowGap={1}>
-            <Box display="flex" alignItems="center" gap={1}>
-              <Box display="flex" alignItems="center" gap={1} flexGrow={1}>
-                <i className={`fr-icon-corner-down-right-line ${classes.smallIcon}`} style={{ color: "var(--text-action-high-blue-france)" }} aria-hidden="true" />
-                <Typography component="span" variant="body2" color="text.secondary">
-                  dont ajoutées a posteriori
-                </Typography>
+        <Card
+          className={`fr-card ${classes.compactCard}`}
+          style={{
+            flexGrow: 1,
+            boxShadow: "0 5px var(--text-action-high-blue-france)"
+          }}
+          background
+          border
+          desc={
+            <Stack direction="column" rowGap={1}>
+              <Box display="flex" alignItems="center" gap={1}>
+                <Box display="flex" alignItems="center" gap={1} flexGrow={1}>
+                  <i
+                    className={`fr-icon-corner-down-right-line ${classes.smallIcon}`}
+                    style={{ color: "var(--text-action-high-blue-france)" }}
+                    aria-hidden="true"
+                  />
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    color="text.secondary"
+                  >
+                    dont ajoutées a posteriori
+                  </Typography>
+                </Box>
+                <Box display="flex">
+                  <Typography
+                    component="span"
+                    fontWeight={600}
+                    fontSize={15}
+                    style={{ color: "var(--text-action-high-blue-france)" }}
+                  >
+                    {daysAddedPosterioriNumber || 0}
+                  </Typography>
+                </Box>
               </Box>
-              <Box display="flex">
-                <Typography component="span" fontWeight={600} fontSize={15} style={{ color: "var(--text-action-high-blue-france)" }}>
-                  {daysAddedPosterioriNumber || 0}
-                </Typography>
+              <Box display="flex" alignItems="center" gap={1}>
+                <Box display="flex" alignItems="center" gap={1} flexGrow={1}>
+                  <i
+                    className={`fr-icon-corner-down-right-line ${classes.smallIcon}`}
+                    style={{ color: "var(--text-action-high-blue-france)" }}
+                    aria-hidden="true"
+                  />
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    color="text.secondary"
+                  >
+                    dont modifiées
+                  </Typography>
+                </Box>
+                <Box display="flex">
+                  <Typography
+                    component="span"
+                    fontWeight={600}
+                    fontSize={15}
+                    style={{ color: "var(--text-action-high-blue-france)" }}
+                  >
+                    {daysModifiedNumber || 0}
+                  </Typography>
+                </Box>
+              </Box>
+            </Stack>
+          }
+          footer={
+            <a
+              href="#"
+              className={`fr-link fr-icon-arrow-right-line fr-link--icon-right ${classes.details}`}
+              onClick={e => {
+                e.preventDefault();
+                onChangeTab("history");
+              }}
+            >
+              Voir le détail
+            </a>
+          }
+          size="medium"
+          title={
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent="space-between"
+              width="100%"
+            >
+              <Typography component="span" variant="body1" fontWeight={600}>
+                Journées enregistrées
+              </Typography>
+              <Box display="flex" justifyContent="center">
+                <Badge noIcon severity="info">
+                  {nbWorkingDays}
+                </Badge>
               </Box>
             </Box>
-            <Box display="flex" alignItems="center" gap={1}>
-              <Box display="flex" alignItems="center" gap={1} flexGrow={1}>
-                <i className={`fr-icon-corner-down-right-line ${classes.smallIcon}`} style={{ color: "var(--text-action-high-blue-france)" }} aria-hidden="true" />
-                <Typography component="span" variant="body2" color="text.secondary">
-                  dont modifiées
-                </Typography>
-              </Box>
-              <Box display="flex">
-                <Typography component="span" fontWeight={600} fontSize={15} style={{ color: "var(--text-action-high-blue-france)" }}>
-                  {daysModifiedNumber || 0}
-                </Typography>
-              </Box>
-            </Box>
-          </Stack>
-        }
-        footer={<a href="#" className={`fr-link fr-icon-arrow-right-line fr-link--icon-right ${classes.details}`} onClick={(e) => { e.preventDefault(); onChangeTab("history"); }}>Voir le détail</a>}
-        size="medium"
-        title={
-          <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
-            <Typography component="span" variant="body1" fontWeight={600}>
-              Journées enregistrées
-            </Typography>
-            <Box display="flex" justifyContent="center">
-              <Badge noIcon severity="info">{nbWorkingDays}</Badge>
-            </Box>
-          </Box>
-        }
-        titleAs="h3"/>
+          }
+          titleAs="h3"
+        />
       )}
       {(nbAlerts || nbAlerts === 0) && (
         <ControllerControlNbCard

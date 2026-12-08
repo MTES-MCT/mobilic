@@ -62,25 +62,25 @@ const useStyles = makeStyles(theme => ({
   infringementLabel: {
     color: "var(--text-title-grey)",
     fontSize: "1.125rem", // fr-text--lg
-    fontWeight: 600,
+    fontWeight: 600
   },
   smallInfringementLabel: {
     fontSize: "0.875rem !important",
     color: "var(--text-mention-grey)",
-    fontWeight: 500,
+    fontWeight: 500
   },
   customInfractionsSection: {
     display: "flex",
-    flexDirection: "column",
+    flexDirection: "column"
   },
   infoText: {
-    marginBottom: theme.spacing(1),
+    marginBottom: theme.spacing(1)
   },
   infractionsSectionHeader: {
     gap: theme.spacing(2),
     display: "flex",
     flexDirection: "column",
-    alignItems: "flex-start",
+    alignItems: "flex-start"
   }
 }));
 
@@ -139,24 +139,24 @@ export function UserReadAlerts({
 
   const [editSection, setEditSection] = React.useState(null);
 
-  const reportInfraction = (section) => {
+  const reportInfraction = section => {
     setEditSection(section);
     setIsReportingInfractions(true);
   };
 
   const handleAddCustomInfractions = () => {
-    setNatinfViewMode('search');
+    setNatinfViewMode("search");
   };
 
   const handleConfirmCustomInfractions = () => {
     const customInfractionsForAPI = getCustomInfractionsForAPI();
     if (customInfractionsForAPI.length === 0) {
-      setNatinfViewMode('list');
+      setNatinfViewMode("list");
       setEditSection(null);
       return;
     }
     // Build merged list synchronously to avoid stale closure in saveInfractions
-    const newEntries = customInfractionsForAPI.map((ci) => ({
+    const newEntries = customInfractionsForAPI.map(ci => ({
       sanction: ci.sanction,
       date: ci.dateStr ? strToUnixTimestamp(ci.dateStr) : null,
       type: ci.type,
@@ -171,32 +171,35 @@ export function UserReadAlerts({
     const mergedInfractions = [...observedInfractions, ...newEntries];
     addCustomInfractions(customInfractionsForAPI);
     clearCustomInfractions();
-    setNatinfViewMode('list');
+    setNatinfViewMode("list");
     setEditSection(null);
     saveInfractions({ infractionsOverride: mergedInfractions });
   };
 
-  const isCtt = controllerUserInfo?.isCtt || false
+  const isCtt = controllerUserInfo?.isCtt || false;
 
   const _groupedAlerts = groupedAlerts ?? infractionsGroupedAlerts;
-  
+
   // Separate computed infractions from custom NATINF infractions
   const computedInfractions = React.useMemo(
     () => _groupedAlerts?.filter(group => group.type !== "custom") || [],
     [_groupedAlerts]
   );
-  
+
   const reportedCustomInfractions = React.useMemo(
     () => _groupedAlerts?.filter(group => group.type === "custom") || [],
     [_groupedAlerts]
   );
 
   // Section visibility logic
-  const showComputedSection = computedInfractions.length > 0 && (!isReportingInfractions || editSection === 'computed');
+  const showComputedSection =
+    computedInfractions.length > 0 &&
+    (!isReportingInfractions || editSection === "computed");
   const showCustomSection = isReportingInfractions
-    ? editSection === 'custom' && (reportedCustomInfractions.length > 0 || !isCtt)
+    ? editSection === "custom" &&
+      (reportedCustomInfractions.length > 0 || !isCtt)
     : reportedCustomInfractions.length > 0;
-  
+
   const businessTypes = React.useMemo(
     () => getBusinessTypesFromGroupedAlerts(computedInfractions),
     [computedInfractions]
@@ -204,7 +207,7 @@ export function UserReadAlerts({
 
   const updateInfractionsTitle = React.useMemo(
     () =>
-      controlType === CONTROL_TYPES.LIC_PAPIER.label && editSection !== 'custom'
+      controlType === CONTROL_TYPES.LIC_PAPIER.label && editSection !== "custom"
         ? HELPER_TEXT_LIC_PAPIER
         : HELPER_TEXT_SEVERAL_INFRACTIONS,
     [totalAlertsNumber, controlType, editSection]
@@ -219,7 +222,7 @@ export function UserReadAlerts({
     [controlType, isReportingInfractions, controlData.pictures, isDesktop]
   );
 
-  const handleRemoveCustomInfractionsBySanction = async (sanction) => {
+  const handleRemoveCustomInfractionsBySanction = async sanction => {
     return new Promise(resolve => {
       modals.open("confirmationRemoveInfringementModal", {
         handleCancel: () => resolve(false),
@@ -229,36 +232,46 @@ export function UserReadAlerts({
         }
       });
     });
-  }
+  };
 
   const handleCancelInfractions = () => {
     setEditSection(null);
     clearCustomInfractions();
     cancelInfractions();
-  }
+  };
 
   const handleSaveInfractions = () => {
     setEditSection(null);
     saveInfractions();
-  }
+  };
 
-  if (natinfViewMode === 'search') {
+  if (natinfViewMode === "search") {
     return (
       <NatinfSearchView
-        onClose={() => setNatinfViewMode('list')}
+        onClose={() => setNatinfViewMode("list")}
         onConfirm={handleConfirmCustomInfractions}
         customInfractions={customInfractions}
         addDayToCustomInfraction={addDayToCustomInfraction}
         removeDayFromCustomInfraction={removeDayFromCustomInfraction}
         removeCustomInfraction={removeCustomInfraction}
-        controlTime={controlData.qrCodeGenerationTime || controlData.controlTime}
+        controlTime={
+          controlData.qrCodeGenerationTime || controlData.controlTime
+        }
         clearCustomInfractions={clearCustomInfractions}
       />
     );
   }
 
   return (
-    <Container maxWidth={displayPictures ? "lg" : "md"} sx={{ padding: 0, ...(isReportingInfractions ? { height: "calc(100vh - 64px)", overflow: "auto" } : { minHeight: "calc(100vh - 200px)" }) }}>
+    <Container
+      maxWidth={displayPictures ? "lg" : "md"}
+      sx={{
+        padding: 0,
+        ...(isReportingInfractions
+          ? { height: "calc(100vh - 64px)", overflow: "auto" }
+          : { minHeight: "calc(100vh - 200px)" })
+      }}
+    >
       {controlType === CONTROL_TYPES.MOBILIC.label && (
         <DisplayBusinessTypes businessTypes={businessTypes} />
       )}
@@ -271,88 +284,104 @@ export function UserReadAlerts({
           )}
           <Grid item xs={displayPictures ? 7 : 12}>
             <Stack direction="column" rowGap={2}>
-                {/* Computed infractions section */}
-                {showComputedSection && (
-                  <div className={classes.customInfractionsSection}>
-                    {!isReportingInfractions ? (
-                      <TitleContainer>
-                        <FieldTitle component="h2" className={classes.infringementLabel}>
+              {/* Computed infractions section */}
+              {showComputedSection && (
+                <div className={classes.customInfractionsSection}>
+                  {!isReportingInfractions ? (
+                    <TitleContainer>
+                      <FieldTitle
+                        component="h2"
+                        className={classes.infringementLabel}
+                      >
+                        Infractions calculées par Mobilic
+                      </FieldTitle>
+                      <Button
+                        priority="primary"
+                        onClick={() => reportInfraction("computed")}
+                        size="small"
+                      >
+                        Modifier
+                      </Button>
+                    </TitleContainer>
+                  ) : (
+                    <div className={classes.infractionsSectionHeader}>
+                      <Typography>{updateInfractionsTitle}</Typography>
+                      {controlType === CONTROL_TYPES.MOBILIC.label &&
+                        isReportingInfractions && <WarningComputedAlerts />}
+                      {controlType !== CONTROL_TYPES.LIC_PAPIER.label && (
+                        <FieldTitle
+                          component="h2"
+                          className={classes.smallInfringementLabel}
+                        >
                           Infractions calculées par Mobilic
                         </FieldTitle>
-                        <Button
-                          priority="primary"
-                          onClick={() => reportInfraction('computed')}
-                          size="small"
-                        >
-                          Modifier
-                        </Button>
-                      </TitleContainer>
-                    ) : (
-                      <div className={classes.infractionsSectionHeader}>
-                        <Typography>{updateInfractionsTitle}</Typography>
-                        {controlType === CONTROL_TYPES.MOBILIC.label && isReportingInfractions && (
-                          <WarningComputedAlerts />
-                        )}
-                        {
-                          controlType !== CONTROL_TYPES.LIC_PAPIER.label &&
-                          <FieldTitle component="h2" className={classes.smallInfringementLabel} >
-                            Infractions calculées par Mobilic
-                          </FieldTitle>
-                        }
-                      </div>
-                    )}
+                      )}
+                    </div>
+                  )}
+                  <List>
+                    {computedInfractions.sort(sanctionComparator).map(group => (
+                      <ListItem
+                        key={`${group.type}_${group.sanction}`}
+                        disableGutters
+                        disablePadding
+                        sx={{ marginBottom: "8px" }}
+                      >
+                        <AlertGroup
+                          {...group}
+                          setPeriodOnFocus={setPeriodOnFocus}
+                          onChangeTab={onChangeTab}
+                          readOnlyAlerts={readOnlyAlerts}
+                          titleProps={{ component: "h3" }}
+                          displayBusinessType={
+                            businessTypes && businessTypes.length > 1
+                          }
+                          textSize="1rem" // fr-text (16px)
+                        />
+                      </ListItem>
+                    ))}
+                  </List>
+                </div>
+              )}
+
+              {/* Custom infractions section */}
+              {showCustomSection && (
+                <div
+                  className={classes.customInfractionsSection}
+                  style={{ gap: isReportingInfractions ? 0 : "1rem" }}
+                >
+                  {!isReportingInfractions ? (
+                    <TitleContainer>
+                      <FieldTitle
+                        component="h2"
+                        className={classes.infringementLabel}
+                      >
+                        Autre(s) infraction(s) constatée(s)
+                      </FieldTitle>
+                      <Button
+                        priority="primary"
+                        onClick={() => reportInfraction("custom")}
+                        size="small"
+                      >
+                        Modifier
+                      </Button>
+                    </TitleContainer>
+                  ) : (
+                    <div className={classes.infractionsSectionHeader}>
+                      <Typography>{updateInfractionsTitle}</Typography>
+                      <FieldTitle
+                        component="h2"
+                        className={classes.smallInfringementLabel}
+                        sx={{ marginTop: 0 }}
+                      >
+                        Autre(s) infraction(s) constatée(s)
+                      </FieldTitle>
+                    </div>
+                  )}
+                  {reportedCustomInfractions.length > 0 ? (
                     <List>
-                      {computedInfractions.sort(sanctionComparator).map(group => (
-                        <ListItem
-                          key={`${group.type}_${group.sanction}`}
-                          disableGutters
-                          disablePadding
-                          sx={{ marginBottom: "8px" }}
-                        >
-                          <AlertGroup
-                            {...group}
-                            setPeriodOnFocus={setPeriodOnFocus}
-                            onChangeTab={onChangeTab}
-                            readOnlyAlerts={readOnlyAlerts}
-                            titleProps={{ component: "h3" }}
-                            displayBusinessType={
-                              businessTypes && businessTypes.length > 1
-                            }
-                            textSize="1rem" // fr-text (16px)
-                          />
-                        </ListItem>
-                      ))}
-                    </List>
-                  </div>
-                )}
-                
-                {/* Custom infractions section */}
-                {showCustomSection && (
-                  <div className={classes.customInfractionsSection} style={{ gap: isReportingInfractions ? 0 : "1rem" }}>
-                    {!isReportingInfractions ? (
-                      <TitleContainer>
-                        <FieldTitle component="h2" className={classes.infringementLabel}>
-                          Autre(s) infraction(s) constatée(s)
-                        </FieldTitle>
-                        <Button
-                          priority="primary"
-                          onClick={() => reportInfraction('custom')}
-                          size="small"
-                        >
-                          Modifier
-                        </Button>
-                      </TitleContainer>
-                    ) : (
-                      <div className={classes.infractionsSectionHeader}>
-                        <Typography>{updateInfractionsTitle}</Typography>
-                        <FieldTitle component="h2" className={classes.smallInfringementLabel} sx={{ marginTop: 0 }}>
-                          Autre(s) infraction(s) constatée(s)
-                        </FieldTitle>
-                      </div>
-                    )}
-                    {reportedCustomInfractions.length > 0 ? (
-                      <List>
-                        {reportedCustomInfractions.sort(sanctionComparator).map(group => (
+                      {reportedCustomInfractions
+                        .sort(sanctionComparator)
+                        .map(group => (
                           <ListItem
                             key={`${group.type}_${group.sanction}`}
                             disableGutters
@@ -366,22 +395,30 @@ export function UserReadAlerts({
                               readOnlyAlerts={readOnlyAlerts}
                               titleProps={{ component: "h3" }}
                               displayBusinessType={false}
-                              onDelete={isReportingInfractions && editSection === 'custom' ? () => handleRemoveCustomInfractionsBySanction(group.sanction) : undefined}
+                              onDelete={
+                                isReportingInfractions &&
+                                editSection === "custom"
+                                  ? () =>
+                                      handleRemoveCustomInfractionsBySanction(
+                                        group.sanction
+                                      )
+                                  : undefined
+                              }
                             />
                           </ListItem>
                         ))}
-                      </List>
-                    ) : null}
-                  </div>
-                )}
-                {!!mostRecentInfractionsUpdateTime && (
-                  <Description noMargin>
-                    {`Dernière modification le ${prettyFormatDayHour(
-                      mostRecentInfractionsUpdateTime
-                    )}`}
-                  </Description>
-                )}
-              
+                    </List>
+                  ) : null}
+                </div>
+              )}
+              {!!mostRecentInfractionsUpdateTime && (
+                <Description noMargin>
+                  {`Dernière modification le ${prettyFormatDayHour(
+                    mostRecentInfractionsUpdateTime
+                  )}`}
+                </Description>
+              )}
+
               {/* "Ajouter des infractions" visible in both edit sections */}
               {isReportingInfractions && !isCtt && (
                 <Button
@@ -392,19 +429,21 @@ export function UserReadAlerts({
                   size="small"
                   style={{
                     marginTop: 15,
-                    padding: "8px 16px",
+                    padding: "8px 16px"
                   }}
                 >
                   Ajouter des infractions
                 </Button>
               )}
-              
+
               {/* Show message if no infractions at all */}
-              {computedInfractions.length === 0 && reportedCustomInfractions.length === 0 && !isReportingInfractions && (
-                <Typography className={classes.italicInfo}>
-                  Il n'y a aucune alerte réglementaire sur la période
-                </Typography>
-              )}
+              {computedInfractions.length === 0 &&
+                reportedCustomInfractions.length === 0 &&
+                !isReportingInfractions && (
+                  <Typography className={classes.italicInfo}>
+                    Il n'y a aucune alerte réglementaire sur la période
+                  </Typography>
+                )}
               <>
                 {!isReportingInfractions &&
                   controlType === CONTROL_TYPES.MOBILIC.label && (
@@ -441,7 +480,7 @@ export function UserReadAlerts({
             {
               onClick: handleSaveInfractions,
               children: "Enregistrer"
-            },
+            }
           ]}
           inlineLayoutWhen="always"
           alignment="right"

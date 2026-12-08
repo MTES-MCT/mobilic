@@ -77,7 +77,7 @@ export default function C1BExportModal({
 
   React.useEffect(() => {
     setCompanies(
-      companies.map((c) => {
+      companies.map(c => {
         return { ...c, selected: c.id === defaultCompany.id };
       })
     );
@@ -92,13 +92,13 @@ export default function C1BExportModal({
     setMaxDate(defaultMaxDate);
   }, [open]);
 
-  const handleUserFilterChange = (newUsers) => {
+  const handleUserFilterChange = newUsers => {
     const unselectedTeams = unselectAndGetAllTeams(teams);
     setTeams(unselectedTeams);
     setUsers(newUsers);
   };
 
-  const handleTeamFilterChange = (newTeams) => {
+  const handleTeamFilterChange = newTeams => {
     const usersToSelect = getUsersToSelectFromTeamSelection(newTeams, users);
     setUsers(usersToSelect);
     setTeams(newTeams);
@@ -109,7 +109,12 @@ export default function C1BExportModal({
       open={open}
       handleClose={handleClose}
       title={
-        <Typography variant="h2" component="h1" mt={2} className={classes.subtitle}>
+        <Typography
+          variant="h2"
+          component="h1"
+          mt={2}
+          className={classes.subtitle}
+        >
           Générer des fichiers C1B
         </Typography>
       }
@@ -223,7 +228,7 @@ export default function C1BExportModal({
                   disableCloseOnSelect={false}
                   disableMaskedInput={true}
                   maxDate={today}
-                  renderInput={(props) => (
+                  renderInput={props => (
                     <TextField
                       {...props}
                       required
@@ -249,7 +254,7 @@ export default function C1BExportModal({
                   disableCloseOnSelect={false}
                   disableMaskedInput={true}
                   maxDate={today}
-                  renderInput={(props) => (
+                  renderInput={props => (
                     <TextField
                       {...props}
                       required
@@ -276,17 +281,17 @@ export default function C1BExportModal({
         <>
           <LoadingButton
             disabled={!minDate || !maxDate || dateRangeError}
-            onClick={async (e) => {
-              let selectedCompanies = _companies.filter((c) => c.selected);
+            onClick={async e => {
+              let selectedCompanies = _companies.filter(c => c.selected);
               if (selectedCompanies.length === 0)
                 selectedCompanies = _companies;
-              let selectedUsers = users.filter((u) => u.selected);
+              let selectedUsers = users.filter(u => u.selected);
               const options = {
-                company_ids: selectedCompanies.map((c) => c.id),
+                company_ids: selectedCompanies.map(c => c.id),
                 employee_version: employeeVersion
               };
               if (selectedUsers.length > 0)
-                options["user_ids"] = selectedUsers.map((u) => u.id);
+                options["user_ids"] = selectedUsers.map(u => u.id);
               if (minDate) options["min_date"] = isoFormatLocalDate(minDate);
               if (maxDate) options["max_date"] = isoFormatLocalDate(maxDate);
               options["with_digital_signatures"] = sign;

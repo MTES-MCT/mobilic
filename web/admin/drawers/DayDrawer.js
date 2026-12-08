@@ -13,7 +13,7 @@ export function DayDrawerContextProvider({ children }) {
     <DayDrawerContext.Provider
       value={{
         openedWorkday: workdayOnFocus,
-        openWorkday: (workday) => setWorkdayOnFocus(workday)
+        openWorkday: workday => setWorkdayOnFocus(workday)
       }}
     >
       <Drawer

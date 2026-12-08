@@ -1,104 +1,105 @@
 table.certificate {
-    border: 1px solid var(--border-contrast-grey);
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
+  border: 1px solid var(--border-contrast-grey);
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
 
-    th, td {
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--border-contrast-grey);
-        color: #3A3A3A;
+  th,
+  td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-contrast-grey);
+    color: #3a3a3a;
+  }
+
+  th {
+    background-color: var(--background-default-grey-hover);
+    font-size: 0.875rem;
+
+    &.base {
+      text-align: left;
+      width: 220px;
+      box-sizing: border-box;
     }
 
-    th {
-        background-color: var(--background-default-grey-hover);
-        font-size: 0.875rem;
+    &.your-score {
+      background-color: #3965ea;
+      color: #f4f8ff;
+    }
+    &.active {
+      &.bronze {
+        background-color: #e9a866;
+        color: #855d48;
+      }
+      &.silver {
+        background-color: #dbdbdb;
+      }
+      &.gold {
+        color: #66673d;
+        background-color: #face3d;
+      }
+      &.diamond {
+        color: #006a6f;
+        background-color: #caedf0;
+      }
+    }
+  }
 
-        &.base {
-            text-align: left;
-            width: 220px;
-            box-sizing: border-box;
-        }
+  td.definition {
+    min-height: 72px;
+    font-size: 0.875rem;
+  }
 
-        &.your-score {
-            background-color: #3965EA;
-            color: #F4F8FF;
-        }
-        &.active {
-            &.bronze {
-                background-color: #E9A866;
-                color: #855D48;
-            }
-            &.silver {
-                background-color: #DBDBDB;
-            }
-            &.gold {
-                color: #66673D;
-                background-color: #FACE3D;
-            }
-            &.diamond {
-                color: #006A6F;
-                background-color: #CAEDF0;
-            }
-        }
+  td.value {
+    min-width: 130px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+
+    &.active {
+      &.bronze {
+        background-color: #f7ebe5;
+      }
+      &.silver {
+        background-color: #eeeeee;
+      }
+      &.gold {
+        background-color: #fef7da;
+      }
+      &.diamond {
+        background-color: #e5fbfd;
+      }
+    }
+    &.my-score {
+      background-color: #dae9ff;
     }
 
-    td.definition {
-        min-height: 72px;
-        font-size: 0.875rem,
+    span.suffix {
+      font-weight: 400;
+      margin-left: 6px;
+      font-size: 0.875rem;
     }
-
-    td.value {
-        min-width: 130px;
-        text-align: center;
-        font-weight: bold;
-        font-size: 1.2rem;
-
-        &.active {
-            &.bronze {
-                background-color: #F7EBE5;
-            }
-            &.silver {
-                background-color: #EEEEEE;
-            }
-            &.gold {
-                background-color: #FEF7DA;
-            }
-            &.diamond {
-                background-color: #E5FBFD;
-            }
-        }
-        &.my-score {
-            background-color: #DAE9FF;
-        }
-
-        span.suffix {
-            font-weight: 400;
-            margin-left: 6px;
-            font-size: 0.875rem;
-        }
-    }
+  }
 }
 
 p.fr-badge {
-    &.bronze {
-        color: #855D48;
-        background-color: #FBF5F2;
-    }
-    &.silver {
-        color: #3A3A3A;
-        background-color: #F6F6F6;
-    }
-    &.gold {
-        color: #66673D;
-        background-color: #FEF7DA;
-    }
-    &.diamond {
-        color: #006A6F;
-        background-color: #E5FBFD;
-    }
-    &.white-background {
-        background-color: white;
-        color: #3A3A3A;
-    }
+  &.bronze {
+    color: #855d48;
+    background-color: #fbf5f2;
+  }
+  &.silver {
+    color: #3a3a3a;
+    background-color: #f6f6f6;
+  }
+  &.gold {
+    color: #66673d;
+    background-color: #fef7da;
+  }
+  &.diamond {
+    color: #006a6f;
+    background-color: #e5fbfd;
+  }
+  &.white-background {
+    background-color: white;
+    color: #3a3a3a;
+  }
 }

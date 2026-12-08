@@ -62,9 +62,8 @@ export function ExpendituresCard({
         onEditExpenditures && Array.isArray(expenditures)
           ? () => {
               modals.open("expenditures", {
-                currentExpenditures: regroupExpendituresSpendingDateByType(
-                  expenditures
-                ),
+                currentExpenditures:
+                  regroupExpendituresSpendingDateByType(expenditures),
                 title: editModalTitle,
                 missionStartTime: minSpendingDate,
                 missionEndTime: maxSpendingDate,

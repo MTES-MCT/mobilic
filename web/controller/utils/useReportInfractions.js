@@ -9,7 +9,7 @@ import { isoFormatLocalDate, strToUnixTimestamp } from "common/utils/time";
 import { CONTROLLER_SAVE_REPORTED_INFRACTIONS } from "common/utils/apiQueries/controller";
 import { PERIOD_UNITS } from "common/utils/regulation/periodUnitsEnum";
 
-export const useReportInfractions = (controlData) => {
+export const useReportInfractions = controlData => {
   const api = useApi();
   const withLoadingScreen = useLoadingScreen();
   const alerts = useSnackbarAlerts();
@@ -24,10 +24,11 @@ export const useReportInfractions = (controlData) => {
   ] = React.useState(controlData.reportedCustomInfractionsLastUpdateTime);
 
   const mostRecentInfractionsUpdateTime = React.useMemo(
-    () => Math.max(
-      reportedInfractionsLastUpdateTime ?? 0,
-      reportedCustomInfractionsLastUpdateTime ?? 0
-    ),
+    () =>
+      Math.max(
+        reportedInfractionsLastUpdateTime ?? 0,
+        reportedCustomInfractionsLastUpdateTime ?? 0
+      ),
     [reportedInfractionsLastUpdateTime, reportedCustomInfractionsLastUpdateTime]
   );
 
@@ -37,7 +38,7 @@ export const useReportInfractions = (controlData) => {
     React.useState(false);
   const [hasModifiedInfractions, setHasModifiedInfractions] =
     React.useState(false);
-  const [natinfViewMode, setNatinfViewMode] = React.useState('list');
+  const [natinfViewMode, setNatinfViewMode] = React.useState("list");
 
   React.useEffect(() => {
     setReportedInfractionsLastUpdateTime(
@@ -51,8 +52,6 @@ export const useReportInfractions = (controlData) => {
     );
   }, [controlData.reportedCustomInfractionsLastUpdateTime]);
 
-
-
   React.useEffect(() => {
     setObservedInfractions(controlData.observedInfractions);
   }, [controlData.observedInfractions]);
@@ -63,24 +62,29 @@ export const useReportInfractions = (controlData) => {
       : [];
   }, [observedInfractions]);
 
-  const saveInfractions = async ({ showSuccessMessage = true, infractionsOverride = null } = {}) => {
+  const saveInfractions = async ({
+    showSuccessMessage = true,
+    infractionsOverride = null
+  } = {}) => {
     withLoadingScreen(async () => {
       try {
         const infractionsToSave = infractionsOverride ?? observedInfractions;
         const reportedInfractionsPayload = infractionsToSave
-          .filter((infraction) => infraction.isReported)
-          .map(({ date, sanction, unit, type, label, description, articles }) => ({
-            dateStr: isoFormatLocalDate(date),
-            sanction,
-            unit,
-            type,
-            ...(type === "custom" && {
-              customLabel: label,
-              customDescription: description,
-              customArticles: articles
+          .filter(infraction => infraction.isReported)
+          .map(
+            ({ date, sanction, unit, type, label, description, articles }) => ({
+              dateStr: isoFormatLocalDate(date),
+              sanction,
+              unit,
+              type,
+              ...(type === "custom" && {
+                customLabel: label,
+                customDescription: description,
+                customArticles: articles
+              })
             })
-          }));
-        
+          );
+
         const apiResponse = await api.graphQlMutate(
           CONTROLLER_SAVE_REPORTED_INFRACTIONS,
           {
@@ -96,8 +100,7 @@ export const useReportInfractions = (controlData) => {
             newReportedCustomInfractionsLastUpdateTime,
           observedInfractions: newObservedInfractions
         } = apiResponse.data.controllerSaveReportedInfractions;
-        
-        
+
         setReportedInfractionsLastUpdateTime(
           newReportedInfractionsLastUpdateTime
         );
@@ -105,14 +108,13 @@ export const useReportInfractions = (controlData) => {
           newReportedCustomInfractionsLastUpdateTime
         );
 
-        
         const newObservedInfractionsWithDates = newObservedInfractions.map(
-          (o) => ({
+          o => ({
             ...o,
             date: o.date ? strToUnixTimestamp(o.date) : null
           })
         );
-        
+
         setObservedInfractions(newObservedInfractionsWithDates);
         controlData.observedInfractions = newObservedInfractionsWithDates;
         if (showSuccessMessage) {
@@ -156,8 +158,8 @@ export const useReportInfractions = (controlData) => {
   };
 
   const onUpdateInfraction = (sanction, date, checked) => {
-    setObservedInfractions((currentObservedInfractions) =>
-      currentObservedInfractions.map((infraction) =>
+    setObservedInfractions(currentObservedInfractions =>
+      currentObservedInfractions.map(infraction =>
         infraction.date === date && infraction.sanction === sanction
           ? { ...infraction, isReported: checked }
           : infraction
@@ -169,8 +171,8 @@ export const useReportInfractions = (controlData) => {
 
   const onAddInfraction = (sanction, date) => {
     let hasInsertedNewOne = false;
-    setObservedInfractions((currentObservedInfractions) =>
-      currentObservedInfractions.flatMap((infraction) => {
+    setObservedInfractions(currentObservedInfractions =>
+      currentObservedInfractions.flatMap(infraction => {
         if (infraction.sanction !== sanction) {
           return [infraction];
         }
@@ -197,11 +199,10 @@ export const useReportInfractions = (controlData) => {
 
   const onRemoveInfraction = (sanction, date) => {
     const isOnlyOne =
-      observedInfractions.filter(
-        (infraction) => infraction.sanction === sanction
-      ).length === 1;
-    setObservedInfractions((currentObservedInfractions) =>
-      currentObservedInfractions.flatMap((infraction) => {
+      observedInfractions.filter(infraction => infraction.sanction === sanction)
+        .length === 1;
+    setObservedInfractions(currentObservedInfractions =>
+      currentObservedInfractions.flatMap(infraction => {
         if (infraction.sanction !== sanction) {
           return [infraction];
         }
@@ -225,20 +226,22 @@ export const useReportInfractions = (controlData) => {
     setHasModifiedInfractions(true);
   };
 
-  const addCustomInfractions = (customInfractionsForAPI) => {
+  const addCustomInfractions = customInfractionsForAPI => {
     if (!customInfractionsForAPI || customInfractionsForAPI.length === 0) {
       return;
     }
 
-    setObservedInfractions((currentObservedInfractions) => [
+    setObservedInfractions(currentObservedInfractions => [
       ...currentObservedInfractions,
-      ...customInfractionsForAPI.map((customInfraction) => ({
+      ...customInfractionsForAPI.map(customInfraction => ({
         sanction: customInfraction.sanction,
         date: strToUnixTimestamp(customInfraction.dateStr),
         type: customInfraction.type,
         isReported: true,
         isReportable: true,
-        label: (customInfraction.customLabel || "").trim() || customInfraction.sanction,
+        label:
+          (customInfraction.customLabel || "").trim() ||
+          customInfraction.sanction,
         description: (customInfraction.customDescription || "").trim(),
         articles: (customInfraction.customArticles || "").trim(),
         unit: PERIOD_UNITS.DAY,
@@ -248,9 +251,11 @@ export const useReportInfractions = (controlData) => {
     setHasModifiedInfractions(true);
   };
 
-  const removeCustomInfractionsBySanction = (sanction) => {
-    setObservedInfractions((current) =>
-      current.filter(inf => !(inf.sanction === sanction && inf.type === "custom"))
+  const removeCustomInfractionsBySanction = sanction => {
+    setObservedInfractions(current =>
+      current.filter(
+        inf => !(inf.sanction === sanction && inf.type === "custom")
+      )
     );
     setHasModifiedInfractions(true);
   };
@@ -260,7 +265,7 @@ export const useReportInfractions = (controlData) => {
       groupedAlerts
         ? groupedAlerts.reduce(
             (curr, alertsGroup) =>
-              curr + alertsGroup.alerts.filter((alert) => alert.checked).length,
+              curr + alertsGroup.alerts.filter(alert => alert.checked).length,
             0
           )
         : 0,
@@ -273,7 +278,7 @@ export const useReportInfractions = (controlData) => {
         ? groupedAlerts.reduce(
             (curr, alertsGroup) =>
               curr +
-              alertsGroup.alerts.filter((alert) => alert.reportable).length,
+              alertsGroup.alerts.filter(alert => alert.reportable).length,
             0
           )
         : 0,

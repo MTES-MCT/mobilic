@@ -79,7 +79,8 @@ export function DaySummary({
     const existingIds = new Set(
       activitiesWithNextAndPreviousDay.map(a => a.id).filter(Boolean)
     );
-    const userFromActivities = activitiesWithNextAndPreviousDay.find(a => a.user)?.user || null;
+    const userFromActivities =
+      activitiesWithNextAndPreviousDay.find(a => a.user)?.user || null;
     const dismissed = [];
     eventsHistory.forEach(event => {
       if (
@@ -108,9 +109,7 @@ export function DaySummary({
       [...activitiesWithNextAndPreviousDay, ...dismissedActivities]
         .filter(a => !a.isMissionDeleted)
         .map(a =>
-          a.id in disputeUpdates
-            ? { ...a, dispute: disputeUpdates[a.id] }
-            : a
+          a.id in disputeUpdates ? { ...a, dispute: disputeUpdates[a.id] } : a
         )
         .sort((a, b) => (a.startTime || 0) - (b.startTime || 0)),
     [activitiesWithNextAndPreviousDay, dismissedActivities, disputeUpdates]
@@ -136,7 +135,10 @@ export function DaySummary({
     missions.forEach(m => {
       const employeeValidations = (m.validations || []).filter(v => !v.isAdmin);
       if (employeeValidations.length > 0) {
-        map.set(m.id, Math.max(...employeeValidations.map(v => v.receptionTime)));
+        map.set(
+          m.id,
+          Math.max(...employeeValidations.map(v => v.receptionTime))
+        );
       }
     });
     return map;
@@ -155,9 +157,7 @@ export function DaySummary({
 
   const hasActiveDispute = React.useMemo(
     () =>
-      activitiesWithDisputeUpdates.some(
-        a => a.dispute?.status === "created"
-      ),
+      activitiesWithDisputeUpdates.some(a => a.dispute?.status === "created"),
     [activitiesWithDisputeUpdates]
   );
 
@@ -204,32 +204,42 @@ export function DaySummary({
           className="no-margin-no-padding"
           titleProps={{ component: "h2" }}
         >
-          {!shouldDisplayInitialEmployeeVersion && isWithinDisputeDelay && hasActiveDispute && (
-            <p className={classes.disputeNotice}>
-              Les modifications effectuées par le gestionnaire ont été
-              contestées. Le motif de contestation est modifiable pendant{" "}
-              {DISPUTE_DELAY_DAYS} jours.
-            </p>
-          )}
-          {!shouldDisplayInitialEmployeeVersion && isWithinDisputeDelay && hasManagerModifications && !hasActiveDispute && (
-            <p className={classes.disputeNotice}>
-              Cette journée comporte <strong>des temps de travail modifiés</strong> par
-              le gestionnaire. Les modifications sont contestables pendant{" "}
-              {DISPUTE_DELAY_DAYS} jours.
-            </p>
-          )}
-          {!shouldDisplayInitialEmployeeVersion && noManagerModifications && !hasActiveDispute && (
-            <p className={classes.disputeNotice}>
-              Il n'y a pas eu de modifications de la part du gestionnaire.
-            </p>
-          )}
+          {!shouldDisplayInitialEmployeeVersion &&
+            isWithinDisputeDelay &&
+            hasActiveDispute && (
+              <p className={classes.disputeNotice}>
+                Les modifications effectuées par le gestionnaire ont été
+                contestées. Le motif de contestation est modifiable pendant{" "}
+                {DISPUTE_DELAY_DAYS} jours.
+              </p>
+            )}
+          {!shouldDisplayInitialEmployeeVersion &&
+            isWithinDisputeDelay &&
+            hasManagerModifications &&
+            !hasActiveDispute && (
+              <p className={classes.disputeNotice}>
+                Cette journée comporte{" "}
+                <strong>des temps de travail modifiés</strong> par le
+                gestionnaire. Les modifications sont contestables pendant{" "}
+                {DISPUTE_DELAY_DAYS} jours.
+              </p>
+            )}
+          {!shouldDisplayInitialEmployeeVersion &&
+            noManagerModifications &&
+            !hasActiveDispute && (
+              <p className={classes.disputeNotice}>
+                Il n'y a pas eu de modifications de la part du gestionnaire.
+              </p>
+            )}
           <ActivityList
             activities={activitiesWithDisputeUpdates}
             fromTime={dayStart}
             untilTime={dayEnd}
             isMissionEnded={isDayEnded}
             eventsHistory={eventsHistory}
-            shouldDisplayInitialEmployeeVersion={shouldDisplayInitialEmployeeVersion}
+            shouldDisplayInitialEmployeeVersion={
+              shouldDisplayInitialEmployeeVersion
+            }
             validationTimeByMission={validationTimeByMission}
             onDispute={isWithinDisputeDelay ? handleDispute : null}
             onCancelDispute={handleCancelDispute}

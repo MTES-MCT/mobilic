@@ -49,10 +49,10 @@ export function WayHeardOfMobilic({
   const [selectValue, setSelectValue] = React.useState("");
   const [otherValue, setOtherValue] = React.useState("");
 
-  const selectError = React.useMemo(() => touched && !selectValue, [
-    selectValue,
-    touched
-  ]);
+  const selectError = React.useMemo(
+    () => touched && !selectValue,
+    [selectValue, touched]
+  );
 
   const otherError = React.useMemo(
     () =>

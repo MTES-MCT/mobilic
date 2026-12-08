@@ -29,9 +29,7 @@ export function usePushNotifications() {
   const userInfo = store.userInfo();
 
   const supported = isPushSupported();
-  const [permission, setPermission] = React.useState(
-    getPushPermissionStatus()
-  );
+  const [permission, setPermission] = React.useState(getPushPermissionStatus());
   const [vapidKey, setVapidKey] = React.useState(null);
   const [bannerText, setBannerText] = React.useState(null);
 
@@ -87,10 +85,7 @@ export function usePushNotifications() {
   }, [api, store]);
 
   const shouldShowOptIn =
-    supported &&
-    permission === "default" &&
-    !dismissed &&
-    !!vapidKey;
+    supported && permission === "default" && !dismissed && !!vapidKey;
 
   return {
     isSupported: supported,

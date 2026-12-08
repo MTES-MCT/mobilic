@@ -2,7 +2,7 @@ import { gql } from "graphql-tag";
 import {
   COMPANY_SETTINGS_FRAGMENT,
   FULL_EMPLOYMENT_FRAGMENT,
-  FULL_TEAM_FRAGMENT,
+  FULL_TEAM_FRAGMENT
 } from "./apiFragments";
 
 export const VALIDATE_EMPLOYMENT_MUTATION = gql`

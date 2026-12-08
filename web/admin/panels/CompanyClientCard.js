@@ -8,7 +8,7 @@ import Grid from "@mui/material/Grid";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { DISMISS_THIRD_PARTY_COMPANY_TOKEN_MUTATION } from "common/utils/apiQueries/auth";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   companyClientLine: {
     display: "flex"
   },

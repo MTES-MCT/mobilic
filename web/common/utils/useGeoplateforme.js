@@ -1,13 +1,10 @@
 import { useState, useEffect } from "react";
-import {
-  isInputSearchable,
-  fetchGeoplateforme
-} from "./geoplateforme";
+import { isInputSearchable, fetchGeoplateforme } from "./geoplateforme";
 export function useGeoplateforme({
   endpoint,
   inputValue,
   params = {},
-  resultMapper = (json) => json,
+  resultMapper = json => json,
   enabled = true,
   dependencies = []
 }) {
@@ -24,13 +21,13 @@ export function useGeoplateforme({
     let isCancelled = false;
 
     const queryArgs = new URLSearchParams();
-    
+
     if (endpoint === "completion") {
       queryArgs.append("text", inputValue);
     } else if (endpoint === "search") {
       queryArgs.append("q", inputValue);
     }
-    
+
     Object.entries(params).forEach(([key, value]) => {
       if (value !== null && value !== undefined) {
         queryArgs.append(key, value);
@@ -40,7 +37,7 @@ export function useGeoplateforme({
     fetchGeoplateforme(
       endpoint,
       queryArgs,
-      (results) => {
+      results => {
         if (!isCancelled) {
           setOptions(results);
           setLoading(false);
@@ -59,7 +56,7 @@ export function useGeoplateforme({
 
 export function useGeoplateforme_Reverse({
   position,
-  resultMapper = (json) => json.features || [],
+  resultMapper = json => json.features || [],
   enabled = true
 }) {
   const [options, setOptions] = useState([]);
@@ -81,7 +78,7 @@ export function useGeoplateforme_Reverse({
     fetchGeoplateforme(
       "reverse",
       queryArgs,
-      (results) => {
+      results => {
         setOptions(results);
         setLoading(false);
       },

@@ -31,24 +31,24 @@ export function EmployeeFilter({
   const handleChange = (event, value) => {
     let selectedIds = [];
     if (multiple) {
-      selectedIds = value.map((u) => u.id);
+      selectedIds = value.map(u => u.id);
     } else {
       selectedIds = value ? [value.id] : [];
     }
     setUsers(
-      users.map((u) => ({
+      users.map(u => ({
         ...u,
         selected: selectedIds.includes(u.id)
       }))
     );
   };
 
-  const selectedUsers = users.filter((user) => user.selected);
+  const selectedUsers = users.filter(user => user.selected);
 
   const displayedUsers = React.useMemo(
     () =>
       showOnlyUserIds
-        ? users.filter((user) => showOnlyUserIds.includes(user.id))
+        ? users.filter(user => showOnlyUserIds.includes(user.id))
         : users,
     [showOnlyUserIds, users]
   );
@@ -74,9 +74,13 @@ export function EmployeeFilter({
       limitTags={1}
       size={size}
       disableCloseOnSelect={multiple}
-      getOptionLabel={(option) => formatPersonName(option, true)}
+      getOptionLabel={option => formatPersonName(option, true)}
       renderOption={(props, option) => (
-        <li {...props} key={option.id} className={`${props.className} ${classes.dsfrOption}`}>
+        <li
+          {...props}
+          key={option.id}
+          className={`${props.className} ${classes.dsfrOption}`}
+        >
           {multiple && (
             <Checkbox
               color="primary"
@@ -89,7 +93,7 @@ export function EmployeeFilter({
       )}
       value={value}
       onChange={handleSelect || handleChange}
-      renderInput={(params) => (
+      renderInput={params => (
         <TextField
           className={classes.formControl}
           {...params}

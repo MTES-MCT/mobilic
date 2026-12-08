@@ -61,9 +61,7 @@ export default function ConfirmationModal({
                     <Checkbox
                       color="primary"
                       checked={shouldDisableWarning}
-                      onChange={(e) =>
-                        setShouldDisableWarning(e.target.checked)
-                      }
+                      onChange={e => setShouldDisableWarning(e.target.checked)}
                       size="small"
                     />
                   }

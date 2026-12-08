@@ -71,10 +71,7 @@ export default function PushNotificationBanner() {
         onClick={dismiss}
         aria-label="Fermer"
       >
-        <span
-          className="fr-icon-close-line fr-icon--sm"
-          aria-hidden="true"
-        />
+        <span className="fr-icon-close-line fr-icon--sm" aria-hidden="true" />
       </button>
     </Box>
   );

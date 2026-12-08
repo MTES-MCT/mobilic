@@ -36,15 +36,15 @@ export function ControllerResourcePage() {
             <Breadcrumb
               currentPageLabel="Contrôleur"
               homeLinkProps={{
-                to: "/",
+                to: "/"
               }}
               segments={[
                 {
                   label: "Documentation",
                   linkProps: {
-                    to: "/resources/home",
-                  },
-                },
+                    to: "/resources/home"
+                  }
+                }
               ]}
             />
             <PaperContainerTitle variant="h1" className={classes.title}>
@@ -75,7 +75,7 @@ export function ControllerResourcePage() {
                   className={classes.viewAllButton}
                   linkProps={{
                     href: allNoticesLink,
-                    target: "_blank",
+                    target: "_blank"
                   }}
                 >
                   Voir toutes les notices
@@ -91,7 +91,7 @@ export function ControllerResourcePage() {
                   className={classes.viewAllButton}
                   linkProps={{
                     href: allVideosLink,
-                    target: "_blank",
+                    target: "_blank"
                   }}
                 >
                   Voir toutes les vidéos
@@ -123,7 +123,7 @@ export function ControllerResourcePage() {
                   className={classes.viewAllButton}
                   linkProps={{
                     href: allNoticesLink,
-                    target: "_blank",
+                    target: "_blank"
                   }}
                 >
                   Voir toutes les notices
@@ -139,7 +139,7 @@ export function ControllerResourcePage() {
                   className={classes.viewAllButton}
                   linkProps={{
                     href: allVideosLink,
-                    target: "_blank",
+                    target: "_blank"
                   }}
                 >
                   Voir toutes les vidéos
@@ -172,7 +172,7 @@ export function ControllerResourcePage() {
                   className={classes.viewAllButton}
                   linkProps={{
                     href: allNoticesLink,
-                    target: "_blank",
+                    target: "_blank"
                   }}
                 >
                   Voir toutes les notices
@@ -188,7 +188,7 @@ export function ControllerResourcePage() {
                   className={classes.viewAllButton}
                   linkProps={{
                     href: allVideosLink,
-                    target: "_blank",
+                    target: "_blank"
                   }}
                 >
                   Voir toutes les vidéos

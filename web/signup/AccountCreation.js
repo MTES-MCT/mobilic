@@ -40,7 +40,9 @@ export function AccountCreation({ employeeInvite, isAdmin }) {
   const [gender, setGender] = React.useState("");
   const [firstNameError, setFirstNameError] = React.useState(false);
   const [lastNameError, setLastNameError] = React.useState(false);
-  const [email, setEmail] = React.useState(employeeInvite && employeeInvite.email ? employeeInvite.email : "");
+  const [email, setEmail] = React.useState(
+    employeeInvite && employeeInvite.email ? employeeInvite.email : ""
+  );
   const [phoneNumber, setPhoneNumber] = React.useState("");
   const [emailError, setEmailError] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -55,7 +57,7 @@ export function AccountCreation({ employeeInvite, isAdmin }) {
   const [touched, setTouched] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setTouched(true);
     if (
@@ -222,7 +224,11 @@ export function AccountCreation({ employeeInvite, isAdmin }) {
                     </>
                   )}
                   <div>
-                    <h6>{isAdmin ? "Via le formulaire d'inscription" : "Formulaire d'inscription"}</h6>
+                    <h6>
+                      {isAdmin
+                        ? "Via le formulaire d'inscription"
+                        : "Formulaire d'inscription"}
+                    </h6>
                     <MandatoryField />
                     <form
                       className="vertical-form centered"
@@ -245,7 +251,7 @@ export function AccountCreation({ employeeInvite, isAdmin }) {
                         nativeInputProps={{
                           autoComplete: "new-password",
                           value: password,
-                          onChange: (e) => setPassword(e.target.value)
+                          onChange: e => setPassword(e.target.value)
                         }}
                         displayMessages
                         forceValidation={forcePasswordValidation}
@@ -254,9 +260,9 @@ export function AccountCreation({ employeeInvite, isAdmin }) {
                       <Input
                         nativeInputProps={{
                           value: firstName,
-                          onChange: (e) =>
+                          onChange: e =>
                             setFirstName(e.target.value.trimStart()),
-                          onBlur: (e) =>
+                          onBlur: e =>
                             setFirstNameError(!e.target.value.trim()),
                           autoComplete: "given-name"
                         }}
@@ -268,10 +274,9 @@ export function AccountCreation({ employeeInvite, isAdmin }) {
                       <Input
                         nativeInputProps={{
                           value: lastName,
-                          onChange: (e) =>
+                          onChange: e =>
                             setLastName(e.target.value.trimStart()),
-                          onBlur: (e) =>
-                            setLastNameError(!e.target.value.trim()),
+                          onBlur: e => setLastNameError(!e.target.value.trim()),
                           autoComplete: "family-name"
                         }}
                         label="Nom"

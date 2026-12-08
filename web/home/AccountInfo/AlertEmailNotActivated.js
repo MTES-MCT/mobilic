@@ -12,7 +12,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { RESEND_ACTIVATION_EMAIL } from "common/utils/apiQueries/loginSignup";
 
 export default function AlertEmailNotActivated({ email }) {
-  const useStyles = makeStyles((theme) => ({
+  const useStyles = makeStyles(theme => ({
     emailCheckIcon: {
       color: "rgb(85, 21, 15)",
       minWidth: theme.spacing(5)

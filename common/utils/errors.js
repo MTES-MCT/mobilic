@@ -65,8 +65,8 @@ export function formatNameInGqlError(
         ? "Vous-même"
         : "Vous"
       : isObject
-      ? "vous-même"
-      : "vous"
+        ? "vous-même"
+        : "vous"
     : formatPersonName(user);
 }
 

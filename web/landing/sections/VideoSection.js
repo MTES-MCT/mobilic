@@ -10,12 +10,12 @@ import { makeStyles } from "@mui/styles";
 import { Box } from "@mui/material";
 import { useWebinars } from "../useWebinars";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   linkButton: {
     textDecoration: "underline",
     textUnderlineOffset: "6px",
-    padding: 0,
-  },
+    padding: 0
+  }
 }));
 
 const Title = () => {
@@ -89,20 +89,18 @@ export function VideoSection() {
                 </ul>
               </Typography>
             </Stack>
-            {
-              hasWebinars && (
-                <LinkButton
-                  to="/#webinaires"
-                  priority="tertiary-no-outline"
-                  iconId="fr-icon-arrow-right-line"
-                  iconPosition="right"
-                  size="medium"
-                  className={classes.linkButton}
-                >
-                  Découvrir Mobilic lors d’un webinaire
-                </LinkButton>
-              )
-            }
+            {hasWebinars && (
+              <LinkButton
+                to="/#webinaires"
+                priority="tertiary-no-outline"
+                iconId="fr-icon-arrow-right-line"
+                iconPosition="right"
+                size="medium"
+                className={classes.linkButton}
+              >
+                Découvrir Mobilic lors d’un webinaire
+              </LinkButton>
+            )}
           </Stack>
           <Stack
             direction="column"

@@ -7,7 +7,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { Tag } from "@codegouvfr/react-dsfr/Tag";
 import { fr } from "@codegouvfr/react-dsfr";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   linkButton: {
     textDecoration: "underline",
     textUnderlineOffset: "6px"
@@ -29,7 +29,7 @@ const useStyles = makeStyles((theme) => ({
 
 export function SimplerRegulationCheck({
   regulationCheck,
-  employeeView = false,
+  employeeView = false
 }) {
   const { alert, type } = regulationCheck;
   const extra = alert?.extra ? JSON.parse(alert.extra) : {};

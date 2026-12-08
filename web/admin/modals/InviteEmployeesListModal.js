@@ -10,25 +10,25 @@ import { BATCH_INVITE_MODAL_SUBMIT } from "common/utils/matomoTags";
 import useListEntries from "../hooks/useListEntries";
 import ListInput, { entryLabel } from "../components/ListInput";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   entryRow: {
     display: "flex",
     alignItems: "center",
     gap: theme.spacing(2),
-    padding: theme.spacing(1, 0),
+    padding: theme.spacing(1, 0)
   },
   checkboxGroup: {
     flex: 1,
-    marginBottom: 0,
+    marginBottom: 0
   },
   dateInputGroup: {
     flexShrink: 0,
     width: "13.75rem",
-    marginBottom: 0,
+    marginBottom: 0
   },
   dateLabel: {
-    fontSize: "0.875rem",
-  },
+    fontSize: "0.875rem"
+  }
 }));
 
 function entrySafeId(prefix, entry) {
@@ -39,7 +39,7 @@ export default function InviteEmployeesListModal({
   open,
   handleClose,
   handleSubmit,
-  allowTemporaryEmployees = false,
+  allowTemporaryEmployees = false
 }) {
   const classes = useStyles();
   const { trackEvent } = useMatomo();
@@ -61,19 +61,19 @@ export default function InviteEmployeesListModal({
     handleClose();
   };
 
-  const handleRemoveEntry = (value) => {
+  const handleRemoveEntry = value => {
     list.removeEntry(value);
-    setTemporarySet((prev) => {
+    setTemporarySet(prev => {
       const s = new Set(prev);
       s.delete(value);
       return s;
     });
-    setEndDates((prev) => {
+    setEndDates(prev => {
       const rest = { ...prev };
       delete rest[value];
       return rest;
     });
-    setAdminSet((prev) => {
+    setAdminSet(prev => {
       const s = new Set(prev);
       s.delete(value);
       return s;
@@ -95,14 +95,14 @@ export default function InviteEmployeesListModal({
     else if (step === 2) setStep(1);
   };
 
-  const toggleTemporary = (value) => {
-    setTemporarySet((prev) => {
+  const toggleTemporary = value => {
+    setTemporarySet(prev => {
       const next = new Set(prev);
       if (next.has(value)) {
         next.delete(value);
       } else {
         next.add(value);
-        setAdminSet((pa) => {
+        setAdminSet(pa => {
           const s = new Set(pa);
           s.delete(value);
           return s;
@@ -112,8 +112,8 @@ export default function InviteEmployeesListModal({
     });
   };
 
-  const toggleAdmin = (value) => {
-    setAdminSet((prev) => {
+  const toggleAdmin = value => {
+    setAdminSet(prev => {
       const next = new Set(prev);
       if (next.has(value)) next.delete(value);
       else next.add(value);
@@ -129,8 +129,8 @@ export default function InviteEmployeesListModal({
   }, [temporarySet, endDates, todayStr]);
 
   const nonTemporaryEntries = React.useMemo(
-    () => list.entries.filter((e) => !temporarySet.has(e.value)),
-    [list.entries, temporarySet],
+    () => list.entries.filter(e => !temporarySet.has(e.value)),
+    [list.entries, temporarySet]
   );
 
   const allTemporary =
@@ -139,7 +139,7 @@ export default function InviteEmployeesListModal({
   const canProceedStep1 = list.entries.length > 0 || !!list.text.trim();
 
   const handleFinalSubmit = async () => {
-    const apiEntries = list.entries.map((entry) => {
+    const apiEntries = list.entries.map(entry => {
       const isTemp = temporarySet.has(entry.value);
       return {
         ...(entry.type === "id"
@@ -147,7 +147,7 @@ export default function InviteEmployeesListModal({
           : { mail: entry.value }),
         hasAdminRights: !isTemp && adminSet.has(entry.value),
         isTemporary: isTemp,
-        ...(isTemp ? { endDate: endDates[entry.value] } : {}),
+        ...(isTemp ? { endDate: endDates[entry.value] } : {})
       };
     });
     trackEvent(BATCH_INVITE_MODAL_SUBMIT(apiEntries.length));
@@ -188,10 +188,10 @@ export default function InviteEmployeesListModal({
               type="date"
               id={dateId}
               value={endDates[entry.value] || ""}
-              onChange={(e) =>
-                setEndDates((prev) => ({
+              onChange={e =>
+                setEndDates(prev => ({
                   ...prev,
-                  [entry.value]: e.target.value,
+                  [entry.value]: e.target.value
                 }))
               }
               min={todayStr}
@@ -231,12 +231,12 @@ export default function InviteEmployeesListModal({
           Indiquez les salariés temporaires et renseignez leur date de fin de
           rattachement. Ils seront automatiquement détachés à cette date.
         </p>
-        {list.entries.map((entry) =>
+        {list.entries.map(entry =>
           renderCheckboxRow(entry, {
             checked: temporarySet.has(entry.value),
             onChange: () => toggleTemporary(entry.value),
-            showDate: true,
-          }),
+            showDate: true
+          })
         )}
       </>
     );
@@ -261,12 +261,12 @@ export default function InviteEmployeesListModal({
     content = (
       <>
         <p>Choisissez les salariés qui auront les accès gestionnaire.</p>
-        {nonTemporaryEntries.map((entry) =>
+        {nonTemporaryEntries.map(entry =>
           renderCheckboxRow(entry, {
             checked: adminSet.has(entry.value),
             onChange: () => toggleAdmin(entry.value),
-            showDate: false,
-          }),
+            showDate: false
+          })
         )}
       </>
     );

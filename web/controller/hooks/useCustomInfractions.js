@@ -8,7 +8,7 @@ import { isoFormatLocalDate } from "common/utils/time";
 export const useCustomInfractions = () => {
   // Selected custom infractions with their assigned days
   const [customInfractions, setCustomInfractions] = React.useState([]);
-  
+
   /**
    * Add or update a custom infraction
    * @param {Object} natinf - { code, label, description, articles }
@@ -17,7 +17,7 @@ export const useCustomInfractions = () => {
   const addDayToCustomInfraction = (natinf, dayTimestamp) => {
     setCustomInfractions(prev => {
       const existing = prev.find(item => item.code === natinf.code);
-      
+
       if (existing) {
         // Add day if not already present
         if (!existing.days.includes(dayTimestamp)) {
@@ -62,7 +62,7 @@ export const useCustomInfractions = () => {
   /**
    * Remove a custom infraction entirely
    */
-  const removeCustomInfraction = (code) => {
+  const removeCustomInfraction = code => {
     setCustomInfractions(prev => prev.filter(item => item.code !== code));
   };
 

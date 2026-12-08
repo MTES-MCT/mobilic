@@ -26,7 +26,7 @@ export default function useListEntries({
   validationFn = isValidEntry,
   normalizeFn = defaultNormalize,
   validationErrorMessage = DEFAULT_VALIDATION_ERROR,
-  separatorsRegex = SEPARATORS_REGEX,
+  separatorsRegex = SEPARATORS_REGEX
 } = {}) {
   const [entries, setEntries] = React.useState([]);
   const [text, setText] = React.useState("");
@@ -40,7 +40,7 @@ export default function useListEntries({
       setHasValidated(true);
     }
     const { valid, invalid } = tokens
-      .map((token) => token.trim())
+      .map(token => token.trim())
       .reduce(
         (acc, token, index) => {
           if (!token) return acc;
@@ -52,16 +52,16 @@ export default function useListEntries({
           }
           return acc;
         },
-        { valid: [], invalid: [] },
+        { valid: [], invalid: [] }
       );
-    const existingValues = new Set(entries.map((e) => e.value));
-    const newEntries = valid.filter((e) => !existingValues.has(e.value));
+    const existingValues = new Set(entries.map(e => e.value));
+    const newEntries = valid.filter(e => !existingValues.has(e.value));
     const combined = [...entries, ...newEntries].slice(0, MAX_ENTRIES);
     setEntries(combined);
-    setText(invalid.filter((e) => !!e).join("\n"));
+    setText(invalid.filter(e => !!e).join("\n"));
   }
 
-  const countItemsInText = (t) => {
+  const countItemsInText = t => {
     return t.split(separatorsRegex).length;
   };
 
@@ -73,18 +73,18 @@ export default function useListEntries({
 
   const isTextInvalid = React.useMemo(
     () => text && !validationFn(text),
-    [text, validationFn],
+    [text, validationFn]
   );
 
   React.useEffect(() => setTooManyEntriesInPastedText(false), [text]);
 
   const tooManyEntries = React.useMemo(
     () => entries.length >= MAX_ENTRIES,
-    [entries],
+    [entries]
   );
 
-  const removeEntry = (value) => {
-    setEntries((current) => current.filter((e) => e.value !== value));
+  const removeEntry = value => {
+    setEntries(current => current.filter(e => e.value !== value));
   };
 
   const isError = React.useMemo(
@@ -92,7 +92,7 @@ export default function useListEntries({
       (hasValidated && isTextInvalid) ||
       tooManyEntries ||
       tooManyEntriesInPastedText,
-    [isTextInvalid, tooManyEntries, hasValidated, tooManyEntriesInPastedText],
+    [isTextInvalid, tooManyEntries, hasValidated, tooManyEntriesInPastedText]
   );
 
   const errorMessage = React.useMemo(() => {
@@ -100,17 +100,15 @@ export default function useListEntries({
     if (tooManyEntries || tooManyEntriesInPastedText)
       return `Le nombre d'entrées ne peut dépasser ${MAX_ENTRIES}. Veuillez découper la liste et procéder en plusieurs fois.`;
     return "";
-  },
-    [
-      isTextInvalid,
-      tooManyEntries,
-      hasValidated,
-      tooManyEntriesInPastedText,
-      validationErrorMessage,
-    ],
-  );
+  }, [
+    isTextInvalid,
+    tooManyEntries,
+    hasValidated,
+    tooManyEntriesInPastedText,
+    validationErrorMessage
+  ]);
 
-  const handlePaste = (e) => {
+  const handlePaste = e => {
     e.preventDefault();
     setTooManyEntriesInPastedText(false);
     const pastedText = e.clipboardData.getData("text");
@@ -127,14 +125,14 @@ export default function useListEntries({
     if (text) {
       const tokens = text
         .split(separatorsRegex)
-        .map((t) => t.trim())
+        .map(t => t.trim())
         .filter(Boolean);
       if (!tokens.every(validationFn)) {
         parseText(text, false);
         setHasValidated(true);
         return null;
       }
-      const seen = new Set(finalEntries.map((en) => en.value));
+      const seen = new Set(finalEntries.map(en => en.value));
       for (const t of tokens) {
         const normalized = normalizeFn(t);
         if (!seen.has(normalized.value)) {
@@ -172,6 +170,6 @@ export default function useListEntries({
     tooManyEntries,
     finalizeEntries,
     replaceEntries,
-    reset,
+    reset
   };
 }

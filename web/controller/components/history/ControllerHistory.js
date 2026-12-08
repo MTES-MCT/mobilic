@@ -2,10 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { makeStyles } from "@mui/styles";
 import { useStoreSyncedWithLocalStorage } from "common/store/store";
-import {
-  addDaysToDate,
-  startOfMonthAsDate
-} from "common/utils/time";
+import { addDaysToDate, startOfMonthAsDate } from "common/utils/time";
 import React from "react";
 import { MobilicHeader } from "../../../common/Header";
 import { useLoadControls } from "../../utils/loadControls";
@@ -38,8 +35,7 @@ export function ControllerHistory() {
   const [controlOnFocus, setControlOnFocus] = React.useState(null);
 
   const [controlFilters, setControlFilters] = React.useState({
-    fromDate: startOfMonthAsDate(addDaysToDate(new Date(), -91)
-    ),
+    fromDate: startOfMonthAsDate(addDaysToDate(new Date(), -91)),
     toDate: new Date(),
     controlsType: ""
   });

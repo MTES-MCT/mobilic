@@ -5,7 +5,7 @@ import { GenericRegulatoryAlerts } from "./GenericRegulatoryAlerts";
 export function DayRegulatoryAlerts({
   userId,
   day,
-  shouldDisplayInitialEmployeeVersion = false,
+  shouldDisplayInitialEmployeeVersion = false
 }) {
   return (
     <GenericRegulatoryAlerts

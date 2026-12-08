@@ -7,10 +7,18 @@ import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import { VerticalTimeline } from "common/components/VerticalTimeline";
-import { formatDay, formatTimeOfDay, formatTimer, now } from "common/utils/time";
+import {
+  formatDay,
+  formatTimeOfDay,
+  formatTimer,
+  now
+} from "common/utils/time";
 import { ActivitiesPieChart } from "common/components/ActivitiesPieChart";
 import { MissionInfoCard } from "./MissionInfoCard";
-import { ACTIVITIES, getActivityLabelDependingOnMissionType } from "common/utils/activities";
+import {
+  ACTIVITIES,
+  getActivityLabelDependingOnMissionType
+} from "common/utils/activities";
 import { useActivitiesCardStyles } from "./styles/ActivitiesCardStyle";
 import IconButton from "@mui/material/IconButton";
 import EditIcon from "@mui/icons-material/Edit";
@@ -19,7 +27,10 @@ import {
   ADD_ACTIVITY_IN_MISSION_PANEL,
   EDIT_ACTIVITY_IN_MISSION_PANEL
 } from "common/utils/matomoTags";
-import { getChangeIconAndText, getEventAuthorName } from "../../common/logEvent";
+import {
+  getChangeIconAndText,
+  getEventAuthorName
+} from "../../common/logEvent";
 import { formatPersonName } from "common/utils/coworkers";
 import { useStoreSyncedWithLocalStorage } from "common/store/store";
 import { isRetroactiveCreate, isSplitEvent } from "common/utils/contradictory";
@@ -80,12 +91,21 @@ export function ActivitiesCard({
         : event.after?.context;
     let comment = ctx?.comment || ctx?.userComment;
     // fallback: find comment from a concurrent event (same user, within 1s)
-    if (!comment && !event.__virtual && (isRetroactiveCreate(event) || event.type === "DELETE")) {
+    if (
+      !comment &&
+      !event.__virtual &&
+      (isRetroactiveCreate(event) || event.type === "DELETE")
+    ) {
       const concurrent = allActivityEvents.find(
-        e => e.userId === event.userId && Math.abs(e.time - event.time) <= 1 && (e.after?.context?.comment || e.after?.context?.userComment)
+        e =>
+          e.userId === event.userId &&
+          Math.abs(e.time - event.time) <= 1 &&
+          (e.after?.context?.comment || e.after?.context?.userComment)
       );
       if (concurrent) {
-        comment = concurrent.after.context.comment || concurrent.after.context.userComment;
+        comment =
+          concurrent.after.context.comment ||
+          concurrent.after.context.userComment;
       }
     }
     return comment;
@@ -121,7 +141,12 @@ export function ActivitiesCard({
       <TableRow key={entry.id} className={classes.historyRow}>
         <TableCell colSpan={colCount} className={classes.historySubRow}>
           {changes.map((change, i) => (
-            <HistoryLine key={i} author={author} dateLabel={dateLabel} text={`${change.text}${motif}`} />
+            <HistoryLine
+              key={i}
+              author={author}
+              dateLabel={dateLabel}
+              text={`${change.text}${motif}`}
+            />
           ))}
         </TableCell>
       </TableRow>
@@ -129,12 +154,20 @@ export function ActivitiesCard({
   }
 
   function renderActivityRow(entry) {
-    const config = entry.__hasModification && entry.__tagType ? TAG_CONFIG[entry.__tagType] : null;
+    const config =
+      entry.__hasModification && entry.__tagType
+        ? TAG_CONFIG[entry.__tagType]
+        : null;
     const isExpanded = expandedActivities[entry.id];
     const isBreak = entry.type === ACTIVITIES.break.name;
-    const toggleExpand = simplified && config && !isBreak
-      ? () => setExpandedActivities(prev => ({ ...prev, [entry.id]: !prev[entry.id] }))
-      : undefined;
+    const toggleExpand =
+      simplified && config && !isBreak
+        ? () =>
+            setExpandedActivities(prev => ({
+              ...prev,
+              [entry.id]: !prev[entry.id]
+            }))
+        : undefined;
     const rowClass = `${classes.activityRow}${entry.__tagType === "SUPPRESSION" ? ` ${classes.dismissedRow}` : ""}`;
 
     return (
@@ -148,22 +181,31 @@ export function ActivitiesCard({
         </TableCell>
         <TableCell className={classes.cellTag}>
           {config && (
-            <span className={`${classes.tag} ${classes[config.classKey]}`}>{config.label}</span>
+            <span className={`${classes.tag} ${classes[config.classKey]}`}>
+              {config.label}
+            </span>
           )}
         </TableCell>
-        <TableCell className={classes.cellTime}>{datetimeFormatter(entry.displayedStartTime)}</TableCell>
         <TableCell className={classes.cellTime}>
-          {entry.displayedEndTime
-            ? datetimeFormatter(entry.displayedEndTime)
-            : missionDeleted ? "-" : <span className={classes.warningText}>En cours</span>
-          }
+          {datetimeFormatter(entry.displayedStartTime)}
+        </TableCell>
+        <TableCell className={classes.cellTime}>
+          {entry.displayedEndTime ? (
+            datetimeFormatter(entry.displayedEndTime)
+          ) : missionDeleted ? (
+            "-"
+          ) : (
+            <span className={classes.warningText}>En cours</span>
+          )}
         </TableCell>
         <TableCell className={classes.cellDuration}>
           <span className={classes.durationCell}>
             <span className="fr-icon--sm fr-icon-time-line" />
             {missionDeleted && !entry.displayedEndTime
               ? "-"
-              : formatTimer((entry.displayedEndTime || now()) - entry.displayedStartTime)}
+              : formatTimer(
+                  (entry.displayedEndTime || now()) - entry.displayedStartTime
+                )}
           </span>
         </TableCell>
         {showEditColumn && (
@@ -191,7 +233,9 @@ export function ActivitiesCard({
                   if (config) toggleExpand();
                 }}
               >
-                <span className={`fr-icon--sm fr-icon-arrow-down-s-line ${classes.chevron} ${isExpanded ? classes.chevronExpanded : ""}`} />
+                <span
+                  className={`fr-icon--sm fr-icon-arrow-down-s-line ${classes.chevron} ${isExpanded ? classes.chevronExpanded : ""}`}
+                />
               </IconButton>
             )}
           </TableCell>
@@ -208,12 +252,17 @@ export function ActivitiesCard({
       loading={loading}
       titleProps={titleProps}
       actionButtonLabel={
-        onCreateActivity && !isHoliday ? "Ajouter une activité" : actionButtonLabel
+        onCreateActivity && !isHoliday
+          ? "Ajouter une activité"
+          : actionButtonLabel
       }
       actionButtonPriority="secondary"
       onActionButtonClick={
         onCreateActivity && !isHoliday
-          ? () => { trackEvent(ADD_ACTIVITY_IN_MISSION_PANEL); onCreateActivity(); }
+          ? () => {
+              trackEvent(ADD_ACTIVITY_IN_MISSION_PANEL);
+              onCreateActivity();
+            }
           : onActionButtonClick
       }
     >
@@ -228,13 +277,16 @@ export function ActivitiesCard({
                   <TableCell className={classes.cellTime}>Début</TableCell>
                   <TableCell className={classes.cellTime}>Fin</TableCell>
                   <TableCell className={classes.cellDuration}>Durée</TableCell>
-                  {showEditColumn && <TableCell className={classes.cellAction} />}
+                  {showEditColumn && (
+                    <TableCell className={classes.cellAction} />
+                  )}
                 </TableRow>
               </TableHead>
               <TableBody>
                 {entriesWithHistory.map(entry => {
                   if (entry.__historyEntry) {
-                    if (simplified && !expandedActivities[entry.__parentId]) return null;
+                    if (simplified && !expandedActivities[entry.__parentId])
+                      return null;
                     return renderHistoryRow(entry);
                   }
                   return renderActivityRow(entry);
@@ -245,8 +297,16 @@ export function ActivitiesCard({
         </Grid>
         {activities.length > 0 &&
           !missionDeleted && [
-            <Grid key={1} item xs={12} sm={4} className={classes.chartContainer}>
-              <Typography variant="h6" component="span">Frise temporelle</Typography>
+            <Grid
+              key={1}
+              item
+              xs={12}
+              sm={4}
+              className={classes.chartContainer}
+            >
+              <Typography variant="h6" component="span">
+                Frise temporelle
+              </Typography>
               <VerticalTimeline
                 width={300}
                 activities={activities}
@@ -254,8 +314,16 @@ export function ActivitiesCard({
                 allowOtherTask={allowOtherTask}
               />
             </Grid>,
-            <Grid key={2} item xs={12} sm={8} className={classes.chartContainer}>
-              <Typography variant="h6" component="span">Répartition</Typography>
+            <Grid
+              key={2}
+              item
+              xs={12}
+              sm={8}
+              className={classes.chartContainer}
+            >
+              <Typography variant="h6" component="span">
+                Répartition
+              </Typography>
               <ActivitiesPieChart
                 activities={activities}
                 fromTime={fromTime}

@@ -19,18 +19,25 @@ export const useUpdateCompanyDetails = (
   const [newCompanyPhoneNumber, setNewCompanyPhoneNumber] = React.useState(
     company?.phoneNumber
   );
-  const [newCompanyBusinessType, setNewCompanyBusinessType] = React.useState(
-    { transportType: adminStore.business?.transportType || "", businessType: adminStore.business?.businessType || "" }
-  );
+  const [newCompanyBusinessType, setNewCompanyBusinessType] = React.useState({
+    transportType: adminStore.business?.transportType || "",
+    businessType: adminStore.business?.businessType || ""
+  });
   const [newNbWorkers, setNewNbWorkers] = React.useState(
     company?.nbWorkers || null
   );
 
   const hasBusinessTypeChanged = React.useMemo(
     () =>
-      newCompanyBusinessType?.businessType !== adminStore.business?.businessType ||
-      newCompanyBusinessType?.transportType !== adminStore.business?.transportType,
-    [newCompanyBusinessType, adminStore.business?.businessType, adminStore.business?.transportType]
+      newCompanyBusinessType?.businessType !==
+        adminStore.business?.businessType ||
+      newCompanyBusinessType?.transportType !==
+        adminStore.business?.transportType,
+    [
+      newCompanyBusinessType,
+      adminStore.business?.businessType,
+      adminStore.business?.transportType
+    ]
   );
 
   const isBusinessTypeComplete = React.useMemo(
@@ -40,7 +47,7 @@ export const useUpdateCompanyDetails = (
     [newCompanyBusinessType]
   );
 
-  const updateCompanyDetails = async (applyBusinessTypeToEmployees) => {
+  const updateCompanyDetails = async applyBusinessTypeToEmployees => {
     await alerts.withApiErrorHandling(async () => {
       const apiResponse = await api.graphQlMutate(
         hasBusinessTypeChanged

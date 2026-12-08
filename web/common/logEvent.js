@@ -1,6 +1,12 @@
 import React from "react";
-import { MISSION_RESOURCE_TYPES, isSplitEvent } from "common/utils/contradictory";
-import { ACTIVITIES, getActivityLabelDependingOnMissionType } from "common/utils/activities";
+import {
+  MISSION_RESOURCE_TYPES,
+  isSplitEvent
+} from "common/utils/contradictory";
+import {
+  ACTIVITIES,
+  getActivityLabelDependingOnMissionType
+} from "common/utils/activities";
 import { EXPENDITURES } from "common/utils/expenditures";
 import { formatPersonName } from "common/utils/coworkers";
 import {
@@ -18,7 +24,7 @@ export function isSupportEvent(event) {
   if (event.type === "DELETE") {
     return !!event.before?.dismissContext?.is_support;
   }
-  return !!(event.after?.context?.is_support);
+  return !!event.after?.context?.is_support;
 }
 
 export function getEventAuthorName(event) {
@@ -29,12 +35,10 @@ export function getEventAuthorName(event) {
 function changeResourceAsText(change, allowOtherTask = false) {
   switch (change.resourceType) {
     case MISSION_RESOURCE_TYPES.activity:
-      return `l'activité ${
-        getActivityLabelDependingOnMissionType(
-          (change.after || change.before).type,
-          allowOtherTask
-        )
-      }`;
+      return `l'activité ${getActivityLabelDependingOnMissionType(
+        (change.after || change.before).type,
+        allowOtherTask
+      )}`;
     case MISSION_RESOURCE_TYPES.expenditure:
       return `le frais ${
         EXPENDITURES[(change.after || change.before).type].label
@@ -62,46 +66,52 @@ function activityChangeText(change, allowOtherTask = false) {
   const changeSentences = [];
   switch (change.type) {
     case "DELETE":
-      return [
-        "a supprimé l'activité"
-      ];
+      return ["a supprimé l'activité"];
     case "CREATE":
       if (isSplitEvent(change)) {
-        const originalStart = change.after?.context?.originalStartTime || change.context?.originalStartTime;
+        const originalStart =
+          change.after?.context?.originalStartTime ||
+          change.context?.originalStartTime;
         return originalStart
-          ? [`a décalé le début de ${changeResourceAsText(change, allowOtherTask)} du ${formatDateTimeLiteral(originalStart)} au ${formatDateTimeLiteral(change.after.startTime)}`]
-          : [`a scindé ${changeResourceAsText(change, allowOtherTask)} le ${formatDateTimeLiteral(change.after.startTime)}`];
+          ? [
+              `a décalé le début de ${changeResourceAsText(change, allowOtherTask)} du ${formatDateTimeLiteral(originalStart)} au ${formatDateTimeLiteral(change.after.startTime)}`
+            ]
+          : [
+              `a scindé ${changeResourceAsText(change, allowOtherTask)} le ${formatDateTimeLiteral(change.after.startTime)}`
+            ];
       }
       if (!change.after.endTime) {
         return [
           isSupportEvent(change)
             ? `a lancé ${changeResourceAsText(change, allowOtherTask)}`
-            : `s'est mis en ${
-                getActivityLabelDependingOnMissionType(change.after.type, allowOtherTask)
-              } le ${formatDateTimeLiteral(change.after.startTime)}`
+            : `s'est mis en ${getActivityLabelDependingOnMissionType(
+                change.after.type,
+                allowOtherTask
+              )} le ${formatDateTimeLiteral(change.after.startTime)}`
         ];
       }
-      return [
-        "a ajouté l'activité"
-      ];
+      return ["a ajouté l'activité"];
     case "UPDATE":
       if (change.after.endTime !== change.before.endTime) {
         if (!change.after.endTime) {
           changeSentences.push(
             `a repris ${changeResourceAsText(
-              change, allowOtherTask
+              change,
+              allowOtherTask
             )} le ${formatDateTimeLiteral(change.time)}`
           );
         } else if (!change.before.endTime) {
           changeSentences.push(
             `a mis fin à ${changeResourceAsText(
-              change, allowOtherTask
+              change,
+              allowOtherTask
             )} le ${formatDateTimeLiteral(change.after.endTime)}`
           );
         } else {
           changeSentences.push(
             `a décalé la fin de ${changeResourceAsText(
-              change, allowOtherTask
+              change,
+              allowOtherTask
             )} du ${formatDateTimeLiteral(
               change.before.endTime
             )} au ${formatDateTimeLiteral(change.after.endTime)}`
@@ -111,7 +121,8 @@ function activityChangeText(change, allowOtherTask = false) {
       if (change.after.startTime !== change.before.startTime) {
         changeSentences.push(
           `a décalé le début de ${changeResourceAsText(
-            change, allowOtherTask
+            change,
+            allowOtherTask
           )} du ${formatDateTimeLiteral(
             change.before.startTime
           )} au ${formatDateTimeLiteral(change.after.startTime)}`

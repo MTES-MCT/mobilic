@@ -7,7 +7,7 @@ import { RegulatoryRespectChart } from "./RegulatoryRespectChart";
 import { AlertsRecap } from "./RegulatoryRespectAlertsRecap";
 import { useRegulatoryAlertsSummaryContext } from "../../utils/contextRegulatoryAlertsSummary";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   text: {
     color: fr.colors.decisions.background.flat.grey.default
   }

@@ -24,13 +24,13 @@ export const resourceCardsClasses = makeStyles(theme => ({
   smallPressCard: {
     marginRight: theme.spacing(2),
     display: "flex",
-    flexDirection: "column",
+    flexDirection: "column"
   },
   pressCard: {
     height: "100%",
     marginRight: theme.spacing(2),
     padding: theme.spacing(3),
-    paddingTop: theme.spacing(4),
+    paddingTop: theme.spacing(4)
   },
   pressImage: {
     height: 120,
@@ -39,12 +39,12 @@ export const resourceCardsClasses = makeStyles(theme => ({
     padding: theme.spacing(2),
     [theme.breakpoints.down("md")]: {
       width: "100%",
-      height: 100,
+      height: 100
     },
     [theme.breakpoints.down("sm")]: {
       width: "100%",
-      height: 80,
-    },
+      height: 80
+    }
   },
   testimonialImage: {
     maxHeight: 90,
@@ -53,11 +53,11 @@ export const resourceCardsClasses = makeStyles(theme => ({
   },
   testimonialSentence: {
     marginBottom: theme.spacing(2),
-    textAlign: "left",
+    textAlign: "left"
   },
   testimonialAuthor: {
     fontWeight: 500,
     marginBottom: theme.spacing(0.5),
-    textAlign: "left",
-  },
+    textAlign: "left"
+  }
 }));

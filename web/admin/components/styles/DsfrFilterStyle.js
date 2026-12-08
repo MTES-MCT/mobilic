@@ -8,7 +8,8 @@ export const useDsfrFilterStyles = makeStyles(() => ({
   },
   dsfrInput: {
     "& .MuiOutlinedInput-root": {
-      backgroundColor: fr.colors.decisions.background.contrastRaised.grey.default,
+      backgroundColor:
+        fr.colors.decisions.background.contrastRaised.grey.default,
       borderBottom: `2px solid ${fr.colors.decisions.border.plain.grey.default}`,
       borderRadius: "4px 4px 0 0"
     },

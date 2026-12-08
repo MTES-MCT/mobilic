@@ -21,22 +21,24 @@ export function BirthDate({ label, userBirthDate, setUserBirthDate }) {
   const yearInputRef = React.useRef(null);
 
   const dayFocusTimeoutRef = React.useRef(null);
-  const DELAY_FOCUS_MONTH = 800; 
+  const DELAY_FOCUS_MONTH = 800;
 
+  React.useEffect(
+    () => () => {
+      if (dayFocusTimeoutRef.current) {
+        clearTimeout(dayFocusTimeoutRef.current);
+      }
+    },
+    []
+  );
 
-  React.useEffect(() => () => {
-    if (dayFocusTimeoutRef.current) {
-      clearTimeout(dayFocusTimeoutRef.current);
-    }
-  }, []);
-
-  const inputFocus = (inputRef) => {
+  const inputFocus = inputRef => {
     const target = inputRef?.current;
 
     if (!target) {
       return;
     }
-    const nestedInput = 
+    const nestedInput =
       target.tagName === "INPUT" ? target : target.querySelector?.("input");
 
     if (nestedInput && typeof nestedInput.focus === "function") {
@@ -45,8 +47,10 @@ export function BirthDate({ label, userBirthDate, setUserBirthDate }) {
   };
 
   const normalizedNumeric = (value, maxLength) =>
-    value.replace(/\D/g, "")/*.replace(/^0+/, "")*/.slice(0, maxLength);
-  
+    value
+      .replace(/\D/g, "") /*.replace(/^0+/, "")*/
+      .slice(0, maxLength);
+
   React.useEffect(() => {
     if (!userBirthDate) {
       setDay("");
@@ -103,7 +107,7 @@ export function BirthDate({ label, userBirthDate, setUserBirthDate }) {
       default:
         break;
     }
-  }
+  };
 
   const onValidateBirthDate = () => {
     let hasError = false;

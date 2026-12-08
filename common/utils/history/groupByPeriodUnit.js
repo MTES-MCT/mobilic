@@ -33,7 +33,7 @@ export function findMatchingPeriodInNewUnit(
   if (
     mostRecentNewPeriodIndex >= 0 &&
     (oldPeriod === newPeriods[mostRecentNewPeriodIndex] || // case 1
-    mostRecentNewPeriodIndex === newPeriods.length - 1 || // case 2
+      mostRecentNewPeriodIndex === newPeriods.length - 1 || // case 2
       newPeriodLength.asSeconds() > oldPeriodLength.asSeconds()) // case 3
   ) {
     newPeriod = newPeriods[mostRecentNewPeriodIndex];
@@ -101,10 +101,8 @@ export function useGroupMissionsAndExtractActivities(
 ) {
   const [activities, setActivities] = React.useState([]);
 
-  const [
-    missionGroupsByPeriodUnit,
-    setMissionGroupsByPeriodUnit
-  ] = React.useState({});
+  const [missionGroupsByPeriodUnit, setMissionGroupsByPeriodUnit] =
+    React.useState({});
 
   const missionInPeriod = (mission, startTime, endTime) =>
     mission.startTime < endTime &&

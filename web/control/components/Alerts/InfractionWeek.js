@@ -22,11 +22,8 @@ const getLastFourMondays = fromDate => {
 };
 
 export const InfractionWeek = ({ alerts, sanction }) => {
-  const {
-    isReportingInfractions,
-    onAddInfraction,
-    onRemoveInfraction
-  } = useInfractions();
+  const { isReportingInfractions, onAddInfraction, onRemoveInfraction } =
+    useInfractions();
   const { controlData } = useControl();
   const initialWeeks = useMemo(
     () => alerts.map(alert => alert.week).filter(x => !!x),

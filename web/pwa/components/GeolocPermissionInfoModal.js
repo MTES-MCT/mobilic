@@ -22,7 +22,7 @@ export default function GeolocPermissionInfoModal({
   handleClose,
   askCurrentPosition
 }) {
-  const useStyles = makeStyles((theme) => ({
+  const useStyles = makeStyles(theme => ({
     container: {
       display: "flex",
       flexDirection: "column",

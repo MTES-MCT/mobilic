@@ -43,11 +43,7 @@ const useStyles = makeStyles(theme => ({
 
 const getBulletinStatus = control => {
   if (!control.controlBulletinCreationTime) return "notCreated";
-  if (
-    control.deliveredByHand ||
-    control.sentToAdmin ||
-    control.sentToDriver
-  ) {
+  if (control.deliveredByHand || control.sentToAdmin || control.sentToDriver) {
     return "delivered";
   }
   return "inProgress";

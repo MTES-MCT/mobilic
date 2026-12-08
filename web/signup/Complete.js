@@ -48,7 +48,7 @@ export function Complete({ type }) {
   const companiesName = location.state ? location.state.companiesName : null;
   const userHasActivatedEmail = store.userInfo().hasActivatedEmail ?? false;
   const { webinars, hasWebinars } = useWebinars();
-  
+
   return (
     <Container className={`centered ${classes.container}`} maxWidth="md">
       <Stack rowGap={2}>
@@ -57,17 +57,14 @@ export function Complete({ type }) {
         </Typography>
         {type === "user" ? (
           <Typography>
-            L'inscription s'est terminée avec succès ! 
-            { 
-              !userHasActivatedEmail && (
-                <>
-                  {" "}
-                  Un email de vérification
-                  de votre compte vous a été envoyé à l'adresse{" "}
-                  <strong>{store.userInfo().email}</strong>
-                </>
-              )
-            }
+            L'inscription s'est terminée avec succès !
+            {!userHasActivatedEmail && (
+              <>
+                {" "}
+                Un email de vérification de votre compte vous a été envoyé à
+                l'adresse <strong>{store.userInfo().email}</strong>
+              </>
+            )}
           </Typography>
         ) : (
           <Typography>{getCompaniesText(companiesName)}</Typography>

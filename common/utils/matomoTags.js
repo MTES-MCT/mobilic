@@ -153,7 +153,7 @@ export const OPEN_CANCEL_UPDATE_MISSION = {
   name: "Affichage pop up annulation modification mission"
 };
 
-export const OPEN_PRESS_ARTICLE = (tagName) => {
+export const OPEN_PRESS_ARTICLE = tagName => {
   return {
     category: MATOMO_CATEGORIES.HOME,
     action: "open-article",
@@ -190,8 +190,7 @@ export const INVITE_EMAIL_LIST_CLICK = {
 export const INVITE_MISSING_EMPLOYEES_CLICK = missingEmployeesCount => ({
   category: MATOMO_CATEGORIES.ADMIN_EMPLOYEE_INVITATION,
   action: MATOMO_ACTIONS.INVITE_MISSING_EMPLOYEES,
-  name:
-    "Clic sur 'Inviter les salariés manquants' (nb employés manquants détectés)",
+  name: "Clic sur 'Inviter les salariés manquants' (nb employés manquants détectés)",
   value: missingEmployeesCount
 });
 

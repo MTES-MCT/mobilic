@@ -30,7 +30,7 @@ export const WarningRealTimeEntry = ({ dismissKey }) => {
           style: {
             display: "flex",
             alignItems: "center",
-            width: "fit-content",
+            width: "fit-content"
           }
         },
         text: (

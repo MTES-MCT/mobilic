@@ -28,7 +28,7 @@ const TagWrapper = ({ children }) => {
       <RegulatoryTextNotCalculatedYet />
     </Stack>
   );
-}
+};
 export function GenericRegulatoryAlerts({
   userId,
   day,
@@ -36,7 +36,7 @@ export function GenericRegulatoryAlerts({
   noAdminValidation = false,
   includeWeeklyAlerts = false,
   shouldDisplayInitialEmployeeVersion = false,
-  employeeView = false,
+  employeeView = false
 }) {
   const [allComputations, setAllComputations] = React.useState(null);
   const [loading, setLoading] = React.useState(false);
@@ -70,27 +70,24 @@ export function GenericRegulatoryAlerts({
     loadData();
   }, [day, userId]);
 
-  const regulationComputations = useMemo(
-    () => {
-      if (!allComputations) return allComputations;
-      return shouldDisplayInitialEmployeeVersion
-        ? getAlertComputationVersion(allComputations, SubmitterType.EMPLOYEE)
-        : getLatestAlertComputationVersion(allComputations);
-    },
-    [allComputations, shouldDisplayInitialEmployeeVersion]
-  );
+  const regulationComputations = useMemo(() => {
+    if (!allComputations) return allComputations;
+    return shouldDisplayInitialEmployeeVersion
+      ? getAlertComputationVersion(allComputations, SubmitterType.EMPLOYEE)
+      : getLatestAlertComputationVersion(allComputations);
+  }, [allComputations, shouldDisplayInitialEmployeeVersion]);
 
   const checksWithAlerts = useMemo(
     () =>
       regulationComputations?.regulationChecks
         ?.filter(
-          (regulationCheck) => regulationCheck.type in ALERT_TYPE_PROPS_SIMPLER
+          regulationCheck => regulationCheck.type in ALERT_TYPE_PROPS_SIMPLER
         )
-        ?.filter((regulationCheck) =>
+        ?.filter(regulationCheck =>
           includeWeeklyAlerts ? true : regulationCheck.unit === PERIOD_UNITS.DAY
         )
-        .filter((regulationCheck) => !!regulationCheck.alert)
-        .map((regulationCheck) => ({
+        .filter(regulationCheck => !!regulationCheck.alert)
+        .map(regulationCheck => ({
           type: regulationCheck.type,
           rule: regulationCheck.regulationRule,
           unit: regulationCheck.unit,
@@ -125,8 +122,8 @@ export function GenericRegulatoryAlerts({
   if (stillRunning) {
     return (
       <TagWrapper>
-      <RunningTag />
-    </TagWrapper>
+        <RunningTag />
+      </TagWrapper>
     );
   }
 
@@ -142,7 +139,7 @@ export function GenericRegulatoryAlerts({
     <>
       {loading && <Skeleton variant="rectangular" width="100%" height={300} />}
       {!loading && regulationComputations && (
-          <Stack direction="column" width="100%" rowGap={employeeView ? 1 : 2}>
+        <Stack direction="column" width="100%" rowGap={employeeView ? 1 : 2}>
           {(employeeView || checksWithAlerts.length > 0) && (
             <Stack direction="row" columnGap={1} mb={1}>
               <Typography
@@ -152,9 +149,9 @@ export function GenericRegulatoryAlerts({
                 Infractions
               </Typography>
               {checksWithAlerts.length > 0 && (
-              <Badge noIcon severity="error">
-                {checksWithAlerts.length}
-              </Badge>
+                <Badge noIcon severity="error">
+                  {checksWithAlerts.length}
+                </Badge>
               )}
             </Stack>
           )}
@@ -162,12 +159,12 @@ export function GenericRegulatoryAlerts({
             <NoAlerts employeeView={employeeView} />
           ) : (
             <>
-            {checksWithAlerts.map((regulationCheck) =>
-              renderRegulationCheck(regulationCheck, employeeView),
+              {checksWithAlerts.map(regulationCheck =>
+                renderRegulationCheck(regulationCheck, employeeView)
               )}
             </>
-            )}
-          </Stack>
+          )}
+        </Stack>
       )}
     </>
   );
