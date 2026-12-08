@@ -189,11 +189,9 @@ export default function TechnicalIncidentsAdmin() {
           { context: { nonPublicApi: true } }
         );
       } else {
-        await api.graphQlMutate(
-          CREATE_TECHNICAL_INCIDENT_MUTATION,
-          variables,
-          { context: { nonPublicApi: true } }
-        );
+        await api.graphQlMutate(CREATE_TECHNICAL_INCIDENT_MUTATION, variables, {
+          context: { nonPublicApi: true }
+        });
       }
       setResult("success");
       resetForm();
@@ -482,9 +480,7 @@ export default function TechnicalIncidentsAdmin() {
                     severity="error"
                     small
                     description={
-                      result === "error"
-                        ? "Une erreur est survenue."
-                        : result
+                      result === "error" ? "Une erreur est survenue." : result
                     }
                   />
                 </Box>
@@ -496,12 +492,7 @@ export default function TechnicalIncidentsAdmin() {
               <Table
                 fixed
                 noCaption
-                headers={[
-                  "Début",
-                  "Fin",
-                  "Nature",
-                  "Action"
-                ]}
+                headers={["Début", "Fin", "Nature", "Action"]}
                 data={tableData}
               />
             </Box>

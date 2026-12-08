@@ -10,7 +10,7 @@ export function PressCard({
   ImageComponent,
   articleLink,
   buttonLabel = "Lire l'article",
-  matomoTag,
+  matomoTag
 }) {
   const classes = resourceCardsClasses();
   const { trackEvent } = useMatomo();

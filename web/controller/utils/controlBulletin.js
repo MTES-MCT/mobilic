@@ -7,8 +7,8 @@ export const CONTROL_BULLETIN_TRANSPORT_TYPE = {
 export const CONTROL_BULLETIN_VEHICLE_WEIGHT = {
   PV: "PV",
   PTAC: "PTAC",
-  REAL: "Poids réel constaté",
-}
+  REAL: "Poids réel constaté"
+};
 
 export const canDownloadBDC = (controlData, controllerUserInfo) => {
   const baseRequirements =

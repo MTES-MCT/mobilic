@@ -126,8 +126,8 @@ function versionOfResourceAt(resource, time) {
   ) {
     const versionAtTime =
       maxBy(
-        resource.versions.filter((v) => v.receptionTime <= time),
-        (v) => v.receptionTime
+        resource.versions.filter(v => v.receptionTime <= time),
+        v => v.receptionTime
       ) || {};
     return { ...resource, ...versionAtTime };
   }
@@ -195,37 +195,37 @@ export async function getResourcesAndHistoryForMission(
 
     let resources = [];
     resources.push(
-      ...apiResponse.activities.map((a) => ({
+      ...apiResponse.activities.map(a => ({
         resource: a,
         type: MISSION_RESOURCE_TYPES.activity
       }))
     );
     resources.push(
-      ...apiResponse.expenditures.map((e) => ({
+      ...apiResponse.expenditures.map(e => ({
         resource: e,
         type: MISSION_RESOURCE_TYPES.expenditure
       }))
     );
     resources.push(
       ...apiResponse.validations
-        .filter((v) => !v.isAuto)
-        .map((v) => ({
+        .filter(v => !v.isAuto)
+        .map(v => ({
           resource: v,
           type: MISSION_RESOURCE_TYPES.validation
         }))
     );
     resources.push(
       ...apiResponse.validations
-        .filter((v) => v.isAuto && !v.isAdmin)
-        .map((v) => ({
+        .filter(v => v.isAuto && !v.isAdmin)
+        .map(v => ({
           resource: v,
           type: MISSION_RESOURCE_TYPES.autoValidationEmployee
         }))
     );
     resources.push(
       ...apiResponse.validations
-        .filter((v) => v.isAuto && v.isAdmin)
-        .map((v) => ({
+        .filter(v => v.isAuto && v.isAdmin)
+        .map(v => ({
           resource: v,
           type: MISSION_RESOURCE_TYPES.autoValidationAdmin
         }))
@@ -321,7 +321,7 @@ export async function getMissionActivityEvents(
   );
   return {
     activityEvents: history.filter(
-      (e) => e.resourceType === MISSION_RESOURCE_TYPES.activity
+      e => e.resourceType === MISSION_RESOURCE_TYPES.activity
     ),
     resources
   };
@@ -336,15 +336,13 @@ export function isSplitCreate(event) {
 }
 
 export function getEventTagType(events) {
-  if (events.some((e) => e.type === "DELETE")) return "SUPPRESSION";
-  if (
-    events.some((e) => (e.__virtual && e.type !== "CREATE") || isTimeShift(e))
-  )
+  if (events.some(e => e.type === "DELETE")) return "SUPPRESSION";
+  if (events.some(e => (e.__virtual && e.type !== "CREATE") || isTimeShift(e)))
     return "MODIFICATION";
-  if (events.some((e) => isSplitCreate(e))) return "MODIFICATION";
+  if (events.some(e => isSplitCreate(e))) return "MODIFICATION";
   if (
     events.some(
-      (e) => isRetroactiveCreate(e) || (e.__virtual && e.type === "CREATE")
+      e => isRetroactiveCreate(e) || (e.__virtual && e.type === "CREATE")
     )
   )
     return "AJOUT";

@@ -43,7 +43,7 @@ import {
   CHANGE_TIMEZONE_MUTATION
 } from "common/utils/apiQueries/userInfo";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   innerContainer: {
     paddingTop: theme.spacing(6),
     paddingBottom: theme.spacing(6)
@@ -89,7 +89,7 @@ export default function Home() {
   const api = useApi();
   const allEmployments = employmentSelector(store.state);
   const employments = allEmployments.filter(
-    (e) => !isExpiredTemporaryInvitation(e)
+    e => !isExpiredTemporaryInvitation(e)
   );
   const modals = useModals();
 
@@ -112,9 +112,9 @@ export default function Home() {
   const hasActiveEmployments = React.useMemo(
     () =>
       employments
-        .map((employment) => getEmploymentsStatus(employment))
+        .map(employment => getEmploymentsStatus(employment))
         .filter(
-          (status) =>
+          status =>
             status !== EMPLOYMENT_STATUS.ceased &&
             status !== EMPLOYMENT_STATUS.ended
         ).length > 0,
@@ -208,7 +208,7 @@ export default function Home() {
                       value={userInfo.email}
                       action={() =>
                         modals.open("changeEmail", {
-                          handleSubmit: async (email) => {
+                          handleSubmit: async email => {
                             const apiResponse = await api.graphQlMutate(
                               CHANGE_EMAIL_MUTATION,
                               { email },
@@ -238,7 +238,7 @@ export default function Home() {
                       data-testid="genderInfoItem"
                       name="Sexe"
                       value={
-                        GENDERS.find((g) => g.value === userInfo.gender)?.label
+                        GENDERS.find(g => g.value === userInfo.gender)?.label
                       }
                       valuePlaceholder="Sexe non renseigné"
                       action={() =>
@@ -257,7 +257,7 @@ export default function Home() {
                       action={() =>
                         modals.open("changeTimezone", {
                           defaultValue: getTimezone(userInfo.timezoneName),
-                          handleSubmit: async (timezone) => {
+                          handleSubmit: async timezone => {
                             const apiResponse = await api.graphQlMutate(
                               CHANGE_TIMEZONE_MUTATION,
                               { timezoneName: timezone.name },
@@ -320,7 +320,7 @@ export default function Home() {
                   >
                     {hasEmployment && (
                       <Grid container spacing={2} direction="column">
-                        {employments.map((e) => (
+                        {employments.map(e => (
                           <Grid item xs={12} key={e.id}>
                             <EmploymentInfoCard
                               employment={e}

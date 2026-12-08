@@ -31,32 +31,33 @@ export async function loadCompaniesList(api, userId) {
 export async function loadCompanyEssentials(api, userId, minDate, companyId) {
   const companyIds = [companyId];
 
-  const companyResponse = await api.graphQlQuery(
-    ADMIN_COMPANIES_QUERY,
-    {
-      id: userId,
-      activityAfter: minDate,
-      companyIds
-    },
-    { context: { timeout: process.env.REACT_APP_TIMEOUT_MS || 60000 } }
-  ).catch((error) => {
-    throw error;
-  });
+  const companyResponse = await api
+    .graphQlQuery(
+      ADMIN_COMPANIES_QUERY,
+      {
+        id: userId,
+        activityAfter: minDate,
+        companyIds
+      },
+      { context: { timeout: process.env.REACT_APP_TIMEOUT_MS || 60000 } }
+    )
+    .catch(error => {
+      throw error;
+    });
 
   return companyResponse.data.user.adminedCompanies;
 }
 
 export async function loadPendingValidationsCount(api, userId, companyId) {
-  const response = await api.graphQlQuery(
-    ADMIN_PENDING_VALIDATIONS_COUNT_QUERY,
-    {
+  const response = await api
+    .graphQlQuery(ADMIN_PENDING_VALIDATIONS_COUNT_QUERY, {
       id: userId,
       companyIds: [companyId]
-    }
-  ).catch((error) => {
-    console.error("Error loading pending validations count:", error);
-    throw error;
-  });
+    })
+    .catch(error => {
+      console.error("Error loading pending validations count:", error);
+      throw error;
+    });
 
   return (
     response.data.user.adminedCompanies[0]?.dashboardSummary
@@ -65,26 +66,24 @@ export async function loadPendingValidationsCount(api, userId, companyId) {
 }
 
 export async function loadCompanyEmployments(api, userId, companyId) {
-  const response = await api.graphQlQuery(
-    ADMIN_EMPLOYMENTS_QUERY,
-    {
+  const response = await api
+    .graphQlQuery(ADMIN_EMPLOYMENTS_QUERY, {
       id: userId,
       companyIds: [companyId]
-    }
-  ).catch((error) => {
-    throw error;
-  });
+    })
+    .catch(error => {
+      throw error;
+    });
 
   return response.data.user.adminedCompanies;
 }
 
 export async function loadCompanyTeams(api, companyId) {
-  const response = await api.graphQlQuery(
-    ALL_TEAMS_COMPANY_QUERY,
-    { companyId }
-  ).catch((error) => {
-    throw error;
-  });
+  const response = await api
+    .graphQlQuery(ALL_TEAMS_COMPANY_QUERY, { companyId })
+    .catch(error => {
+      throw error;
+    });
 
   return response.data.company.teams;
 }
@@ -108,7 +107,7 @@ export const loadCompanyWorkDaysAndMissions = async (
   );
   const maxMissionTimestamp = Math.min(
     selectedMaxMissionTimestamp,
-    minMissionTimestamp + (MAX_DAYS_RANGE * 24 * 60 * 60) - 1
+    minMissionTimestamp + MAX_DAYS_RANGE * 24 * 60 * 60 - 1
   );
 
   const variables = {
@@ -123,12 +122,12 @@ export const loadCompanyWorkDaysAndMissions = async (
   if (after) variables.workDaysAfter = after;
   if (userIds) variables.workDaysUserIds = userIds;
 
-  const response = await api.graphQlQuery(
-    ADMIN_WORK_DAYS_QUERY,
-    variables,
-    { context: { timeout: process.env.REACT_APP_TIMEOUT_MS || 60000 } }
-  ).catch((error) => {
-    throw error;
-  });
+  const response = await api
+    .graphQlQuery(ADMIN_WORK_DAYS_QUERY, variables, {
+      context: { timeout: process.env.REACT_APP_TIMEOUT_MS || 60000 }
+    })
+    .catch(error => {
+      throw error;
+    });
   return response.data.user.adminedCompanies;
-}
+};

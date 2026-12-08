@@ -110,14 +110,14 @@ export function deleteItemReducer(state, { id, entity, pendingRequestId }) {
         ? state[entity].filter(item => item.id !== id)
         : omit(state[entity], id.toString())
       : LOCAL_STORAGE_SCHEMA[entity] === List
-      ? state[entity].map(item =>
-          item.id === id ? addPendingDelete(item, pendingRequestId) : item
-        )
-      : mapValues(state[entity], (item, id_) =>
-          id_ === id.toString()
-            ? addPendingDelete(item, pendingRequestId)
-            : item
-        )
+        ? state[entity].map(item =>
+            item.id === id ? addPendingDelete(item, pendingRequestId) : item
+          )
+        : mapValues(state[entity], (item, id_) =>
+            id_ === id.toString()
+              ? addPendingDelete(item, pendingRequestId)
+              : item
+          )
   };
 }
 

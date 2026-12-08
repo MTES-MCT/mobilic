@@ -30,19 +30,18 @@ import { useNewMissionFunnel } from "./hooks/useNewMissionFunnel";
 import { pluralizeEntrepriseLabel } from "common/utils/pluralize";
 import { GlobalBanner } from "./GlobalBanner";
 
-
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   navItemButton: {
     borderRadius: 2,
     fontSize: "1rem",
-    fontWeight: 400,
+    fontWeight: 400
   },
   companyDrowndown: {
     display: "inline-flex",
     alignItems: "baseline",
     justifyContent: "space-between",
-    border: '1px solid var(--border-default-grey)',
-    padding: '0.25rem 0 0.25rem 0.75rem',
+    border: "1px solid var(--border-default-grey)",
+    padding: "0.25rem 0 0.25rem 0.75rem",
     gap: theme.spacing(1),
     "& .noFocusRingSelect:focus": {
       outline: "none",
@@ -50,14 +49,14 @@ const useStyles = makeStyles((theme) => ({
       outlineColor: "transparent",
       outlineWidth: 0,
       outlineOffset: 0
-    },
+    }
   },
   navListItem: {
     width: "100%",
     display: "block",
     padding: "0.75rem 1rem",
     "&&:hover": {
-      backgroundColor: fr.colors.decisions.background.overlap.grey.hover,
+      backgroundColor: fr.colors.decisions.background.overlap.grey.hover
     },
     fontSize: "1rem",
     fontWeight: 400,
@@ -69,7 +68,7 @@ const useStyles = makeStyles((theme) => ({
     width: "100%",
     padding: 0,
     margin: 0,
-    listStyle: "none",
+    listStyle: "none"
   },
   navListItemWrapper: {
     width: "100%"
@@ -93,7 +92,7 @@ const useStyles = makeStyles((theme) => ({
   },
   nestedListSubheader: {
     padding: "0.75rem 0",
-    color:  fr.colors.decisions.text.title.grey.default,
+    color: fr.colors.decisions.text.title.grey.default,
     fontWeight: 600
   },
   userName: {
@@ -114,22 +113,22 @@ const useStyles = makeStyles((theme) => ({
     textOverflow: "ellipsis"
   },
   headerTopSection: {
-    padding: '0.75rem 1.5rem 1.5rem 1.5rem !important',
-    gap: '1rem !important'
+    padding: "0.75rem 1.5rem 1.5rem 1.5rem !important",
+    gap: "1rem !important"
   },
   navTopSection: {
     display: "flex",
     flexDirection: "column",
     marginBottom: theme.spacing(2),
-    alignItems: "flex-start",
+    alignItems: "flex-start"
   },
   navSections: {
     display: "flex",
     flexDirection: "column",
     width: "100%",
     alignItems: "flex-start",
-    padding: '0.75rem 1.5rem',
-    gap: "0.25rem",
+    padding: "0.75rem 1.5rem",
+    gap: "0.25rem"
   },
   navDivider: {
     width: "100%",
@@ -151,7 +150,6 @@ const useStyles = makeStyles((theme) => ({
   }
 }));
 
-
 export const HeaderComponent = ({ fitContainer, children }) => {
   const theme = useTheme();
   return (
@@ -168,8 +166,14 @@ export const HeaderComponent = ({ fitContainer, children }) => {
   );
 };
 
-
-export function ListRouteItem({ route, closeDrawer, userInfo, companies, isLastRoute = false, isSubRoute = false }) {
+export function ListRouteItem({
+  route,
+  closeDrawer,
+  userInfo,
+  companies,
+  isLastRoute = false,
+  isSubRoute = false
+}) {
   const classes = useStyles();
   const history = useHistory();
   const location = useLocation();
@@ -181,21 +185,22 @@ export function ListRouteItem({ route, closeDrawer, userInfo, companies, isLastR
     ? location.pathname === route.path
     : location.pathname.startsWith(route.path);
 
-  const adminCompaniesCount =
-    companies?.filter((c) => c.admin).length ?? 0;
+  const adminCompaniesCount = companies?.filter(c => c.admin).length ?? 0;
   const label = pluralizeEntrepriseLabel(route.label, adminCompaniesCount);
 
   return route.subRoutes ? (
     <>
       <section key={route.path + "subRoutes"} className={classes.navSections}>
-        <p className={classes.nestedListSubheader + " fr-text--md fr-mb-0"}>{label}</p>
+        <p className={classes.nestedListSubheader + " fr-text--md fr-mb-0"}>
+          {label}
+        </p>
         {route.subRoutes
           .filter(
-            (subRoute) =>
+            subRoute =>
               !subRoute.accessible ||
               subRoute.accessible({ userInfo, companies })
           )
-          .map((subRoute) => (
+          .map(subRoute => (
             <ListRouteItem
               key={subRoute.path || subRoute.label}
               route={{ ...subRoute, path: `${route.path}${subRoute.path}` }}
@@ -205,12 +210,8 @@ export function ListRouteItem({ route, closeDrawer, userInfo, companies, isLastR
             />
           ))}
       </section>
-      {
-        !isLastRoute &&
-        <hr className={` hr-unstyled ${classes.navDivider}`} />
-      }
+      {!isLastRoute && <hr className={` hr-unstyled ${classes.navDivider}`} />}
     </>
-
   ) : (
     <div
       className={
@@ -229,7 +230,7 @@ export function ListRouteItem({ route, closeDrawer, userInfo, companies, isLastR
         href={route.href}
         target={route.target}
         underline="none"
-        onClick={(e) => {
+        onClick={e => {
           if (!route.href && !route.target) {
             e.preventDefault();
             if (!selected) history.push(route.path);
@@ -265,10 +266,9 @@ export function NavigationMenu({ open, setOpen, fullScreen = false }) {
 
   const userName = formatPersonName(userInfo);
   const userEmail = userInfo?.email || "email non renseigné";
-  
+
   const filteredRoutes = routes.filter(
-    (r) =>
-      !r.menuItemFilter || r.menuItemFilter({ userInfo, companies })
+    r => !r.menuItemFilter || r.menuItemFilter({ userInfo, companies })
   );
 
   return (
@@ -276,38 +276,53 @@ export function NavigationMenu({ open, setOpen, fullScreen = false }) {
       <div className={classes.navTopSection}>
         {userInfo?.hasActivatedEmail && userInfo?.id && (
           <>
-            <section className={classes.navSections + ' ' + classes.headerTopSection}>
+            <section
+              className={classes.navSections + " " + classes.headerTopSection}
+            >
               {userInfo.firstName && userInfo.lastName && (
                 <div>
-                  <p className={classes.userName + ' fr-text--md'}>{userName}</p>
-                  <p className={classes.userEmail + ' fr-text--sm'}>{userEmail}</p>
+                  <p className={classes.userName + " fr-text--md"}>
+                    {userName}
+                  </p>
+                  <p className={classes.userEmail + " fr-text--sm"}>
+                    {userEmail}
+                  </p>
                 </div>
               )}
-              <HeaderCompaniesDropdown/>
+              <HeaderCompaniesDropdown />
             </section>
             <hr className={`hr-unstyled ${classes.navDivider}`} />
             <section className={classes.navSections}>
               <Button
                 priority="tertiary no outline"
                 iconPosition="left"
-                iconId={displayCurrentMission ? "fr-icon-play-circle-line" : "fr-icon-add-line"}
+                iconId={
+                  displayCurrentMission
+                    ? "fr-icon-play-circle-line"
+                    : "fr-icon-add-line"
+                }
                 onClick={
                   displayCurrentMission
-                  ? () => (location.pathname === "/app" ? setOpen(false) : history.push("/app"))
-                  : () => {
-                      if (location.pathname.startsWith("/app")) {
-                        setOpen(false);
-                        onEnterNewMissionFunnel();
-                      } else {
-                        setOpen(false);
-                        history.push("/app");
-                        onEnterNewMissionFunnel();
+                    ? () =>
+                        location.pathname === "/app"
+                          ? setOpen(false)
+                          : history.push("/app")
+                    : () => {
+                        if (location.pathname.startsWith("/app")) {
+                          setOpen(false);
+                          onEnterNewMissionFunnel();
+                        } else {
+                          setOpen(false);
+                          history.push("/app");
+                          onEnterNewMissionFunnel();
+                        }
                       }
-                    }
                 }
                 className={classes.navItemButton}
               >
-                {displayCurrentMission ? "Mission en cours" : "Nouvelle mission"}
+                {displayCurrentMission
+                  ? "Mission en cours"
+                  : "Nouvelle mission"}
               </Button>
               <Button
                 priority="tertiary no outline"
@@ -338,18 +353,16 @@ export function NavigationMenu({ open, setOpen, fullScreen = false }) {
           </>
         )}
         <div className={classes.navList}>
-          {
-            filteredRoutes.map((route, index) =>
-              <ListRouteItem
-                userInfo={userInfo}
-                companies={companies}
-                key={route.path || route.label}
-                route={route}
-                closeDrawer={() => setOpen(false)}
-                isLastRoute={index === filteredRoutes.length - 1}
-              />
-            )
-          }
+          {filteredRoutes.map((route, index) => (
+            <ListRouteItem
+              userInfo={userInfo}
+              companies={companies}
+              key={route.path || route.label}
+              route={route}
+              closeDrawer={() => setOpen(false)}
+              isLastRoute={index === filteredRoutes.length - 1}
+            />
+          ))}
         </div>
       </div>
     </Navigation>
@@ -372,13 +385,13 @@ const HeaderCompaniesDropdown = () => {
         <span
           className="fr-icon-building-line fr-icon--sm"
           aria-hidden="true"
-          style={{ color: 'var(--text-action-high-blue-france)' }}
+          style={{ color: "var(--text-action-high-blue-france)" }}
         />
       }
       nativeSelectProps={{
         id: "select-company-id",
         value: company?.id?.toString() ?? "",
-        onChange: (e) => {
+        onChange: e => {
           adminStore.dispatch({
             type: ADMIN_ACTIONS.updateCompanyId,
             payload: { companyId: Number(e.target.value) }
@@ -386,68 +399,69 @@ const HeaderCompaniesDropdown = () => {
         },
         className: "noFocusRingSelect",
         style: {
-          color: 'var(--text-action-high-blue-france)',
-          backgroundColor: 'transparent',
-          border: 'none',
-          fontSize: 'inherit',
-          boxShadow: 'none',
+          color: "var(--text-action-high-blue-france)",
+          backgroundColor: "transparent",
+          border: "none",
+          fontSize: "inherit",
+          boxShadow: "none",
           margin: 0,
-          padding: '0 2.5rem 0 0',
-          textOverflow: 'ellipsis',
+          padding: "0 2.5rem 0 0",
+          textOverflow: "ellipsis",
           maxWidth: "150px"
         }
       }}
       className={classes.companyDrowndown}
     >
-      {
-        companies.map((c) => (
-          <option 
-            key={c.id} 
-            value={c.id}
-          >
-            {c.name}
-          </option>
-        ))
-      }
+      {companies.map(c => (
+        <option key={c.id} value={c.id}>
+          {c.name}
+        </option>
+      ))}
     </Select>
   );
 };
 
 const quickAccessItemsPublic = [
   {
-    iconId: 'fr-icon-mail-line',
+    iconId: "fr-icon-mail-line",
     linkProps: {
-      href: "mailto:contact@mobilic.beta.gouv.fr",
+      href: "mailto:contact@mobilic.beta.gouv.fr"
     },
-    text: 'Nous contacter',
+    text: "Nous contacter"
   },
   {
-    iconId: 'fr-icon-add-circle-line',
+    iconId: "fr-icon-add-circle-line",
     linkProps: {
-      to: '/signup/role_selection',
-      target: '_self'
+      to: "/signup/role_selection",
+      target: "_self"
     },
-    text: 'Créer un compte',
+    text: "Créer un compte"
   },
   {
-    iconId: 'fr-icon-lock-line',
+    iconId: "fr-icon-lock-line",
     linkProps: {
-      to: '/login-selection',
-      target: '_self'
+      to: "/login-selection",
+      target: "_self"
     },
-    text: 'Se connecter',
+    text: "Se connecter"
   }
 ];
 
-export const DSFR_BRAND_TOP = <>MINISTÈRE DES<br />TRANSPORTS</>;
+export const DSFR_BRAND_TOP = (
+  <>
+    MINISTÈRE DES
+    <br />
+    TRANSPORTS
+  </>
+);
 
 const commonHeaderProps = {
   brandTop: DSFR_BRAND_TOP,
   operatorLogo: {
-    alt: 'Mobilic',
+    alt: "Mobilic",
     imgUrl: MobilicLogoWithText,
-    orientation: 'horizontal'
-  },
+    orientation: "horizontal"
+  }
 };
 
 function AppHeader({ disableMenu = false }) {
@@ -466,110 +480,131 @@ function AppHeader({ disableMenu = false }) {
     setOpenNavDrawer(true);
   }, []);
 
-  const quickAccessItemsConnected = React.useMemo(() => [
-    <span key="user-name" style={{ color: 'var(--text-action-high-grey)', marginRight: '0.5rem' }}>{formatPersonName(userInfo)}</span>,
-    <HeaderCompaniesDropdown key="company-dropdown" />,
-    {
-      iconId: '',
-      buttonProps: {
-        type: "button",
-        disabled: false,
-        onClick: openNavigationMenu,
-        "aria-expanded": openNavDrawer,
-        "aria-controls": "navigation-drawer",
-        "aria-haspopup": "dialog"
-      },
-      text: <span className="fr-icon-menu-fill fr-icon--sm" aria-label="Menu" title="Menu"></span>,
-    },
-  ], [userInfo, openNavigationMenu]);
-
-  const navigation = React.useMemo(() => [
-    {
-      linkProps: { to: '/', target: '_self' },
-      text: 'Accueil',
-      isActive: location.pathname === '/'
-    },
-    {
-      linkProps: { to: '/resources/home', target: '_self' },
-      text: 'Documentation',
-      isActive: location.pathname === '/resources/home'
-    },
-    {
-      linkProps: { to: '/partners', target: '_self' },
-      text: 'Partenaires et logiciels',
-      isActive: location.pathname === '/partners'
-    },
-    {
-      linkProps: { to: '/certificate', target: '_self' },
-      text: 'Certificat',
-      isActive: location.pathname === '/certificate'
-    },
-    {
-      linkProps: {
-        to: 'https://faq.mobilic.beta.gouv.fr',
-        target: '_blank',
-        rel: 'noopener noreferrer'
-      },
-      text: (
-        <>
-          {"Centre d'aide"}
+  const quickAccessItemsConnected = React.useMemo(
+    () => [
+      <span
+        key="user-name"
+        style={{ color: "var(--text-action-high-grey)", marginRight: "0.5rem" }}
+      >
+        {formatPersonName(userInfo)}
+      </span>,
+      <HeaderCompaniesDropdown key="company-dropdown" />,
+      {
+        iconId: "",
+        buttonProps: {
+          type: "button",
+          disabled: false,
+          onClick: openNavigationMenu,
+          "aria-expanded": openNavDrawer,
+          "aria-controls": "navigation-drawer",
+          "aria-haspopup": "dialog"
+        },
+        text: (
           <span
-            className="fr-icon-external-link-line fr-icon--sm fr-ml-2v"
-            aria-hidden="true"
-          />
-        </>
-      ),
-      isActive: false,
-    }
-  ], [location.pathname]);
+            className="fr-icon-menu-fill fr-icon--sm"
+            aria-label="Menu"
+            title="Menu"
+          ></span>
+        )
+      }
+    ],
+    [userInfo, openNavigationMenu]
+  );
+
+  const navigation = React.useMemo(
+    () => [
+      {
+        linkProps: { to: "/", target: "_self" },
+        text: "Accueil",
+        isActive: location.pathname === "/"
+      },
+      {
+        linkProps: { to: "/resources/home", target: "_self" },
+        text: "Documentation",
+        isActive: location.pathname === "/resources/home"
+      },
+      {
+        linkProps: { to: "/partners", target: "_self" },
+        text: "Partenaires et logiciels",
+        isActive: location.pathname === "/partners"
+      },
+      {
+        linkProps: { to: "/certificate", target: "_self" },
+        text: "Certificat",
+        isActive: location.pathname === "/certificate"
+      },
+      {
+        linkProps: {
+          to: "https://faq.mobilic.beta.gouv.fr",
+          target: "_blank",
+          rel: "noopener noreferrer"
+        },
+        text: (
+          <>
+            {"Centre d'aide"}
+            <span
+              className="fr-icon-external-link-line fr-icon--sm fr-ml-2v"
+              aria-hidden="true"
+            />
+          </>
+        ),
+        isActive: false
+      }
+    ],
+    [location.pathname]
+  );
 
   if (store.userId()) {
-    return(
+    return (
       <>
-        {
-          isLgDown ? (
-            <MobileHeaderConnected openNavigationMenu={openNavigationMenu} homePath={homePath} open={openNavDrawer} disableMenu={disableMenu} />
-          ) : (
-            <Header
-              {...commonHeaderProps}
-              homeLinkProps={{
-                to: homePath,
-                title: 'Accueil - Mobilic Connecté'
-              }}
-              id="fr-header-simple-header-connected"
-              quickAccessItems={disableMenu ? undefined : quickAccessItemsConnected}
-              classes={{
-                root: "mobilic-dsfr-header",
-                toolsLinks: classes.headerToolsLinks,
-              }}
-            />
-          )
-        }
+        {isLgDown ? (
+          <MobileHeaderConnected
+            openNavigationMenu={openNavigationMenu}
+            homePath={homePath}
+            open={openNavDrawer}
+            disableMenu={disableMenu}
+          />
+        ) : (
+          <Header
+            {...commonHeaderProps}
+            homeLinkProps={{
+              to: homePath,
+              title: "Accueil - Mobilic Connecté"
+            }}
+            id="fr-header-simple-header-connected"
+            quickAccessItems={
+              disableMenu ? undefined : quickAccessItemsConnected
+            }
+            classes={{
+              root: "mobilic-dsfr-header",
+              toolsLinks: classes.headerToolsLinks
+            }}
+          />
+        )}
 
-        {
-          openNavDrawer &&
+        {openNavDrawer && (
           <NavigationMenu
             key={1}
             open={openNavDrawer}
             setOpen={setOpenNavDrawer}
             fullScreen={isLgDown}
           />
-        }
+        )}
       </>
-    )
+    );
   } else {
     return (
       <Header
         {...commonHeaderProps}
         homeLinkProps={{
-          to: '/',
-          title: 'Accueil - Mobilic'
+          to: "/",
+          title: "Accueil - Mobilic"
         }}
         id="fr-header-simple-header"
         navigation={disableMenu ? undefined : navigation}
         quickAccessItems={disableMenu ? undefined : quickAccessItemsPublic}
       />
-    )
+    );
   }
 }
 

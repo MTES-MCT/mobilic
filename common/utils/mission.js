@@ -86,8 +86,8 @@ export function augmentMissionWithProperties(mission, userId, companies = []) {
     endTime: mission.isDeleted
       ? mission.deletedAt
       : activities.length > 0
-      ? activities[activities.length - 1].endTime
-      : null,
+        ? activities[activities.length - 1].endTime
+        : null,
     teamChanges: computeTeamChanges(mission.allActivities, userId),
     ended:
       mission.isDeleted ||
@@ -153,9 +153,10 @@ export function computeMissionStats(m, users) {
     const _undismissed = _activities.filter(a => !a.dismissedAt);
     const isComplete = _undismissed.every(a => !!a.endTime);
     const startTime = min(_undismissed.map(a => a.startTime));
-    const lastActivity = _undismissed.length > 0
-      ? _undismissed[_undismissed.length - 1]
-      : _activities[_activities.length - 1];
+    const lastActivity =
+      _undismissed.length > 0
+        ? _undismissed[_undismissed.length - 1]
+        : _activities[_activities.length - 1];
     const lastActivityStartTime = lastActivity.startTime;
     const lastActivitySubmitterId = lastActivity.lastSubmitterId;
     const runningActivityStartTime = isComplete ? null : lastActivityStartTime;

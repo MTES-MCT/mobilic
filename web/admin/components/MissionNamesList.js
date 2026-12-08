@@ -11,7 +11,7 @@ export function MissionNamesList({ missionNames, openMission }) {
 
   return (
     <JoinedText joinWith=", ">
-      {map(filteredMissionNames, (name, id) => (
+      {map(filteredMissionNames, (name, id) =>
         openMission ? (
           <button
             key={id}
@@ -25,8 +25,10 @@ export function MissionNamesList({ missionNames, openMission }) {
           >
             {name}
           </button>
-        ) : (name)
-      ))}
+        ) : (
+          name
+        )
+      )}
     </JoinedText>
   );
 }

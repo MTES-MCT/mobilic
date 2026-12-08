@@ -143,11 +143,8 @@ export function formatAlertText(alert, type) {
       );
     }
     case ALERT_TYPES.maximumWorkInCalendarWeek: {
-      const {
-        work_duration_in_seconds,
-        work_range_start,
-        work_range_end
-      } = alert.extra;
+      const { work_duration_in_seconds, work_range_start, work_range_end } =
+        alert.extra;
       return (
         <span>
           Temps de travail total effectué entre le{" "}
@@ -158,10 +155,8 @@ export function formatAlertText(alert, type) {
       );
     }
     case ALERT_TYPES.enoughBreak: {
-      const {
-        not_enough_break,
-        too_much_uninterrupted_work_time
-      } = alert.extra;
+      const { not_enough_break, too_much_uninterrupted_work_time } =
+        alert.extra;
 
       let uninterruptedJsx = undefined;
       if (too_much_uninterrupted_work_time) {

@@ -28,4 +28,3 @@ export function incidentsOnDay(incidents, dayStartUnix, dayEndUnix) {
       incident.effectiveEndTime >= dayStartUnix
   );
 }
-

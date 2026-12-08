@@ -53,7 +53,7 @@ export default function ControllerUpdateTimeModal({
     }
   }, [newTime]);
 
-  const updateControlTime = async (newTime) => {
+  const updateControlTime = async newTime => {
     try {
       await api.graphQlMutate(
         CONTROLLER_UPDATE_CONTROL_TIME,
@@ -90,7 +90,7 @@ export default function ControllerUpdateTimeModal({
         <form
           id="udpate-time-form"
           autoComplete="off"
-          onSubmit={async (e) => {
+          onSubmit={async e => {
             e.preventDefault();
             updateControlTime(newTime);
           }}

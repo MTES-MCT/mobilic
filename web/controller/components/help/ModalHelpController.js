@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import Stack from "@mui/material/Stack";
-import {
-  useStoreSyncedWithLocalStorage
-} from "../../../../common/store/store";
+import { useStoreSyncedWithLocalStorage } from "../../../../common/store/store";
 import { LiveChat } from "../../../common/LiveChat";
 import { ControllerHelpCard } from "../home/ControllerHelpCard";
 
@@ -14,7 +12,7 @@ export function HelpController() {
 
   const handleChatClick = () => {
     setOpenChat(true);
-  }
+  };
 
   return (
     <Stack spacing={2}>
@@ -44,10 +42,14 @@ export function HelpController() {
           clickAction={handleChatClick}
         />
       )}
-      {
-        openChat && 
-        <LiveChat userId={userId} userInfo={userInfo} position="bl" open={true}/>
-      }
+      {openChat && (
+        <LiveChat
+          userId={userId}
+          userInfo={userInfo}
+          position="bl"
+          open={true}
+        />
+      )}
     </Stack>
   );
 }

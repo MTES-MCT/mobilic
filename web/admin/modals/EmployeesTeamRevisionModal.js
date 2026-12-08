@@ -76,13 +76,13 @@ export default function EmployeesTeamRevisionModal({
               labelId="select-team-label"
               id="select-team"
               value={newTeamId}
-              onChange={(e) => setNewTeamId(e.target.value)}
-              renderValue={(val) =>
-                teams.find((team) => team.id === val)?.name || NO_TEAMS_LABEL
+              onChange={e => setNewTeamId(e.target.value)}
+              renderValue={val =>
+                teams.find(team => team.id === val)?.name || NO_TEAMS_LABEL
               }
             >
               <MenuItem value={NO_TEAM_ID}>{NO_TEAMS_LABEL}</MenuItem>
-              {teams.map((team) => (
+              {teams.map(team => (
                 <MenuItem key={team.id} value={team.id}>
                   {team.name}
                 </MenuItem>

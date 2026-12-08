@@ -21,7 +21,13 @@ const useStyles = makeStyles(() => ({
   }
 }));
 
-const EmployeeStatusBadge = ({ isDetached, isInactive, lastActiveAt, endDate, isExpired }) => {
+const EmployeeStatusBadge = ({
+  isDetached,
+  isInactive,
+  lastActiveAt,
+  endDate,
+  isExpired
+}) => {
   const classes = useStyles();
 
   if (isExpired) {
@@ -33,7 +39,9 @@ const EmployeeStatusBadge = ({ isDetached, isInactive, lastActiveAt, endDate, is
   }
   if (isDetached) {
     return (
-      <Tooltip title={`Détaché depuis le ${frenchFormatDateStringOrTimeStamp(endDate)}`}>
+      <Tooltip
+        title={`Détaché depuis le ${frenchFormatDateStringOrTimeStamp(endDate)}`}
+      >
         <Badge noIcon small className={classes.badgeDetache}>
           {"détaché".toUpperCase()}
         </Badge>

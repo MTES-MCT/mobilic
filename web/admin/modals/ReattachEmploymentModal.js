@@ -28,8 +28,7 @@ export default function ReattachEmploymentModal({
 
   React.useEffect(() => {
     if (open && employee) {
-      const defaultTemporary =
-        employee.isTemporary && allowTemporaryEmployees;
+      const defaultTemporary = employee.isTemporary && allowTemporaryEmployees;
       setAttachmentType(defaultTemporary ? "temporary" : "permanent");
       setEndDate("");
     }
@@ -40,8 +39,7 @@ export default function ReattachEmploymentModal({
   }, [open, employee, allowTemporaryEmployees]);
 
   const isTemporary = attachmentType === "temporary";
-  const canSubmit =
-    !isTemporary || (!!endDate && endDate >= todayStr);
+  const canSubmit = !isTemporary || (!!endDate && endDate >= todayStr);
 
   const handleSubmit = async () => {
     if (!employee || !canSubmit) return;

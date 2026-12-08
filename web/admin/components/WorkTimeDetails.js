@@ -75,7 +75,7 @@ export function WorkTimeDetails({ workTimeEntry, handleClose, openMission }) {
 
   const periodActualEnd = workTimeEntry.periodActualEnd || now();
 
-  const showMissionName = missions.some((mission) => mission.name);
+  const showMissionName = missions.some(mission => mission.name);
   const missionTableColumns = showMissionName ? [nameMissionCol] : [];
   missionTableColumns.push(
     startLocationMissionCol,
@@ -83,13 +83,13 @@ export function WorkTimeDetails({ workTimeEntry, handleClose, openMission }) {
     pictoCol
   );
 
-  const missionsToTableEntries = (missions) =>
-    missions.map((m) => ({
+  const missionsToTableEntries = missions =>
+    missions.map(m => ({
       ...m,
       startLocationName: m.startLocation?.name,
       endLocationName: m.endLocation?.name,
-      validatedByAdmin: m.validations.filter((v) => v.isAdmin).length > 0,
-      validatedByEmployee: m.validations.filter((v) => !v.isAdmin).length > 0,
+      validatedByAdmin: m.validations.filter(v => v.isAdmin).length > 0,
+      validatedByEmployee: m.validations.filter(v => !v.isAdmin).length > 0
     }));
 
   React.useEffect(() => {
@@ -109,10 +109,10 @@ export function WorkTimeDetails({ workTimeEntry, handleClose, openMission }) {
         userId: workTimeEntry.user.id
       });
       const allActivities = apiResponse.data.user.activities.edges.map(
-        (nodeAct) => nodeAct.node
+        nodeAct => nodeAct.node
       );
       const allMissions = apiResponse.data.user.missions.edges.map(
-        (nodeMission) => nodeMission.node
+        nodeMission => nodeMission.node
       );
       const activitiesOfDay = filterActivitiesOverlappingPeriod(
         allActivities,
@@ -137,14 +137,14 @@ export function WorkTimeDetails({ workTimeEntry, handleClose, openMission }) {
 
   const atLeastOneMissionNotValidatedByAdmin = useMemo(
     () =>
-      missions.filter((m) => !m.validatedByAdmin && m.validatedByEmployee)
+      missions.filter(m => !m.validatedByAdmin && m.validatedByEmployee)
         .length > 0,
-    [missions],
+    [missions]
   );
 
   const isDayHoliday = useMemo(
-    () => missions.every((m) => m.isHoliday),
-    [missions],
+    () => missions.every(m => m.isHoliday),
+    [missions]
   );
 
   return (
@@ -245,7 +245,7 @@ export function WorkTimeDetails({ workTimeEntry, handleClose, openMission }) {
               <AugmentedTable
                 columns={missionTableColumns}
                 entries={missions}
-                onRowClick={(entry) => {
+                onRowClick={entry => {
                   trackEvent(OPEN_MISSION_DRAWER_IN_WORKDAY_PANEL);
                   openMission(entry.id);
                 }}

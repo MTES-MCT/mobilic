@@ -20,25 +20,17 @@ export function useToggleContradictory(
   const api = useApi();
   const alerts = useSnackbarAlerts();
 
-  const [
-    hasComputedContradictory,
-    setHasComputedContradictory
-  ] = React.useState(false);
+  const [hasComputedContradictory, setHasComputedContradictory] =
+    React.useState(false);
 
-  const [
-    contradictoryComputationError,
-    setContradictoryComputationError
-  ] = React.useState(null);
+  const [contradictoryComputationError, setContradictoryComputationError] =
+    React.useState(null);
   const [contradictoryIsEmpty, setContradictoryIsEmpty] = React.useState(false);
 
-  const [
-    isComputingContradictory,
-    setIsComputingContradictory
-  ] = React.useState(false);
-  const [
-    employeeMissionResourceVersions,
-    setEmployeeMissionResourceVersions
-  ] = React.useState({});
+  const [isComputingContradictory, setIsComputingContradictory] =
+    React.useState(false);
+  const [employeeMissionResourceVersions, setEmployeeMissionResourceVersions] =
+    React.useState({});
 
   const [eventsHistory, setEventsHistory] = React.useState([]);
 
@@ -60,8 +52,8 @@ export function useToggleContradictory(
             )
           ])
         );
-        const resourceChangesPerMission = resourcesWithValidationTimeAndHistory.map(
-          mi => {
+        const resourceChangesPerMission =
+          resourcesWithValidationTimeAndHistory.map(mi => {
             const missionResourcesWithHistory = mi[2];
             return {
               employeeVersions: getVersionsOfResourcesAt(
@@ -79,8 +71,7 @@ export function useToggleContradictory(
                   change.time > mi[1]
               )
             };
-          }
-        );
+          });
         const allResourceVersionsAtEmployeeTime = flatMap(
           resourceChangesPerMission.map(x => x.employeeVersions)
         );

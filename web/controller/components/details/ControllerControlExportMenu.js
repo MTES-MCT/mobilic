@@ -38,7 +38,7 @@ export function ControllerControlExportMenu() {
         aria-expanded={isOpen ? "true" : undefined}
         priority="secondary"
         size="small"
-        onClick={(e) => setExportMenuAnchorEl(e.currentTarget)}
+        onClick={e => setExportMenuAnchorEl(e.currentTarget)}
       >
         Exporter le contrôle
       </Button>

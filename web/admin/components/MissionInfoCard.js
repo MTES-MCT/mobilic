@@ -47,8 +47,9 @@ export function MissionInfoCard({
           wrap="nowrap"
           justifyContent="space-between"
           alignItems="center"
-          className={`${classes.titleContainer} ${extraPaddingBelowTitle &&
-            classes.extraPadding}`}
+          className={`${classes.titleContainer} ${
+            extraPaddingBelowTitle && classes.extraPadding
+          }`}
         >
           <Grid item>
             <Typography variant="h3" {...titleProps}>

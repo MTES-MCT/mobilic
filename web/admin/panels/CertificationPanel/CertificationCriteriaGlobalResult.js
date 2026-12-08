@@ -47,7 +47,8 @@ export default function CertificationCriteriaGlobalResult({ companyWithInfo }) {
       return prettyFormatDay(
         jsToUnixTimestamp(
           new Date(
-            companyWithInfo.currentCompanyCertification.certificateCriterias?.creationTime
+            companyWithInfo.currentCompanyCertification.certificateCriterias
+              ?.creationTime
           ).getTime()
         ),
         true

@@ -91,7 +91,7 @@ export default function PDFExportModal({
                   disableMaskedInput={true}
                   maxDate={today}
                   minDate={firstHistoryDate}
-                  renderInput={(props) => (
+                  renderInput={props => (
                     <TextField
                       {...props}
                       required
@@ -116,7 +116,7 @@ export default function PDFExportModal({
                   disableMaskedInput={true}
                   maxDate={today}
                   minDate={firstHistoryDate}
-                  renderInput={(props) => (
+                  renderInput={props => (
                     <TextField
                       {...props}
                       required
@@ -135,7 +135,7 @@ export default function PDFExportModal({
         <>
           <LoadingButton
             disabled={!minDate || !maxDate || dateRangeError}
-            onClick={async (e) => {
+            onClick={async e => {
               const options = {};
               if (minDate)
                 options["min_date"] = isoFormatLocalDate(

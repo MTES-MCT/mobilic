@@ -11,10 +11,9 @@ import EmployeeStatusBadge from "./EmployeeStatusBadge";
 const isUserOnlyAdminOfTeams = (teams, userId) => {
   return teams
     .filter(
-      (team) =>
-        team.adminUsers?.length === 1 && team.adminUsers[0].id === userId
+      team => team.adminUsers?.length === 1 && team.adminUsers[0].id === userId
     )
-    .map((team) => team.name);
+    .map(team => team.name);
 };
 
 export const confirmActionIfOnlyAdmin = (
@@ -67,9 +66,11 @@ export const confirmActionIfOnlyAdmin = (
     : action();
 };
 
-export const getPendingEmploymentColumns = ({ teams, allowTemporaryEmployees }) => {
-  const formatTeam = (teamId) =>
-    teams?.find((team) => team.id === teamId)?.name;
+export const getPendingEmploymentColumns = ({
+  teams,
+  allowTemporaryEmployees
+}) => {
+  const formatTeam = teamId => teams?.find(team => team.id === teamId)?.name;
 
   const columns = [
     {
@@ -96,7 +97,7 @@ export const getPendingEmploymentColumns = ({ teams, allowTemporaryEmployees }) 
       minWidth: 120,
       baseWidth: 120,
       align: "left",
-      format: (hasAdminRights) => (hasAdminRights ? "Oui" : "Non")
+      format: hasAdminRights => (hasAdminRights ? "Oui" : "Non")
     }
   ];
 
@@ -105,7 +106,7 @@ export const getPendingEmploymentColumns = ({ teams, allowTemporaryEmployees }) 
       label: "Fin rattachement",
       name: "endDate",
       align: "center",
-      format: (endDate) =>
+      format: endDate =>
         endDate ? frenchFormatDateStringOrTimeStamp(endDate) : "",
       minWidth: 120,
       baseWidth: 140
@@ -115,7 +116,7 @@ export const getPendingEmploymentColumns = ({ teams, allowTemporaryEmployees }) 
   columns.push(
     {
       label: "Invité le",
-      format: (dateString) =>
+      format: dateString =>
         dateString ? frenchFormatDateStringOrTimeStamp(dateString) : "",
       sortable: true,
       name: "creationDate",
@@ -148,7 +149,7 @@ export const getPendingEmploymentColumns = ({ teams, allowTemporaryEmployees }) 
     name: "remindButton",
     minWidth: 140,
     baseWidth: 140,
-    format: (remindButton) => remindButton
+    format: remindButton => remindButton
   });
 
   columns.push({
@@ -156,7 +157,7 @@ export const getPendingEmploymentColumns = ({ teams, allowTemporaryEmployees }) 
     name: "cancelButton",
     minWidth: 120,
     baseWidth: 120,
-    format: (cancelButton) => cancelButton
+    format: cancelButton => cancelButton
   });
 
   return columns;
@@ -209,10 +210,16 @@ export const getValidEmploymentColumns = ({
       overflowTooltip: true
     },
     {
-      label: (<>Début<br />rattachement</>),
+      label: (
+        <>
+          Début
+          <br />
+          rattachement
+        </>
+      ),
       name: "startDate",
       align: "left",
-      format: (startDate) => frenchFormatDateStringOrTimeStamp(startDate),
+      format: startDate => frenchFormatDateStringOrTimeStamp(startDate),
       sortable: true,
       minWidth: 90,
       baseWidth: 135
@@ -247,7 +254,13 @@ export const getValidEmploymentColumns = ({
     });
   } else {
     columns.push({
-      label: (<>Accès<br />gestionnaire</>),
+      label: (
+        <>
+          Accès
+          <br />
+          gestionnaire
+        </>
+      ),
       name: "hasAdminRights",
       format: (hasAdminRights, entry) => (
         <AdminRightsDropdown
@@ -267,7 +280,13 @@ export const getValidEmploymentColumns = ({
 
   if (adminStore?.teams?.length > 0) {
     columns.push({
-      label: (<>Groupe<br />d'affectation</>),
+      label: (
+        <>
+          Groupe
+          <br />
+          d'affectation
+        </>
+      ),
       name: "teamId",
       align: "left",
       format: (teamId, entry) => (
@@ -325,7 +344,7 @@ export const getValidEmploymentColumns = ({
             modals.open("reattachEmployment", {
               employee: entry,
               allowTemporaryEmployees,
-              onSuccess: (newEmployment) =>
+              onSuccess: newEmployment =>
                 handleReattachSuccess(newEmployment, entry.employmentId)
             })
           }

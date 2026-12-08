@@ -7,17 +7,17 @@ import RegulatoryRespectFilters from "./RegulatoryRespectFilters";
 import { RegulatoryAlertsSummaryProvider } from "../../utils/contextRegulatoryAlertsSummary";
 import { useAdminStore } from "../../store/store";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   description: {
-    color: fr.colors.decisions.background.flat.grey.default,
+    color: fr.colors.decisions.background.flat.grey.default
   },
   container: {
     backgroundColor: fr.colors.decisions.background.default.grey.hover,
     paddingLeft: theme.spacing(5),
     paddingRight: theme.spacing(5),
     paddingTop: theme.spacing(4),
-    paddingBottom: theme.spacing(4),
-  },
+    paddingBottom: theme.spacing(4)
+  }
 }));
 
 export default function RegulatoryRespectPanel() {

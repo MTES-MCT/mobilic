@@ -1,5 +1,6 @@
 const PASSWORD_POLICY_MIN_LENGTH = 9;
-const PASSWORD_POLICY_SPECIAL_CHARACTERS = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]+/;
+const PASSWORD_POLICY_SPECIAL_CHARACTERS =
+  /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]+/;
 
 export const PASSWORD_POLICY_RULES = [
   {

@@ -7,12 +7,17 @@ import { useSnackbarAlerts } from "../../common/Snackbar";
 import { formatApiError } from "common/utils/errors";
 import { CHANGE_EMPLOYEE_TEAM } from "common/utils/apiQueries/employments";
 
-export function TeamDropdown({ employmentId, companyId, teamId, disabled = false }) {
+export function TeamDropdown({
+  employmentId,
+  companyId,
+  teamId,
+  disabled = false
+}) {
   const api = useApi();
   const adminStore = useAdminStore();
   const alerts = useSnackbarAlerts();
 
-  const handleChange = async (e) => {
+  const handleChange = async e => {
     const newTeamId = e.target.value ? parseInt(e.target.value) : null;
     try {
       const apiResponse = await api.graphQlMutate(CHANGE_EMPLOYEE_TEAM, {
@@ -43,7 +48,7 @@ export function TeamDropdown({ employmentId, companyId, teamId, disabled = false
       }}
     >
       <option value="">-</option>
-      {adminStore.teams?.map((team) => (
+      {adminStore.teams?.map(team => (
         <option key={team.id} value={team.id}>
           {team.name}
         </option>

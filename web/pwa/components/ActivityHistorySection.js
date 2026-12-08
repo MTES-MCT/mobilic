@@ -150,7 +150,9 @@ export function ActivityHistorySection({
       if (event.type === "DELETE") return true;
       const isEmployeeAction = event.submitterId === event.userId;
       if (shouldDisplayInitialEmployeeVersion) return isEmployeeAction;
-      return !isEmployeeAction && (!validationTime || event.time >= validationTime);
+      return (
+        !isEmployeeAction && (!validationTime || event.time >= validationTime)
+      );
     });
   }, [activityEvents, shouldDisplayInitialEmployeeVersion, validationTime]);
 
@@ -171,16 +173,23 @@ export function ActivityHistorySection({
             color: badgeConfig.color
           }}
         >
-          {badgeConfig.label}{!shouldDisplayInitialEmployeeVersion && isDisputed ? badgeConfig.disputedSuffix : ""}
+          {badgeConfig.label}
+          {!shouldDisplayInitialEmployeeVersion && isDisputed
+            ? badgeConfig.disputedSuffix
+            : ""}
         </Box>
         <Button
           size="small"
           priority="tertiary no outline"
-          iconId={expanded ? "fr-icon-arrow-up-s-line" : "fr-icon-arrow-down-s-line"}
+          iconId={
+            expanded ? "fr-icon-arrow-up-s-line" : "fr-icon-arrow-down-s-line"
+          }
           iconPosition="right"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          aria-label={expanded ? "Masquer l'historique" : "Afficher l'historique"}
+          aria-label={
+            expanded ? "Masquer l'historique" : "Afficher l'historique"
+          }
         >
           {expanded ? "Masquer" : "Afficher"}
         </Button>
@@ -190,18 +199,25 @@ export function ActivityHistorySection({
           {filteredEvents.map((event, eventIndex) => {
             const changes = getChangeIconAndText(event, allowOtherTask);
             const isSplit = event.after?.context?.splitFrom;
-            const context = event.type === "DELETE"
-              ? event.before?.dismissContext
-              : event.after?.context;
-            const motif = isSplit ? null : (context?.comment || context?.userComment);
+            const context =
+              event.type === "DELETE"
+                ? event.before?.dismissContext
+                : event.after?.context;
+            const motif = isSplit
+              ? null
+              : context?.comment || context?.userComment;
             return changes.map((change, changeIndex) => (
-              <div key={`${eventIndex}-${changeIndex}`} className={classes.eventEntry}>
+              <div
+                key={`${eventIndex}-${changeIndex}`}
+                className={classes.eventEntry}
+              >
                 <div className={classes.eventHeader}>
                   <span className={classes.submitterName}>
                     {formatPersonName(event.submitter)}
                   </span>
                   <span className={classes.eventDate}>
-                    le {formatDay(event.time, true)} à {formatTimeOfDay(event.time)}
+                    le {formatDay(event.time, true)} à{" "}
+                    {formatTimeOfDay(event.time)}
                   </span>
                 </div>
                 <div className={classes.eventDescription}>
@@ -218,15 +234,16 @@ export function ActivityHistorySection({
                   {formatPersonName(activity.user)} a contesté{" "}
                   {activity.dismissedAt
                     ? "la suppression"
-                    : filteredEvents.some(e => e.type === "UPDATE")
-                      || filteredEvents.some(e => e.type === "CREATE" && e.after?.context?.splitFrom)
-                    ? "la modification"
-                    : "l'ajout"} :
-                </span>
-                {" "}
-                <span className={classes.disputeMotif}>
-                  "{dispute.text}"
-                </span>
+                    : filteredEvents.some(e => e.type === "UPDATE") ||
+                        filteredEvents.some(
+                          e =>
+                            e.type === "CREATE" && e.after?.context?.splitFrom
+                        )
+                      ? "la modification"
+                      : "l'ajout"}{" "}
+                  :
+                </span>{" "}
+                <span className={classes.disputeMotif}>"{dispute.text}"</span>
               </div>
               {onCancelDispute && isWithinCancelDelay?.(activity) && (
                 <a

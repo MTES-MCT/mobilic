@@ -59,7 +59,7 @@ export const controlTabsStyles = makeStyles(theme => ({
 
 export function UserReadTabs({ tabs, restoreScroll, ...props }) {
   const [tab, setTab] = React.useState(tabs[0].name);
-  const { natinfViewMode } = useInfractions() || { natinfViewMode: 'list' };
+  const { natinfViewMode } = useInfractions() || { natinfViewMode: "list" };
 
   React.useEffect(() => scrollToId("control-header"), [tab]);
 
@@ -81,10 +81,10 @@ export function UserReadTabs({ tabs, restoreScroll, ...props }) {
 
   const downloadBDC = useDownloadBDC(props.controlId);
   const classes = controlTabsStyles();
-  
+
   // Hide tabs completely when in NATINF search mode
-  const showTabs = natinfViewMode === 'list';
-  
+  const showTabs = natinfViewMode === "list";
+
   return (
     <>
       <TabContext value={tab}>
@@ -136,8 +136,9 @@ export function UserReadTabs({ tabs, restoreScroll, ...props }) {
               <TabPanel
                 value={t.name}
                 key={t.name}
-                className={`${classes.panel} ${tab !== t.name &&
-                  classes.hiddenPanel}`}
+                className={`${classes.panel} ${
+                  tab !== t.name && classes.hiddenPanel
+                }`}
               >
                 {<t.component {...props} onChangeTab={onChangeTab} />}
               </TabPanel>

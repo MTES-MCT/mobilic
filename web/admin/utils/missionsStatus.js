@@ -1,4 +1,8 @@
-import { entryDeleted, entryToBeValidatedByWorker, entryToBeValidatedByAdmin } from "../selectors/validationEntriesSelectors";
+import {
+  entryDeleted,
+  entryToBeValidatedByWorker,
+  entryToBeValidatedByAdmin
+} from "../selectors/validationEntriesSelectors";
 
 export const MISSION_STATUS = {
   ongoing: "Mission en cours",
@@ -20,17 +24,13 @@ export const MISSION_STATUS_FILTER_ORDER = [
 ];
 
 // "Mission supprimée" is the only status hidden by default.
-export const DEFAULT_VISIBLE_MISSION_STATUSES = MISSION_STATUS_FILTER_ORDER.filter(
-  (key) => key !== "deleted"
-);
+export const DEFAULT_VISIBLE_MISSION_STATUSES =
+  MISSION_STATUS_FILTER_ORDER.filter(key => key !== "deleted");
 
 export const computeMissionStatus = (
   validationEntries,
   currentUserId,
-  {
-    adminCanBypass = false,
-    overrideValidationJustification = ""
-  } = {}
+  { adminCanBypass = false, overrideValidationJustification = "" } = {}
 ) => {
   if (!Array.isArray(validationEntries) || validationEntries.length === 0) {
     return null;
@@ -39,16 +39,16 @@ export const computeMissionStatus = (
     return null;
   }
 
-  if (validationEntries.some((entry) => entryDeleted(entry))) {
+  if (validationEntries.some(entry => entryDeleted(entry))) {
     return MISSION_STATUS.deleted;
   }
 
-  if (validationEntries.some((entry) => !entry.hasEndedMission)) {
+  if (validationEntries.some(entry => !entry.hasEndedMission)) {
     return MISSION_STATUS.ongoing;
   }
 
   if (
-    validationEntries.some((entry) =>
+    validationEntries.some(entry =>
       entryToBeValidatedByAdmin(
         entry,
         currentUserId,
@@ -60,11 +60,11 @@ export const computeMissionStatus = (
     return MISSION_STATUS.toValidateAdmin;
   }
 
-  if (validationEntries.some((entry) => entryToBeValidatedByWorker(entry))) {
+  if (validationEntries.some(entry => entryToBeValidatedByWorker(entry))) {
     return MISSION_STATUS.waitingWorker;
   }
 
-  if (validationEntries.some((entry) => entry.adminValidation)) {
+  if (validationEntries.some(entry => entry.adminValidation)) {
     return MISSION_STATUS.validated;
   }
 

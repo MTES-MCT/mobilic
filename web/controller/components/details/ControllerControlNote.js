@@ -37,7 +37,7 @@ export function ControllerControlNote() {
     }
   }, [controlData]);
 
-  const saveControlNote = async (newNote) => {
+  const saveControlNote = async newNote => {
     try {
       const apiResponse = await api.graphQlMutate(
         CONTROLLER_ADD_CONTROL_NOTE,
@@ -79,7 +79,7 @@ export function ControllerControlNote() {
             maxRows={4}
             variant="filled"
             value={note}
-            onChange={(e) => setNote(e.target.value)}
+            onChange={e => setNote(e.target.value)}
             margin="normal"
           />
           <SubmitCancelButtons

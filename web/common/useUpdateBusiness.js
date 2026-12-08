@@ -28,7 +28,7 @@ export const useUpdateEmployeeBusinessType = (employmentId, companyId) => {
           id: employmentId,
           entity: "employments",
           update: {
-            ...employments.find((employment) => employment.id === employmentId),
+            ...employments.find(employment => employment.id === employmentId),
             companyId,
             adminStore
           }

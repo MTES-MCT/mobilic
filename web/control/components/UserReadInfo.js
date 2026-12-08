@@ -23,7 +23,7 @@ import { useIsWidthUp } from "common/utils/useWidth";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { TechnicalIncidentAlert } from "./TechnicalIncidentAlert";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   exportButton: {
     textAlign: "center",
     marginTop: theme.spacing(2)
@@ -88,10 +88,23 @@ export function UserReadInfo({
       <Box className={classes.header}>
         <ControllerControlEmployeeInfo name={userName} />
         {!isOnDesktop && (
-          <Stack direction="row" marginBottom={3}rowGap={5} columnGap={2} alignItems="center" justifyContent="space-between" flexWrap="wrap">
+          <Stack
+            direction="row"
+            marginBottom={3}
+            rowGap={5}
+            columnGap={2}
+            alignItems="center"
+            justifyContent="space-between"
+            flexWrap="wrap"
+          >
             <InfoItem
               name="Horaire de contrôle"
-              value={formatDateTime(controlData?.controlTime || controlTime || tokenInfo.controlTime, true)}
+              value={formatDateTime(
+                controlData?.controlTime ||
+                  controlTime ||
+                  tokenInfo.controlTime,
+                true
+              )}
               uppercaseTitle={false}
               titleProps={{
                 component: "h2"
@@ -99,12 +112,14 @@ export function UserReadInfo({
               direction={isOnDesktop ? "row" : "column"}
               maxWidth="100%"
             />
-            <Button size="small" priority="tertiary" onClick={updateControlTime}>
+            <Button
+              size="small"
+              priority="tertiary"
+              onClick={updateControlTime}
+            >
               Modifier
             </Button>
           </Stack>
-            
-          
         )}
         {vehicleRegistrationNumber && (
           <InfoItem
@@ -142,9 +157,7 @@ export function UserReadInfo({
           daysModifiedNumber={daysModifiedNumber}
           onChangeTab={onChangeTab}
         />
-        <TechnicalIncidentAlert
-          incidents={controlData?.technicalIncidents}
-        />
+        <TechnicalIncidentAlert incidents={controlData?.technicalIncidents} />
         {controlData && <ControllerControlNote />}
         {allowC1BExport && (
           <div className={classes.exportButton}>

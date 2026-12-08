@@ -6,7 +6,7 @@ import { ACTIVITY_FILTER_PERIOD } from "common/utils/matomoTags";
 export function PeriodToggle({ period, setPeriod }) {
   const { trackEvent } = useMatomo();
 
-  const handleChange = (newPeriod) => {
+  const handleChange = newPeriod => {
     trackEvent(ACTIVITY_FILTER_PERIOD(newPeriod));
     setPeriod(newPeriod);
   };

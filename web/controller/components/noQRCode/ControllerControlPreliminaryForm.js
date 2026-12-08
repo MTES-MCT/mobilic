@@ -102,7 +102,7 @@ export function ControllerControlPreliminaryForm({ type, onSubmit, onClose }) {
         <Input
           nativeInputProps={{
             value: userLastName,
-            onChange: (e) => setUserLastName(e.target.value),
+            onChange: e => setUserLastName(e.target.value),
             name: "userLastName"
           }}
           label="Nom du salarié"
@@ -112,7 +112,7 @@ export function ControllerControlPreliminaryForm({ type, onSubmit, onClose }) {
         <Input
           nativeInputProps={{
             value: userFirstName,
-            onChange: (e) => setUserFirstName(e.target.value),
+            onChange: e => setUserFirstName(e.target.value),
             name: "userFirstName"
           }}
           label="Prénom du salarié"
@@ -128,13 +128,13 @@ export function ControllerControlPreliminaryForm({ type, onSubmit, onClose }) {
         <Select
           label="Nationalité du salarié"
           nativeSelectProps={{
-            onChange: (e) => setUserNationality(e.target.value),
+            onChange: e => setUserNationality(e.target.value),
             value: userNationality,
             name: "userNationality"
           }}
           required
         >
-          {COUNTRIES.map((option) => (
+          {COUNTRIES.map(option => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>
@@ -154,7 +154,7 @@ export function ControllerControlPreliminaryForm({ type, onSubmit, onClose }) {
         <Select
           label="Type d'activité"
           nativeSelectProps={{
-            onChange: (e) => {
+            onChange: e => {
               const [newTransportType, newBusinessType] =
                 e.target.value.split("__");
               setTransportType(newTransportType);
@@ -172,7 +172,7 @@ export function ControllerControlPreliminaryForm({ type, onSubmit, onClose }) {
               Non renseigné
             </option>
           )}
-          {BUSINESS_TYPES.map((option) => (
+          {BUSINESS_TYPES.map(option => (
             <option
               key={toBusinessOptionValue(option.transportType, option.value)}
               value={toBusinessOptionValue(option.transportType, option.value)}
@@ -185,7 +185,7 @@ export function ControllerControlPreliminaryForm({ type, onSubmit, onClose }) {
         <Input
           nativeInputProps={{
             value: vehicleRegistrationNumber,
-            onChange: (e) => setVehicleRegistrationNumber(e.target.value),
+            onChange: e => setVehicleRegistrationNumber(e.target.value),
             name: "vehicleRegistrationNumber"
           }}
           label="Immatriculation du véhicule"

@@ -147,10 +147,8 @@ export function MissionDetails({
   const actualUserId = userId || store.userId();
   const alerts = useSnackbarAlerts();
 
-  const [
-    currentlyEmployedInCompany,
-    setCurrentlyEmployedInCompany
-  ] = React.useState(false);
+  const [currentlyEmployedInCompany, setCurrentlyEmployedInCompany] =
+    React.useState(false);
 
   React.useEffect(() => {
     setCurrentlyEmployedInCompany(
@@ -211,7 +209,8 @@ export function MissionDetails({
     mission.adminValidation ||
     !currentlyEmployedInCompany;
 
-  const cacheContradictoryInfoInPwaStore = useCacheContradictoryInfoInPwaStore();
+  const cacheContradictoryInfoInPwaStore =
+    useCacheContradictoryInfoInPwaStore();
 
   async function handleMissionValidation() {
     const actualValidationFunc = async () => {
@@ -242,11 +241,12 @@ export function MissionDetails({
     } else await actualValidationFunc();
   }
 
-  const printValidationBtn = !hideValidations &&
-      validateMission &&
-      !mission.adminValidation &&
-      !mission.validation &&
-      !mission.isDeleted;
+  const printValidationBtn =
+    !hideValidations &&
+    validateMission &&
+    !mission.adminValidation &&
+    !mission.validation &&
+    !mission.isDeleted;
 
   React.useEffect(() => {
     if (!printValidationBtn || !containerRef.current) return;
@@ -499,9 +499,10 @@ export function MissionDetails({
                           ),
                         hasTeamMates:
                           allowTeamActions && teamAtMissionEnd.length > 1,
-                        currentExpenditures: regroupExpendituresSpendingDateByType(
-                          mission.expenditures
-                        ),
+                        currentExpenditures:
+                          regroupExpendituresSpendingDateByType(
+                            mission.expenditures
+                          ),
                         missionStartTime: mission.startTime,
                         missionEndTime: mission.endTime
                       })

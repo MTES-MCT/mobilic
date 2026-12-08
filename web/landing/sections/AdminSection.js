@@ -11,9 +11,9 @@ import { Box } from "@mui/material";
 import { LinkButton } from "../../common/LinkButton";
 import { MOBILIC_BLUE } from "common/utils/theme";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   highlightedText: {
-    color: MOBILIC_BLUE,
+    color: MOBILIC_BLUE
   },
   imageContainer: {
     position: "absolute",
@@ -21,11 +21,11 @@ const useStyles = makeStyles((theme) => ({
     left: "50%",
     transform: "translate(-50%, -50%)",
     height: "150px",
-    width: "150px",
+    width: "150px"
   }
 }));
 
-const ImageContainer = (url) => {
+const ImageContainer = url => {
   const classes = useStyles();
 
   return (

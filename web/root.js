@@ -332,8 +332,7 @@ function RootComponent() {
 
   const routes = getAccessibleRoutes({ userInfo, companies, controllerInfo });
   const shouldRenderLiveChat =
-    process.env.REACT_APP_BREVO_CONV_ID &&
-    !currentControllerId();
+    process.env.REACT_APP_BREVO_CONV_ID && !currentControllerId();
 
   return (
     <>
@@ -366,7 +365,7 @@ function RootComponent() {
       />
       {store.userId() && shouldUpdatePassword() && <UpdatePasswordModal />}
       <Switch>
-        {routes.map((route) => (
+        {routes.map(route => (
           <Route
             key={route.path}
             exact={route.exact || false}

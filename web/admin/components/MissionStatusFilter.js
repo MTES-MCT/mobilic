@@ -29,7 +29,7 @@ export function MissionStatusFilter({ selectedStatuses, onChange }) {
   const activeCount = useMemo(
     () =>
       MISSION_STATUS_FILTER_ORDER.filter(
-        (key) =>
+        key =>
           selectedStatuses.includes(key) !==
           DEFAULT_VISIBLE_MISSION_STATUSES.includes(key)
       ).length,
@@ -39,15 +39,15 @@ export function MissionStatusFilter({ selectedStatuses, onChange }) {
 
   const classes = useStyles();
 
-  const toggleStatus = (key) => {
+  const toggleStatus = key => {
     if (selectedStatuses.includes(key)) {
-      onChange(selectedStatuses.filter((s) => s !== key));
+      onChange(selectedStatuses.filter(s => s !== key));
     } else {
       onChange([...selectedStatuses, key]);
     }
   };
 
-  const options = MISSION_STATUS_FILTER_ORDER.map((key) => ({
+  const options = MISSION_STATUS_FILTER_ORDER.map(key => ({
     label: MISSION_STATUS[key],
     nativeInputProps: {
       checked: selectedStatuses.includes(key),
@@ -62,7 +62,7 @@ export function MissionStatusFilter({ selectedStatuses, onChange }) {
         size="small"
         iconId="fr-icon-filter-line"
         iconPosition="right"
-        onClick={(e) => {
+        onClick={e => {
           e.stopPropagation();
           setAnchorEl(e.currentTarget);
         }}
@@ -81,7 +81,7 @@ export function MissionStatusFilter({ selectedStatuses, onChange }) {
         MenuListProps={{ sx: { py: 0 } }}
         slotProps={{ paper: { className: classes.menuPaper } }}
       >
-        <Box onClick={(e) => e.stopPropagation()}>
+        <Box onClick={e => e.stopPropagation()}>
           <Checkbox small options={options} />
           {isActive && (
             <Button

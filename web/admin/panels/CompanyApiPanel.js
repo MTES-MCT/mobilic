@@ -14,41 +14,41 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { THIRD_PARTY_CLIENTS_COMPANY_QUERY } from "common/utils/apiQueries/admin";
 import {
   GENERATE_THIRD_PARTY_COMPANY_TOKEN_MUTATION,
-  OAUTH_CLIENT_QUERY,
+  OAUTH_CLIENT_QUERY
 } from "common/utils/apiQueries/auth";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   noticeSpacing: {
-    marginBottom: theme.spacing(2),
+    marginBottom: theme.spacing(2)
   },
   fullWidthField: {
-    width: "100%",
+    width: "100%"
   },
   authorizedClientsList: {
-    marginTop: theme.spacing(4),
+    marginTop: theme.spacing(4)
   },
   heading: {
-    ...theme.typography.h4,
+    ...theme.typography.h4
   },
   paragraph: {
-    ...theme.typography.body1,
+    ...theme.typography.body1
   },
   paragraphSpacing: {
     ...theme.typography.body1,
-    marginBottom: theme.spacing(2),
+    marginBottom: theme.spacing(2)
   },
   headerRow: {
-    display: "flex",
+    display: "flex"
   },
   headerCol: {
     flexBasis: "50%",
     maxWidth: "50%",
-    boxSizing: "border-box",
+    boxSizing: "border-box"
   },
   gridItemFull: {
     flexBasis: "100%",
     maxWidth: "100%",
-    boxSizing: "border-box",
+    boxSizing: "border-box"
   },
   gridItemTextField: {
     flexBasis: "100%",
@@ -56,12 +56,12 @@ const useStyles = makeStyles((theme) => ({
     boxSizing: "border-box",
     [theme.breakpoints.up("sm")]: {
       flexBasis: "50%",
-      maxWidth: "50%",
+      maxWidth: "50%"
     },
     [theme.breakpoints.up("md")]: {
       flexBasis: "25%",
-      maxWidth: "25%",
-    },
+      maxWidth: "25%"
+    }
   },
   gridItemButtons: {
     flexBasis: "100%",
@@ -70,9 +70,9 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(2),
     [theme.breakpoints.up("sm")]: {
       flexBasis: "50%",
-      maxWidth: "50%",
-    },
-  },
+      maxWidth: "50%"
+    }
+  }
 }));
 
 export default function CompanyApiPanel({ company }) {
@@ -95,12 +95,12 @@ export default function CompanyApiPanel({ company }) {
           THIRD_PARTY_CLIENTS_COMPANY_QUERY,
           {
             userId: currentUserId(),
-            companyIds: [company.id],
-          },
+            companyIds: [company.id]
+          }
         );
         setAuthorizedClients(
           apiResponse?.data?.user?.adminedCompanies?.[0]?.authorizedClients ??
-            [],
+            []
         );
       } finally {
         setLoadingAuthorizedClients(false);
@@ -118,9 +118,9 @@ export default function CompanyApiPanel({ company }) {
         GENERATE_THIRD_PARTY_COMPANY_TOKEN_MUTATION,
         {
           companyId: company.id,
-          clientId: newClientId,
+          clientId: newClientId
         },
-        { context: { nonPublicApi: true } },
+        { context: { nonPublicApi: true } }
       );
       const apiAccessTokens = apiResponse.data.generateCompanyToken;
       setAuthorizedClients([]);
@@ -130,7 +130,7 @@ export default function CompanyApiPanel({ company }) {
       alerts.success(
         "L'autorisation a bien été accordée au logiciel'",
         "",
-        6000,
+        6000
       );
     });
   };
@@ -138,22 +138,20 @@ export default function CompanyApiPanel({ company }) {
   const onValidateNewClientId = async () => {
     if (isNaN(newClientId)) {
       alerts.error("Le client id renseigné n'est pas correct", "", 6000);
-    } else if (
-      authorizedClients.some((ac) => ac.id === parseInt(newClientId))
-    ) {
+    } else if (authorizedClients.some(ac => ac.id === parseInt(newClientId))) {
       alerts.info(
         "Le client id renseigné est déjà associé à votre entreprise",
         "",
-        6000,
+        6000
       );
     } else {
       await alerts.withApiErrorHandling(async () => {
         const apiResponse = await api.graphQlQuery(
           OAUTH_CLIENT_QUERY,
           {
-            clientId: newClientId,
+            clientId: newClientId
           },
-          { context: { nonPublicApi: true } },
+          { context: { nonPublicApi: true } }
         );
         const oAuthClient = apiResponse?.data?.oauthClient;
         if (!oAuthClient) {
@@ -181,7 +179,7 @@ export default function CompanyApiPanel({ company }) {
                 </ul>
               </>
             ),
-            handleConfirm: confirmAddNewClientId,
+            handleConfirm: confirmAddNewClientId
           });
         }
       });
@@ -233,7 +231,7 @@ export default function CompanyApiPanel({ company }) {
             variant="filled"
             size="small"
             value={newClientId}
-            onChange={(e) => {
+            onChange={e => {
               setNewClientId(e.target.value);
             }}
             className={`${classes.newClientIdField} ${localClasses.fullWidthField}`}
@@ -244,7 +242,7 @@ export default function CompanyApiPanel({ company }) {
             type="submit"
             size="small"
             disabled={!newClientId}
-            onClick={async (e) => {
+            onClick={async e => {
               e.stopPropagation();
               await onValidateNewClientId();
             }}
@@ -269,7 +267,7 @@ export default function CompanyApiPanel({ company }) {
       <Skeleton key={2} variant="rectangular" width="100%" height={100} />
     ) : (
       <div key={2} className={localClasses.authorizedClientsList}>
-        {authorizedClients.map((ac) => (
+        {authorizedClients.map(ac => (
           <CompanyClientCard
             key={ac.id}
             authorizedClient={ac}
@@ -290,6 +288,6 @@ export default function CompanyApiPanel({ company }) {
         className={localClasses.noticeSpacing}
         size="small"
       />
-    ),
+    )
   ];
 }

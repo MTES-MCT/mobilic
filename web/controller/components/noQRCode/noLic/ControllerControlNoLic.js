@@ -113,8 +113,9 @@ export function ControllerControlNoLic({ editBDC, takePictures }) {
               <TabPanel
                 value={t.name}
                 key={t.name}
-                className={`${classes.panel} ${tab !== t.name &&
-                  classes.hiddenPanel}`}
+                className={`${classes.panel} ${
+                  tab !== t.name && classes.hiddenPanel
+                }`}
               >
                 {
                   <t.component

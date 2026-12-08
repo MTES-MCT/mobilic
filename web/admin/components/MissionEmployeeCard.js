@@ -9,7 +9,12 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import { MetricCard } from "../../common/InfoCard";
-import { formatTimer, formatTimeOfDay, getStartOfDay, useDateTimeFormatter } from "common/utils/time";
+import {
+  formatTimer,
+  formatTimeOfDay,
+  getStartOfDay,
+  useDateTimeFormatter
+} from "common/utils/time";
 import { ExpendituresCard } from "./ExpendituresCard";
 import { ActivitiesCard } from "./ActivitiesCard";
 import {
@@ -138,9 +143,8 @@ export function MissionEmployeeCard({
   // Add breaks
   const activitiesWithBreaks = addBreaksToActivityList(activities);
   // Compute duration and end time for each activity
-  const augmentedAndSortedActivities = computeDurationAndTime(
-    activitiesWithBreaks
-  );
+  const augmentedAndSortedActivities =
+    computeDurationAndTime(activitiesWithBreaks);
 
   const isAdminBypassingEmployeeValidation =
     !stats.workerValidation && (onCreateActivity || stats.adminValidation);
@@ -156,7 +160,8 @@ export function MissionEmployeeCard({
     getStartOfDay(stats.startTime) === getStartOfDay(stats.endTimeOrNow);
   const amplitudeFormatter = sameDay ? formatTimeOfDay : datetimeFormatter;
 
-  const cacheContradictoryInfoInAdminStore = useCacheContradictoryInfoInAdminStore();
+  const cacheContradictoryInfoInAdminStore =
+    useCacheContradictoryInfoInAdminStore();
 
   const adminAutoValidationOnly =
     stats.adminAutoValidation && !stats.adminManualValidation;
@@ -193,7 +198,9 @@ export function MissionEmployeeCard({
               >
                 <span
                   className={`fr-icon--sm fr-icon-arrow-down-s-line ${
-                    userExpanded ? classes.chevronExpanded : classes.chevronCollapsed
+                    userExpanded
+                      ? classes.chevronExpanded
+                      : classes.chevronCollapsed
                   }`}
                 />
               </IconButton>
@@ -343,9 +350,7 @@ export function MissionEmployeeCard({
                 onActionButtonClick: overrideValidation,
                 actionButtonLabel: "J'ai été absent : modifier les saisies"
               })}
-            allowOtherTask={
-              mission?.company?.settings?.allowOtherTask ?? true
-            }
+            allowOtherTask={mission?.company?.settings?.allowOtherTask ?? true}
             mission={mission}
             cacheContradictoryInfoInStore={cacheContradictoryInfoInAdminStore}
             simplified={simplified}

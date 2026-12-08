@@ -29,7 +29,7 @@ import { Stack } from "@mui/material";
 import { HTTP_QUERIES } from "common/utils/apiQueries/httpQueries";
 import { CONFIRM_FC_EMAIL_MUTATION } from "common/utils/apiQueries/loginSignup";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   text: {
     paddingBottom: theme.spacing(2)
   }
@@ -76,7 +76,7 @@ export function EmailSelection() {
     setIsAdmin(!!admin);
   }, [location]);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     if (store.hasAcceptedCgu()) {
       await _createLogin(
@@ -227,7 +227,7 @@ export function EmailSelection() {
                 nativeInputProps={{
                   autoComplete: "current-password",
                   value: password,
-                  onChange: (e) => setPassword(e.target.value)
+                  onChange: e => setPassword(e.target.value)
                 }}
                 displayMessages
                 required

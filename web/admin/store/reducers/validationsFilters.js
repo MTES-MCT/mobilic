@@ -8,7 +8,11 @@ export function updateValidationsFiltersReducer(state, payload) {
   };
 }
 
-export function computeUsersInValidationFilter(allCompanyUsers, adminedTeams, usersWithoutTeam) {
+export function computeUsersInValidationFilter(
+  allCompanyUsers,
+  adminedTeams,
+  usersWithoutTeam
+) {
   return allCompanyUsers.reduce((accumulator, currentUser) => {
     const foundTeam = adminedTeams.find(team =>
       team.users?.some(u => u.id === currentUser.id)

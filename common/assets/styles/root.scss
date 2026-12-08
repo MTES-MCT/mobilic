@@ -1,11 +1,10 @@
-@use 'InfractionDay.scss';
-@use 'SegmentedControl.scss';
-@use 'Notice.scss';
-@use 'Accordion.scss';
-@use 'Certificate.scss';
-@use 'Charts.scss';
-@use 'Card.scss';
-
+@use "InfractionDay.scss";
+@use "SegmentedControl.scss";
+@use "Notice.scss";
+@use "Accordion.scss";
+@use "Certificate.scss";
+@use "Charts.scss";
+@use "Card.scss";
 
 .flex-column {
   display: flex !important;
@@ -232,10 +231,9 @@
 }
 
 // override dsfr style for mui compatibility
-[target=_blank]:after {
+[target="_blank"]:after {
   display: none !important;
 }
-
 
 // override dsfr tables
 .fr-table {
@@ -299,32 +297,36 @@ video:not([href])[controls] {
 
 .camera-box {
   --border-thickness: 8px;
-  --border-color: #3284ff;   /* color of the border */
-  --border-width: 60px;  /* width of border */
-  --border-radius: 32px;  /* radius */
+  --border-color: #3284ff; /* color of the border */
+  --border-width: 60px; /* width of border */
+  --border-radius: 32px; /* radius */
   z-index: 0;
 
   padding: var(--border-thickness); /* space for the border */
 
-  position:relative;
+  position: relative;
 }
 .camera-box::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--border-color,red);
+  background: var(--border-color, red);
   padding: var(--border-thickness);
   border-radius: var(--border-radius);
   -webkit-mask:
-          linear-gradient(  0deg,#000 calc(2*var(--border-thickness)),#0000 0) 50% var(--border-thickness)/calc(100% - 2*var(--border-width)) 100% repeat-y,
-          linear-gradient(-90deg,#000 calc(2*var(--border-thickness)),#0000 0) var(--border-thickness) 50%/100% calc(100% - 2*var(--border-width)) repeat-x,
-          linear-gradient(#000 0 0) content-box,
-          linear-gradient(#000 0 0);
+    linear-gradient(0deg, #000 calc(2 * var(--border-thickness)), #0000 0) 50%
+      var(--border-thickness) / calc(100% - 2 * var(--border-width)) 100%
+      repeat-y,
+    linear-gradient(-90deg, #000 calc(2 * var(--border-thickness)), #0000 0)
+      var(--border-thickness) 50%/100% calc(100% - 2 * var(--border-width))
+      repeat-x,
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
 
 .fr-checkbox-group {
-  input[type=checkbox]:disabled{
+  input[type="checkbox"]:disabled {
     opacity: 0;
   }
 }
@@ -334,7 +336,7 @@ video:not([href])[controls] {
   bottom: 2rem;
   position: absolute;
   right: 2rem;
-  margin-left: .5rem;
+  margin-left: 0.5rem;
   -webkit-mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+PHBhdGggZD0ibTE2LjE3MiAxMS01LjM2NC01LjM2NCAxLjQxNC0xLjQxNEwyMCAxMmwtNy43NzggNy43NzgtMS40MTQtMS40MTRMMTYuMTcyIDEzSDR2LTJoMTIuMTcyWiIvPjwvc3ZnPg==);
   mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+PHBhdGggZD0ibTE2LjE3MiAxMS01LjM2NC01LjM2NCAxLjQxNC0xLjQxNEwyMCAxMmwtNy43NzggNy43NzgtMS40MTQtMS40MTRMMTYuMTcyIDEzSDR2LTJoMTIuMTcyWiIvPjwvc3ZnPg==);
   background-color: currentColor;
@@ -345,10 +347,10 @@ video:not([href])[controls] {
   height: var(--icon-size);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
-  vertical-align: calc(.375em - .5rem);
-  vertical-align: calc((.75em - var(--icon-size))*.5);
+  vertical-align: calc(0.375em - 0.5rem);
+  vertical-align: calc((0.75em - var(--icon-size)) * 0.5);
   width: 1rem;
-  width: var(--icon-size)
+  width: var(--icon-size);
 }
 
 .fr-btn--secondary.error {
@@ -359,29 +361,35 @@ video:not([href])[controls] {
   }
 }
 
-.fr-btn--icon-left[class^="fr-icon-"]::before, .fr-btn--icon-left[class*=" fr-icon-"]::before, .fr-btn--icon-left[class^="fr-fi-"]::before, .fr-btn--icon-left[class*=" fr-fi-"]::before {
-  --icon-size: 1.3rem
+.fr-btn--icon-left[class^="fr-icon-"]::before,
+.fr-btn--icon-left[class*=" fr-icon-"]::before,
+.fr-btn--icon-left[class^="fr-fi-"]::before,
+.fr-btn--icon-left[class*=" fr-fi-"]::before {
+  --icon-size: 1.3rem;
 }
-.fr-btn--icon-right[class^="fr-icon-"]::after, .fr-btn--icon-right[class*=" fr-icon-"]::after, .fr-btn--icon-right[class^="fr-fi-"]::after, .fr-btn--icon-right[class*=" fr-fi-"]::after {
-  --icon-size: 1.3rem
+.fr-btn--icon-right[class^="fr-icon-"]::after,
+.fr-btn--icon-right[class*=" fr-icon-"]::after,
+.fr-btn--icon-right[class^="fr-fi-"]::after,
+.fr-btn--icon-right[class*=" fr-fi-"]::after {
+  --icon-size: 1.3rem;
 }
 
 .fr-icon-sm {
   &::before {
-    --icon-size: 1rem
+    --icon-size: 1rem;
   }
 }
 
 .period-chip-success {
-  color: #18753C
+  color: #18753c;
 }
 
 .period-chip-wait {
-  color: #B34000
+  color: #b34000;
 }
 
 .period-chip-current {
-  color: #3965EA
+  color: #3965ea;
 }
 
 .fr-modal__footer {
@@ -389,7 +397,7 @@ video:not([href])[controls] {
 }
 
 .MuiChip-filled.MuiChip-colorDefault {
-  background-color: var(--background-action-low-blue-france)
+  background-color: var(--background-action-low-blue-france);
 }
 
 main {
@@ -423,10 +431,11 @@ main {
 }
 
 @media (min-width: 90em) {
-  .fr-follow, .fr-footer {
+  .fr-follow,
+  .fr-footer {
     .fr-container {
       padding-left: 0;
-      padding-right: 0
+      padding-right: 0;
     }
   }
 }

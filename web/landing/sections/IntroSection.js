@@ -10,21 +10,21 @@ import { Stack } from "@mui/material";
 import { OuterContainer } from "../components/OuterContainer";
 import { InnerContainer } from "../components/InnerContainer";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   title: {
-    color: fr.colors.decisions.background.flat.blueFrance.default,
+    color: fr.colors.decisions.background.flat.blueFrance.default
   },
   explanation: {
     fontSize: "1.25rem",
-    lineHeight: "1.75rem",
+    lineHeight: "1.75rem"
   },
   objective: {
-    fontWeight: "bold",
+    fontWeight: "bold"
   },
   phoneImage: {
     float: "left",
-    maxWidth: "594px",
-  },
+    maxWidth: "594px"
+  }
 }));
 
 const PhoneImageComponent = () => {

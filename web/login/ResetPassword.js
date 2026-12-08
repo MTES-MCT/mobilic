@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import { LoadingButton } from "common/components/LoadingButton";
 import Box from "@mui/material/Box";
 import { graphQLErrorMatchesCode } from "common/utils/errors";
-import {jwtDecode} from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 import Grid from "@mui/material/Grid";
 import { useLoadingScreen } from "common/utils/loading";
 import { MobilicHeader } from "../common/Header";
@@ -26,7 +26,7 @@ import {
   RESET_PASSWORD_MUTATION
 } from "common/utils/apiQueries/loginSignup";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   introText: {
     paddingTop: theme.spacing(4),
     paddingBottom: theme.spacing(4),
@@ -88,7 +88,7 @@ export function ResetPassword() {
     });
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setLoading(true);
     await alerts.withApiErrorHandling(
@@ -105,7 +105,7 @@ export function ResetPassword() {
         setDidSubmitForm(true);
       },
       "reset-password",
-      (gqlError) => {
+      gqlError => {
         if (graphQLErrorMatchesCode(gqlError, "INVALID_TOKEN")) {
           return "Le lien de réinitialisation est invalide.";
         }
@@ -210,7 +210,7 @@ export function RequestResetPassword() {
   const [didSubmitForm, setDidSubmitForm] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setLoading(true);
     await alerts.withApiErrorHandling(async () => {

@@ -77,7 +77,7 @@ export function WarningModificationMission() {
               className={classes.dismissModificationAlert}
               to="/#"
               data-testid="dismissMissionModificationWarningLink"
-              onClick={(e) => {
+              onClick={e => {
                 e.preventDefault();
                 handleDismissWarning();
               }}

@@ -39,7 +39,7 @@ export function AgentConnectCallback() {
       } catch (err) {
         captureSentryException(err);
         alerts.error(
-          formatApiError(err, (gqlError) => {
+          formatApiError(err, gqlError => {
             if (graphQLErrorMatchesCode(gqlError, "AUTHENTICATION_ERROR")) {
               return "Erreur lors de la connexion à Mobilic, veuillez réessayer plus tard.";
             }

@@ -125,7 +125,14 @@ function ClickableLine({ count, label, onClick }) {
   );
 }
 
-function AlertRow({ label, count, dayDetails, onClickDay, isLast, defaultExpanded = false }) {
+function AlertRow({
+  label,
+  count,
+  dayDetails,
+  onClickDay,
+  isLast,
+  defaultExpanded = false
+}) {
   const [expanded, setExpanded] = useState(defaultExpanded);
 
   return (
@@ -139,8 +146,7 @@ function AlertRow({ label, count, dayDetails, onClickDay, isLast, defaultExpande
           padding: "12px 16px",
           cursor: "pointer",
           borderTop: "1px solid #DDDDDD",
-          borderBottom:
-            isLast && !expanded ? "1px solid #DDDDDD" : "none",
+          borderBottom: isLast && !expanded ? "1px solid #DDDDDD" : "none",
           backgroundColor: expanded ? "#f4f8ff" : "#FFFFFF",
           "&:hover": { backgroundColor: expanded ? "#f4f8ff" : "#F6F6F6" }
         }}
@@ -151,9 +157,7 @@ function AlertRow({ label, count, dayDetails, onClickDay, isLast, defaultExpande
           <Box
             component="span"
             className={
-              expanded
-                ? "fr-icon-arrow-up-s-line"
-                : "fr-icon-arrow-down-s-line"
+              expanded ? "fr-icon-arrow-up-s-line" : "fr-icon-arrow-down-s-line"
             }
             sx={{ color: "#161616", fontSize: "1rem" }}
           />
@@ -236,8 +240,8 @@ function InfractionsSection({ alertsData, hasAnyMissionThisWeek, onClickDay }) {
   // Backend already restricts dailyAlerts/weeklyAlerts to the current week
   // via the fromDate/toDate window — just drop empty groups.
   const weeklyAlerts = allAlerts
-    .filter((a) => a.alertsType in PRETTY_LABELS)
-    .filter((a) => (a.days || []).length > 0);
+    .filter(a => a.alertsType in PRETTY_LABELS)
+    .filter(a => (a.days || []).length > 0);
 
   const hasAlerts = weeklyAlerts.length > 0;
 
@@ -266,8 +270,8 @@ function InfractionsSection({ alertsData, hasAnyMissionThisWeek, onClickDay }) {
           {alertsUnavailable
             ? "Infractions momentanément indisponibles."
             : hasAnyMissionThisWeek
-            ? "Tous les seuils réglementaires sont respectés."
-            : "Calcul des infractions en attente de l'enregistrement d'une mission."}
+              ? "Tous les seuils réglementaires sont respectés."
+              : "Calcul des infractions en attente de l'enregistrement d'une mission."}
         </Typography>
       )}
       <Box sx={{ mt: 4, display: "flex", justifyContent: "flex-end" }}>
@@ -278,7 +282,7 @@ function InfractionsSection({ alertsData, hasAnyMissionThisWeek, onClickDay }) {
             "fr-link--icon-right"
           )}
           href="/admin/regulatory-respect"
-          onClick={(e) => {
+          onClick={e => {
             e.preventDefault();
             history.push("/admin/regulatory-respect");
           }}
@@ -400,14 +404,17 @@ export default function Home({ setShouldRefreshData }) {
         },
         { fetchPolicy: "cache-first" }
       );
-      const edges =
-        resPayload.data.user.adminedCompanies[0].workDays.edges;
+      const edges = resPayload.data.user.adminedCompanies[0].workDays.edges;
       if (!edges || edges.length === 0) {
-        alerts.error("Aucune donnée de journée trouvée pour ce salarié", "", 6000);
+        alerts.error(
+          "Aucune donnée de journée trouvée pour ce salarié",
+          "",
+          6000
+        );
         return;
       }
       const aggregates = aggregateWorkDayPeriods(
-        edges.map((e) => e.node),
+        edges.map(e => e.node),
         "day"
       );
       if (aggregates.length > 0) {
@@ -481,8 +488,8 @@ export default function Home({ setShouldRefreshData }) {
             {summary.pendingInvitationsCount > 0 && (
               <>
                 <Typography component="span" sx={{ color: "#3A3A3A" }}>
-                  {summary.pendingInvitationsCount} invitation(s) de
-                  salarié(s) en attente.
+                  {summary.pendingInvitationsCount} invitation(s) de salarié(s)
+                  en attente.
                 </Typography>
                 <Button
                   priority="secondary"
@@ -512,12 +519,16 @@ export default function Home({ setShouldRefreshData }) {
 
           {/* Row 2, Col 1: today section */}
           <Box sx={{ alignSelf: "start" }}>
-            <Box sx={{ display: "flex", alignItems: "baseline", gap: 2, mb: 3 }}>
+            <Box
+              sx={{ display: "flex", alignItems: "baseline", gap: 2, mb: 3 }}
+            >
               <Typography sx={{ fontSize: "1.25rem", fontWeight: 700 }}>
                 Aujourd'hui
               </Typography>
               {lastUpdate && (
-                <Box sx={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "0.25rem" }}
+                >
                   <Typography sx={{ color: "#666666", fontSize: "0.875rem" }}>
                     Dernière mise à jour {formattedUpdate}
                   </Typography>
@@ -549,7 +560,11 @@ export default function Home({ setShouldRefreshData }) {
               )}
             </Box>
 
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={3} sx={{ mb: 3 }}>
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={3}
+              sx={{ mb: 3 }}
+            >
               <KpiCard
                 title="Mission(s) en cours"
                 count={summary.activeMissionsCount}

@@ -11,11 +11,11 @@ import { OtherTask } from "../components/OtherTask";
 import { EDIT_COMPANY_SETTINGS_MUTATION } from "common/utils/apiQueries/admin";
 import { isoFormatLocalDate } from "common/utils/time";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   title: {
     ...theme.typography.h4,
-    fontSize: "1.375rem",
-  },
+    fontSize: "1.375rem"
+  }
 }));
 
 export default function SettingAdmin({ company }) {
@@ -26,12 +26,12 @@ export default function SettingAdmin({ company }) {
     const response = await api.graphQlMutate(
       EDIT_COMPANY_SETTINGS_MUTATION,
       { [name]: value, companyId: company.id },
-      { context: { nonPublicApi: true } },
+      { context: { nonPublicApi: true } }
     );
     const payload = response.data.editCompanySettings.settings;
     adminStore.dispatch({
       type: ADMIN_ACTIONS.updateSettings,
-      payload: { settings: payload },
+      payload: { settings: payload }
     });
   }
 
@@ -39,11 +39,11 @@ export default function SettingAdmin({ company }) {
 
   const hasActiveTemporaryEmployments = React.useMemo(() => {
     return adminStore.employments.some(
-      (e) =>
+      e =>
         e.companyId === company.id &&
         e.isTemporary &&
         e.endDate &&
-        e.endDate > todayStr,
+        e.endDate > todayStr
     );
   }, [adminStore.employments, company.id, todayStr]);
 

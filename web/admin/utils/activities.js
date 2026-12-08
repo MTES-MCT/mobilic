@@ -12,7 +12,7 @@ export async function loadActivitiesData({
   minDate = adminStore.activitiesFilters.minDate,
   maxDate = adminStore.activitiesFilters.maxDate,
   reset = true,
-  userIds = null,
+  userIds = null
 }) {
   const userId = adminStore.userId;
   const companyId = adminStore.companyId;
@@ -41,8 +41,8 @@ export async function loadActivitiesData({
                 after: canReuseCursor
                   ? adminStore.workDaysPageInfo?.endCursor
                   : null,
-                userIds,
-              },
+                userIds
+              }
             );
 
             if (requestId !== latestRequestId) {
@@ -55,18 +55,18 @@ export async function loadActivitiesData({
                 companiesPayload: companyData,
                 minDate,
                 maxDate,
-                reset,
-              },
+                reset
+              }
             });
             adminStore.dispatch({
               type: ADMIN_ACTIONS.addUsers,
-              payload: { companiesPayload: companyData },
+              payload: { companiesPayload: companyData }
             });
           },
           "load-company-data",
-          null,
+          null
         ),
-      { cacheKey: "loadActivities" + companyId },
+      { cacheKey: "loadActivities" + companyId }
     );
   }
 }

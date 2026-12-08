@@ -10,7 +10,7 @@ import {
   HubInstituteImage,
   RadioSupplyChainImage,
   SupplyChainVillageImage,
-  VirImage,
+  VirImage
 } from "common/utils/icons";
 import Carousel from "react-multi-carousel";
 import { PressCard } from "../ResourcePage/PressCard";
@@ -23,81 +23,81 @@ import { Stack } from "@mui/material";
 import { fr } from "@codegouvfr/react-dsfr";
 import { makeStyles } from "@mui/styles";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   subTitle: {
     fontSize: "1.375rem",
     color: fr.colors.decisions.background.flat.blueFrance.default,
-    fontWeight: "bold",
+    fontWeight: "bold"
   },
   carouselArrowsLowZIndex: {
     "& .react-multiple-carousel__arrow": {
-      zIndex: "999 !important",
-    },
-  },
+      zIndex: "999 !important"
+    }
+  }
 }));
 
 export function TalkingAboutUsSection({ grayBackground }) {
   const responsivePressArticles = {
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
-      items: 3,
+      items: 3
     },
     tablet: {
       breakpoint: { max: 1024, min: 500 },
-      items: 2,
+      items: 2
     },
     mobile: {
       breakpoint: { max: 500, min: 0 },
-      items: 1,
-    },
+      items: 1
+    }
   };
   const responsiveTestimonials = {
     desktop: {
       breakpoint: { max: 3000, min: 800 },
-      items: 3,
+      items: 3
     },
     tablet: {
       breakpoint: { max: 800, min: 500 },
-      items: 2,
+      items: 2
     },
     mobile: {
       breakpoint: { max: 500, min: 0 },
-      items: 1,
-    },
+      items: 1
+    }
   };
   const PRESS_ARTICLES = [
     {
       imageComponent: HubInstituteImage,
       link: "https://hubinstitute.com/Videos/stage-2-mobilic-rendre-clairs-et-accessibles-les-droits-des-chauffeurs-routiers",
       buttonLabel: "Voir la vidéo",
-      matomoTag: "hub-institute",
+      matomoTag: "hub-institute"
     },
     {
       imageComponent: EcoLogisticsImage,
       link: "https://fr.calameo.com/read/003039428318ecae421a5?authid=tXJH7bvui2rW&page=6",
-      matomoTag: "eco-logistics",
+      matomoTag: "eco-logistics"
     },
     {
       imageComponent: SupplyChainVillageImage,
       link: "https://supplychain-village.com/interview-flash/evenements/interview-de-marie-vacherot-et-patrick-lambret/",
       buttonLabel: "Voir la vidéo",
-      matomoTag: "supply-chain-village",
+      matomoTag: "supply-chain-village"
     },
     {
       imageComponent: FlottesAutomobilesImage,
       link: "https://www.flotauto.com/transport-leger-demenagement-lic-mobilic-20210930.html",
-      matomoTag: "flottes-automobiles",
+      matomoTag: "flottes-automobiles"
     },
     {
       imageComponent: RadioSupplyChainImage,
       link: "https://www.radiosupplychain.fr/podcasts/reportage-mobilic/",
       buttonLabel: "Ecouter l'entretien",
-      matomoTag: "radio-supply-chain",
+      matomoTag: "radio-supply-chain"
     },
     {
       imageComponent: AxecImage,
       link: "https://www.linkedin.com/pulse/mobilic-ou-la-fin-du-petit-menteur-marc-bougaut/?trackingId=mDlGzBwMsikJJNPh2GI1yg%3D%3D",
-      matomoTag: "axec-image",
+      matomoTag: "axec-image"
     }
   ];
 
@@ -107,7 +107,7 @@ export function TalkingAboutUsSection({ grayBackground }) {
       sentence:
         "« Les temps de travail sont plus fiables. J'ai un meilleur recul sur les heures quotidiennes, ce qui me permet de mieux gérer le repos de mes salariés. »",
       author: "Ludovic Almy",
-      position: "Responsable exploitation chez Alexis +",
+      position: "Responsable exploitation chez Alexis +"
     },
     {
       imageComponent: VirImage,
@@ -119,7 +119,7 @@ export function TalkingAboutUsSection({ grayBackground }) {
         </span>
       ),
       author: "Raphaël Grenom",
-      position: "Directeur de l'agence VIR Dijon",
+      position: "Directeur de l'agence VIR Dijon"
     },
     {
       imageComponent: BretagneMaceDemenagementImage,
@@ -131,26 +131,26 @@ export function TalkingAboutUsSection({ grayBackground }) {
         </span>
       ),
       author: "Yoann Macé",
-      position: "Gérant chez Bretagne Macé déménagement",
-    },
+      position: "Gérant chez Bretagne Macé déménagement"
+    }
   ];
 
   const TESTIMONIALS_VIDEOS = [
     {
-      video: VIDEOS.Testimony_Almy,
+      video: VIDEOS.Testimony_Almy
     },
     {
-      video: VIDEOS.Testimony_Grenom,
+      video: VIDEOS.Testimony_Grenom
     },
     {
-      video: VIDEOS.Testimony_Mace,
+      video: VIDEOS.Testimony_Mace
     },
     {
-      video: VIDEOS.Testimony_Cohen,
+      video: VIDEOS.Testimony_Cohen
     },
     {
-      video: VIDEOS.Testimony_Kbidi,
-    },
+      video: VIDEOS.Testimony_Kbidi
+    }
   ];
 
   const classes = useStyles();
@@ -177,7 +177,7 @@ export function TalkingAboutUsSection({ grayBackground }) {
                     author={author}
                     position={position}
                   />
-                ),
+                )
               )}
             </Carousel>
 
@@ -200,11 +200,11 @@ export function TalkingAboutUsSection({ grayBackground }) {
             <Typography component="h3" className={classes.subTitle}>
               La presse
             </Typography>
-            <Carousel 
+            <Carousel
               responsive={responsivePressArticles}
               className={classes.carouselArrowsLowZIndex}
             >
-              {PRESS_ARTICLES.map((article) => (
+              {PRESS_ARTICLES.map(article => (
                 <PressCard
                   key={article.link}
                   ImageComponent={article.imageComponent}

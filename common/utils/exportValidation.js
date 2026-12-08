@@ -22,9 +22,10 @@ export function validateExportParams({ numUsers, minDate, maxDate }) {
     return {
       message: (
         <>
-          La période sélectionnée étant supérieure à 365 jours, le téléchargement sera divisé 
-          en plusieurs fichiers pour des raisons techniques. Vous recevrez <b>un fichier par 
-          tranche de 365 jours et par salarié.</b>
+          La période sélectionnée étant supérieure à 365 jours, le
+          téléchargement sera divisé en plusieurs fichiers pour des raisons
+          techniques. Vous recevrez{" "}
+          <b>un fichier par tranche de 365 jours et par salarié.</b>
         </>
       ),
       canChooseConsolidated: false
@@ -33,20 +34,22 @@ export function validateExportParams({ numUsers, minDate, maxDate }) {
 
   // Case 2: < 365 days AND > 31 days → 1 file per 100 employees per 31-day period
   if (numDays > 31) {
-    const message = numUsers > 100 ? (
-      <>
-        Le nombre de salariés sélectionnés étant supérieur à 100 et la période supérieure à 31 jours, 
-        le téléchargement sera divisé en plusieurs fichiers pour des raisons techniques. 
-        Vous recevrez <b>un fichier par mois et par tranche de 100 salariés.</b>
-      </>
-    ) : (
-      <>
-        La période sélectionnée étant supérieure à 31 jours, 
-        le téléchargement sera divisé en plusieurs fichiers pour des raisons techniques. 
-        Vous recevrez <b>un fichier par mois.</b>
-      </>
-    );
-    
+    const message =
+      numUsers > 100 ? (
+        <>
+          Le nombre de salariés sélectionnés étant supérieur à 100 et la période
+          supérieure à 31 jours, le téléchargement sera divisé en plusieurs
+          fichiers pour des raisons techniques. Vous recevrez{" "}
+          <b>un fichier par mois et par tranche de 100 salariés.</b>
+        </>
+      ) : (
+        <>
+          La période sélectionnée étant supérieure à 31 jours, le téléchargement
+          sera divisé en plusieurs fichiers pour des raisons techniques. Vous
+          recevrez <b>un fichier par mois.</b>
+        </>
+      );
+
     return {
       message: message,
       canChooseConsolidated: false
@@ -58,9 +61,10 @@ export function validateExportParams({ numUsers, minDate, maxDate }) {
     return {
       message: (
         <>
-          Le nombre de salariés sélectionnés étant supérieur à 100, le téléchargement sera divisé 
-          en plusieurs fichiers pour des raisons techniques. Vous recevrez <b>un fichier par 
-          tranche de 100 salariés.</b>
+          Le nombre de salariés sélectionnés étant supérieur à 100, le
+          téléchargement sera divisé en plusieurs fichiers pour des raisons
+          techniques. Vous recevrez{" "}
+          <b>un fichier par tranche de 100 salariés.</b>
         </>
       ),
       canChooseConsolidated: false

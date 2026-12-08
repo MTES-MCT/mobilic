@@ -5,7 +5,7 @@ import { useInfractions } from "./contextInfractions";
 
 const useStyles = makeStyles(theme => ({
   missionDrawer: {
-    paddingTop: theme.spacing(2),
+    paddingTop: theme.spacing(2)
   }
 }));
 

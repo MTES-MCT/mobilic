@@ -42,8 +42,9 @@ export const RESOURCES_DOCUMENT = {
         "https://resana.numerique.gouv.fr/public/information/consulterAccessUrl?cle_url=1340910129BmoHYVZeWDMNMQAwVzsCJlM/VGYOLwA5BGsEYQRsDjZUaAM3VTAFMABjAGJRYQ=="
     },
     ITAgent: {
-      slideshare: "https://www.slideshare.net/slideshow/embed_code/key/9I72Emjfl2Shwm",
-      download: 
+      slideshare:
+        "https://www.slideshare.net/slideshow/embed_code/key/9I72Emjfl2Shwm",
+      download:
         "https://resana.numerique.gouv.fr/public/information/consulterAccessUrl?cle_url=2043758308VDgGYAAIWTIGOlBgAGwEIABsUmBTcgM6VDtRNAJqWWFSbgg8B2JVYA1pB2cCMw=="
     },
     controleurConnected: {

@@ -33,7 +33,7 @@ export const useReadControlData = (controlId, controlType) => {
 
   const loadControlData = React.useCallback(async () => {
     if (!controlId) return;
-    
+
     withLoadingScreen(async () => {
       await alerts.withApiErrorHandling(async () => {
         const apiResponse = await api.graphQlMutate(
@@ -41,20 +41,18 @@ export const useReadControlData = (controlId, controlType) => {
             ? CONTROLLER_READ_CONTROL_DATA
             : CONTROLLER_READ_CONTROL_DATA_NO_LIC,
           { controlId },
-          { 
+          {
             context: { nonPublicApi: true },
-            fetchPolicy: 'no-cache'
+            fetchPolicy: "no-cache"
           }
         );
         const controlData = apiResponse.data.controlData;
         setControlData({
           ...controlData,
           observedInfractions: controlData.observedInfractions.map(
-            (infraction) => ({
+            infraction => ({
               ...infraction,
-              date: infraction.date
-                ? strToUnixTimestamp(infraction.date)
-                : null
+              date: infraction.date ? strToUnixTimestamp(infraction.date) : null
             })
           )
         });
@@ -76,7 +74,7 @@ export const useReadControlData = (controlId, controlType) => {
     [controlData]
   );
 
-  const uploadPictures = async (pictures) => {
+  const uploadPictures = async pictures => {
     alerts.withApiErrorHandling(async () => {
       const presignedUrlsRes = await api.jsonHttpQuery(
         HTTP_QUERIES.controlPicturesGeneratePresignedUrls,

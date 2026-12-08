@@ -8,19 +8,19 @@ import CloseButton from "../../../common/CloseButton";
 import { graphQLErrorMatchesCode } from "common/utils/errors";
 import { LOG_HOLIDAY_MUTATION } from "common/utils/apiQueries/missions";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   missionTitle: {
     margin: 0,
     marginRight: theme.spacing(4),
     fontSize: "2em",
-    fontWeight: "bold",
+    fontWeight: "bold"
   },
   missionTitleContainer: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: theme.spacing(3),
-  },
+    padding: theme.spacing(3)
+  }
 }));
 
 const LogHolidayDrawer = ({
@@ -28,7 +28,7 @@ const LogHolidayDrawer = ({
   onClose,
   users,
   company,
-  refreshCurrentWorkDays,
+  refreshCurrentWorkDays
 }) => {
   const classes = useStyles();
   const alerts = useSnackbarAlerts();
@@ -42,29 +42,29 @@ const LogHolidayDrawer = ({
       </div>
       <LogHolidayForm
         users={users}
-        handleSubmit={async (payload) =>
+        handleSubmit={async payload =>
           await alerts.withApiErrorHandling(
             async () => {
               await api.graphQlMutate(LOG_HOLIDAY_MUTATION, {
                 ...payload,
-                companyId: company.id,
+                companyId: company.id
               });
               alerts.success(
                 "Votre congé ou absence a bien été enregistré(e)",
                 "",
-                6000,
+                6000
               );
               onClose();
               refreshCurrentWorkDays();
             },
             "create-holiday",
-            (graphQLError) => {
+            graphQLError => {
               if (
                 graphQLErrorMatchesCode(graphQLError, "OVERLAPPING_MISSIONS")
               ) {
                 return "Des activités sont déjà enregistrées sur cette période.";
               }
-            },
+            }
           )
         }
       />

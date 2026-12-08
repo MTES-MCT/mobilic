@@ -5,7 +5,7 @@ import { makeStyles } from "@mui/styles";
 import { Tag } from "@codegouvfr/react-dsfr/Tag";
 import { MISSION_STATUS } from "../utils/missionsStatus";
 
-const tagsStyles = makeStyles((theme) => ({
+const tagsStyles = makeStyles(theme => ({
   running: {
     color: fr.colors.decisions.background.flat.warning.default,
     backgroundColor: fr.colors.decisions.background.contrast.warning.default
@@ -33,57 +33,63 @@ const tagsStyles = makeStyles((theme) => ({
   }
 }));
 
-export const RunningTag = ({style}) => {
-  const classes = tagsStyles();
-  return <Tag className={classes.running + ' fr-tag--sm'} style={style}>
-    {MISSION_STATUS.ongoing}
-    </Tag>;
-};
-
-export const ToValidateTag = ({printIcon, style}) => {
+export const RunningTag = ({ style }) => {
   const classes = tagsStyles();
   return (
-      <Tag iconId={printIcon ? "fr-icon-warning-line" : ''} className={classes.toValidate + ' fr-tag--sm'} style={style}>
-        {MISSION_STATUS.toValidateAdmin}
-      </Tag>
-  )
+    <Tag className={classes.running + " fr-tag--sm"} style={style}>
+      {MISSION_STATUS.ongoing}
+    </Tag>
+  );
 };
 
-export const WaitingTag = ({style}) => {
+export const ToValidateTag = ({ printIcon, style }) => {
   const classes = tagsStyles();
   return (
-    <Tag className={classes.waiting + ' fr-tag--sm'} style={style}>
+    <Tag
+      iconId={printIcon ? "fr-icon-warning-line" : ""}
+      className={classes.toValidate + " fr-tag--sm"}
+      style={style}
+    >
+      {MISSION_STATUS.toValidateAdmin}
+    </Tag>
+  );
+};
+
+export const WaitingTag = ({ style }) => {
+  const classes = tagsStyles();
+  return (
+    <Tag className={classes.waiting + " fr-tag--sm"} style={style}>
       {MISSION_STATUS.waitingWorker}
     </Tag>
   );
 };
 
-export const ValidatedTag = ({style}) => {
+export const ValidatedTag = ({ style }) => {
   const classes = tagsStyles();
   return (
-    <Tag className={classes.validated + ' fr-tag--sm'} style={style}>
+    <Tag className={classes.validated + " fr-tag--sm"} style={style}>
       {MISSION_STATUS.validated}
-      </Tag>
+    </Tag>
   );
 };
 
-export const AllValidatedTag = ({style}) => {
+export const AllValidatedTag = ({ style }) => {
   const classes = tagsStyles();
   return (
-    <Tag className={classes.allValidated + ' fr-tag--sm'} style={style}>
+    <Tag className={classes.allValidated + " fr-tag--sm"} style={style}>
       {MISSION_STATUS.allValidated}
-      </Tag>
+    </Tag>
   );
 };
 
-export const DeletedTag = ({style}) => {
+export const DeletedTag = ({ style }) => {
   const classes = tagsStyles();
   return (
-    <Tag className={classes.deleted + ' fr-tag--sm'} style={style}>
+    <Tag className={classes.deleted + " fr-tag--sm"} style={style}>
       {MISSION_STATUS.deleted}
     </Tag>
-  )
-}
+  );
+};
 
 const baseTagPropTypes = {
   style: PropTypes.object
@@ -98,5 +104,3 @@ WaitingTag.propTypes = baseTagPropTypes;
 ValidatedTag.propTypes = baseTagPropTypes;
 AllValidatedTag.propTypes = baseTagPropTypes;
 DeletedTag.propTypes = baseTagPropTypes;
-
-

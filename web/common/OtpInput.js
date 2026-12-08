@@ -2,10 +2,19 @@ import React from "react";
 import PropTypes from "prop-types";
 import { fr } from "@codegouvfr/react-dsfr";
 
-export function OtpInput({ value, onChange, label, length = 6, disabled = false }) {
+export function OtpInput({
+  value,
+  onChange,
+  label,
+  length = 6,
+  disabled = false
+}) {
   const inputsRef = React.useRef([]);
   const prevValueRef = React.useRef(value);
-  const digits = value.split("").concat(new Array(length).fill("")).slice(0, length);
+  const digits = value
+    .split("")
+    .concat(new Array(length).fill(""))
+    .slice(0, length);
 
   React.useEffect(() => {
     if (prevValueRef.current.length > 0 && value.length === 0) {
@@ -14,7 +23,7 @@ export function OtpInput({ value, onChange, label, length = 6, disabled = false 
     prevValueRef.current = value;
   }, [value]);
 
-  const focusInput = (index) => {
+  const focusInput = index => {
     if (inputsRef.current[index]) inputsRef.current[index].focus();
   };
 
@@ -39,7 +48,7 @@ export function OtpInput({ value, onChange, label, length = 6, disabled = false 
     }
   };
 
-  const handlePaste = (e) => {
+  const handlePaste = e => {
     e.preventDefault();
     const pasted = e.clipboardData
       .getData("text")
@@ -67,15 +76,15 @@ export function OtpInput({ value, onChange, label, length = 6, disabled = false 
           <input
             key={`otp-${i}`} // NOSONAR — fixed-size array, never reordered
             id={`otp-${i}`}
-            ref={(el) => (inputsRef.current[i] = el)}
+            ref={el => (inputsRef.current[i] = el)}
             className={fr.cx("fr-input")}
             type="text"
             inputMode="numeric"
             autoComplete={i === 0 ? "one-time-code" : "off"}
             maxLength={1}
             value={digit}
-            onChange={(e) => handleChange(e, i)}
-            onKeyDown={(e) => handleKeyDown(e, i)}
+            onChange={e => handleChange(e, i)}
+            onKeyDown={e => handleKeyDown(e, i)}
             onPaste={handlePaste}
             disabled={disabled}
             aria-label={`Chiffre ${i + 1} sur ${length}`}
