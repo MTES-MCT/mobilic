@@ -16,7 +16,7 @@ import {
   formatTimeOfDay,
   prettyFormatDay,
   shortPrettyFormatDay,
-  startOfDay
+  startOfDay,
 } from "common/utils/time";
 import ListSubheader from "@mui/material/ListSubheader";
 import orderBy from "lodash/orderBy";
@@ -38,34 +38,36 @@ import { fr } from "@codegouvfr/react-dsfr";
 import { WarningRealTimeEntry } from "../components/WarningRealTimeEntry";
 import { useLastMissionEditType } from "../../common/useLastMissionEditType";
 import PushNotificationBanner from "common/components/PushNotificationBanner";
+import { useHistory, useLocation } from "react-router-dom";
+import IntelligentReminderGate from "../components/IntelligentReminderGate";
 
 const MAX_NON_VALIDATED_MISSIONS_TO_DISPLAY = 5;
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
   outer: {
     flexGrow: 1,
     display: "flex",
     flexDirection: "column",
     background: `url(${BackgroundImage}) 50%`,
     backgroundSize: "cover",
-    position: "relative"
+    position: "relative",
   },
   missionsToValidateList: {
     backgroundColor: theme.palette.background.paper,
     textAlign: "justify",
     marginTop: theme.spacing(2),
-    borderRadius: "24px 24px 0 0"
+    borderRadius: "24px 24px 0 0",
   },
   listHeader: {
     fontWeight: "bold",
-    fontSize: "1.125rem"
+    fontSize: "1.125rem",
   },
   listSubheader: {
     fontSize: "1rem",
     fontWeight: 500,
     display: "block",
     lineHeight: "1.25rem",
-    color: theme.palette.grey[600]
+    color: theme.palette.grey[600],
   },
   missionDay: {
     display: "flex",
@@ -76,39 +78,39 @@ const useStyles = makeStyles(theme => ({
     width: 65,
     color: theme.palette.text.primary,
     marginRight: theme.spacing(2),
-    backgroundColor: theme.palette.grey[200]
+    backgroundColor: theme.palette.grey[200],
   },
   missionName: {
     color: theme.palette.primary.main,
-    fontWeight: "bold"
+    fontWeight: "bold",
   },
   ellipsis: {
-    color: theme.palette.grey[600]
+    color: theme.palette.grey[600],
   },
   subButton: {
     color: theme.palette.primary.contrastText,
     "&:hover": {
-      color: theme.palette.primary.main
-    }
+      color: theme.palette.primary.main,
+    },
   },
   startButton: {
     backgroundColor: "white",
     color: fr.colors.decisions.text.actionHigh.blueFrance.default,
     "&:hover": {
-      color: "white"
+      color: "white",
     },
     paddingLeft: theme.spacing(6),
-    paddingRight: theme.spacing(6)
+    paddingRight: theme.spacing(6),
   },
   histoButton: {
     marginTop: theme.spacing(2),
     color: "white",
     "&:hover": {
-      color: fr.colors.decisions.text.actionHigh.blueFrance.default
+      color: fr.colors.decisions.text.actionHigh.blueFrance.default,
     },
     textDecoration: "underline",
-    textUnderlineOffset: "6px"
-  }
+    textUnderlineOffset: "6px",
+  },
 }));
 
 export function BeforeWork({ openHistory, missions }) {
@@ -122,14 +124,32 @@ export function BeforeWork({ openHistory, missions }) {
   const userId = store.userId();
   const userInfo = store.userInfo();
 
-  const { onEnterNewMissionFunnel } = useNewMissionFunnel(); 
+  const { onEnterNewMissionFunnel } = useNewMissionFunnel();
   const onEnterNewHolidayFunnel = () => openHolidaysModal();
+  const history = useHistory();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const reminderCompany = companies.find(
+    (company) => company.id === Number(params.get("reminderCompany")),
+  );
+  const showStartReminder =
+    params.get("intelligentReminder") === "service-start" &&
+    Date.now() / 1000 < Number(params.get("reminderUntil")) &&
+    Boolean(reminderCompany?.settings?.intelligentNotificationsEnabled);
+
+  function closeReminder() {
+    params.delete("intelligentReminder");
+    params.delete("reminderCompany");
+    params.delete("reminderUntil");
+    params.delete("action");
+    history.replace({ ...location, search: params.toString() });
+  }
 
   const classes = useStyles();
 
   const currentTime = startOfDay(new Date(Date.now()));
 
-  const missionsInHistory = missions.filter(m => m.isComplete && m.ended);
+  const missionsInHistory = missions.filter((m) => m.isComplete && m.ended);
   const lastMission = maxBy(missionsInHistory, "endTime");
   const { hasBeenEditedByEmployee } = useLastMissionEditType(lastMission);
   const shouldShowRealTimeEntryWarning =
@@ -143,14 +163,14 @@ export function BeforeWork({ openHistory, missions }) {
     Date.now() / 1000 - lastMission.endTime < DAY;
   const nonValidatedMissions = orderBy(
     missionsInHistory.filter(
-      m =>
+      (m) =>
         !m.isDeleted &&
         !m.validation &&
         !m.adminValidation &&
-        m.startTime >= currentTime - DAY * 31
+        m.startTime >= currentTime - DAY * 31,
     ),
     ["startTime"],
-    ["desc"]
+    ["desc"],
   );
 
   React.useEffect(() => {
@@ -159,7 +179,7 @@ export function BeforeWork({ openHistory, missions }) {
     ) {
       modals.open("typeformModal", {
         typeformId: process.env.REACT_APP_SURVEY_EMPLOYEE_SOCIAL_IMPACT,
-        userId: userId
+        userId: userId,
       });
     }
   }, []);
@@ -167,6 +187,13 @@ export function BeforeWork({ openHistory, missions }) {
   return (
     <Container maxWidth={false} className={classes.outer} disableGutters>
       <MobilicHeader forceMobile />
+      <IntelligentReminderGate
+        open={showStartReminder}
+        kind="service-start"
+        onClose={closeReminder}
+        onStartMission={onEnterNewMissionFunnel}
+        onNotWorkingToday={onEnterNewHolidayFunnel}
+      />
       <PushNotificationBanner />
       <Box sx={{ display: "grid", alignItems: "start" }}>
         {shouldShowBreaksWarning && (
@@ -176,9 +203,7 @@ export function BeforeWork({ openHistory, missions }) {
         )}
         {shouldShowRealTimeEntryWarning && (
           <Box sx={{ gridArea: "1 / 1", zIndex: 1 }}>
-            <WarningRealTimeEntry
-              dismissKey={`${userId}-${lastMission?.id}`}
-            />
+            <WarningRealTimeEntry dismissKey={`${userId}-${lastMission?.id}`} />
           </Box>
         )}
       </Box>
@@ -243,7 +268,7 @@ export function BeforeWork({ openHistory, missions }) {
           >
             {nonValidatedMissions
               .slice(0, MAX_NON_VALIDATED_MISSIONS_TO_DISPLAY)
-              .map(m => (
+              .map((m) => (
                 <MissionItem key={m.id} mission={m} openHistory={openHistory} />
               ))}
             {nonValidatedMissions.length >
@@ -298,11 +323,12 @@ function MissionItem({ mission, openHistory }) {
         </Avatar>
       </ListItemAvatar>
       <ListItemText
-        primary={`Mission ${mission.name ||
-          `du ${prettyFormatDay(mission.startTime)}`}`}
+        primary={`Mission ${
+          mission.name || `du ${prettyFormatDay(mission.startTime)}`
+        }`}
         primaryTypographyProps={{ className: classes.missionName }}
         secondary={`${formatTimeOfDay(mission.startTime)} - ${formatTimeOfDay(
-          mission.endTime
+          mission.endTime,
         )}`}
       />
     </ListItem>

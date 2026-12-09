@@ -10,6 +10,7 @@ import { ADMIN_ACTIONS } from "../store/reducers/root";
 import { OtherTask } from "../components/OtherTask";
 import { EDIT_COMPANY_SETTINGS_MUTATION } from "common/utils/apiQueries/admin";
 import { isoFormatLocalDate } from "common/utils/time";
+import IntelligentNotificationsSetting from "../components/IntelligentNotificationsSetting";
 
 const useStyles = makeStyles((theme) => ({
   title: {
@@ -142,6 +143,14 @@ export default function SettingAdmin({ company }) {
                 ? "Vous ne pouvez pas désactiver cette option tant que des salariés temporaires sont rattachés ou invités. Détachez-les ou annulez leurs invitations au préalable."
                 : undefined
             }
+          />
+        </ListItem>
+        <hr />
+        <ListItem>
+          <IntelligentNotificationsSetting
+            enabled={adminStore.settings.intelligentNotificationsEnabled}
+            config={adminStore.settings.intelligentNotificationsConfig}
+            submitSettingChange={submitSettingChange}
           />
         </ListItem>
       </List>

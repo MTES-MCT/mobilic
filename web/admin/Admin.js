@@ -5,13 +5,13 @@ import {
   Route,
   Redirect,
   useRouteMatch,
-  useLocation
+  useLocation,
 } from "react-router-dom";
 import Container from "@mui/material/Container";
 import "./assets/admin.scss";
 import {
   loadCompaniesList,
-  loadCompanyEssentials
+  loadCompanyEssentials,
 } from "./utils/loadCompaniesData";
 import { loadActivitiesData } from "./utils/activities";
 import { useApi } from "common/utils/api";
@@ -19,11 +19,11 @@ import { useStoreSyncedWithLocalStorage } from "common/store/store";
 import {
   AdminStoreProvider,
   useAdminStore,
-  useAdminCompanies
+  useAdminCompanies,
 } from "./store/store";
 import {
   LoadingScreenContextProvider,
-  useLoadingScreen
+  useLoadingScreen,
 } from "common/utils/loading";
 
 import { MobilicHeader } from "../common/Header";
@@ -51,7 +51,7 @@ const useStyles = makeStyles((theme) => ({
     flexGrow: 1,
     flexShrink: 1,
     alignItems: "stretch",
-    overflowY: "hidden"
+    overflowY: "hidden",
   },
   panelContainer: {
     flex: "100 1 auto",
@@ -61,12 +61,15 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(1),
     paddingRight: theme.spacing(1),
     paddingLeft: 0,
-    borderLeft: "1px solid #DDDDDD"
-  }
+    borderLeft: "1px solid #DDDDDD",
+  },
 }));
 
 function resolveCompanyId(companies, lastSelectedCompanyId) {
-  return companies.find((company) => company.id === lastSelectedCompanyId)?.id || companies[0].id;
+  return (
+    companies.find((company) => company.id === lastSelectedCompanyId)?.id ||
+    companies[0].id
+  );
 }
 
 function InternalAdmin() {
@@ -81,7 +84,7 @@ function InternalAdmin() {
 
   const classes = useStyles();
   const [shouldRefreshData, setShouldRefreshData] = React.useState({
-    value: true
+    value: true,
   });
 
   const location = useLocation();
@@ -95,7 +98,7 @@ function InternalAdmin() {
     return {
       ...view,
       label: viewLabel,
-      path: absPath
+      path: absPath,
     };
   });
 
@@ -110,21 +113,29 @@ function InternalAdmin() {
               const companies = await loadCompaniesList(api, userId);
               adminStore.dispatch({
                 type: ADMIN_ACTIONS.updateCompaniesList,
-                payload: { companiesPayload: companies }
+                payload: { companiesPayload: companies },
               });
 
               const lastSelectedCompanyId = store.lastSelectedCompanyId();
-              const companyId = resolveCompanyId(companies, lastSelectedCompanyId);
+              const params = new URLSearchParams(location.search);
+              const alertCompanyId =
+                params.get("tab") === "preventive-alerts"
+                  ? Number(params.get("company"))
+                  : null;
+              const companyId = resolveCompanyId(
+                companies,
+                alertCompanyId || lastSelectedCompanyId,
+              );
 
               adminStore.dispatch({
                 type: ADMIN_ACTIONS.updateCompanyId,
-                payload: { companyId: companyId }
+                payload: { companyId: companyId },
               });
             },
             "load-companies-list",
             null,
-            () => setShouldRefreshData(true)
-          )
+            () => setShouldRefreshData(true),
+          ),
       );
     }
   }
@@ -143,11 +154,11 @@ function InternalAdmin() {
                 api,
                 userId,
                 minDate,
-                companyId
+                companyId,
               );
               adminStore.dispatch({
                 type: ADMIN_ACTIONS.updateCompanyDetails,
-                payload: { companiesPayload: companies, minDate }
+                payload: { companiesPayload: companies, minDate },
               });
 
               if (!hasReportedDashboardReady.current) {
@@ -156,8 +167,8 @@ function InternalAdmin() {
               }
             },
             "load-company-details",
-            null
-          )
+            null,
+          ),
       );
     }
   }
@@ -191,7 +202,10 @@ function InternalAdmin() {
     if (adminStore.areEmploymentsLoaded && adminStore.areTeamsLoaded) {
       adminStore.dispatch({
         type: ADMIN_ACTIONS.updateTeams,
-        payload: { teams: adminStore.teams, employments: adminStore.employments }
+        payload: {
+          teams: adminStore.teams,
+          employments: adminStore.employments,
+        },
       });
     }
   }, [adminStore.areEmploymentsLoaded, adminStore.areTeamsLoaded]);
@@ -206,7 +220,7 @@ function InternalAdmin() {
       {!!adminStore.business &&
         !adminStore.business.businessType &&
         shouldUpdateBusinessType({
-          id: adminStore.companyId
+          id: adminStore.companyId,
         }) && <UpdateCompanyBusinessTypeModal />}
       {!!company && shouldUpdateNbWorker(company) && <UpdateNbWorkerModal />}
       <MobilicHeader />
