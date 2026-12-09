@@ -109,6 +109,9 @@
     "build": "NODE_ENV=production react-dsfr copy-static-assets && react-dsfr update-icons && NODE_ENV=production babel-node scripts/build.js",
     "build-analyze": "INLINE_RUNTIME_CHUNK=false node scripts/build.js --analyze",
     "build-with-nginx": "pnpm build && scripts/start_nginx.sh",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report",
     "lint": "NODE_ENV=development eslint --config eslint.config.mjs --ext .js,.jsx ./",
     "prepare": "husky",
     "commitlint": "commitlint --edit"
@@ -152,6 +155,7 @@
     "@commitlint/config-conventional": "^20.4.3",
     "@eslint/eslintrc": "^3.1.0",
     "@eslint/js": "^9.15.0",
+    "@playwright/test": "1.65.2",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.1",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
