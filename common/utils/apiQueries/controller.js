@@ -278,6 +278,32 @@ export const CONTROLLER_CHANGE_GRECO_ID = gql`
   }
 `;
 
+export const ORGANIZATIONAL_UNIT_CONTACT_CANDIDATES_QUERY = gql`
+  query organizationalUnitContactCandidates {
+    organizationalUnitContactCandidates {
+      id
+      organizationalUnit
+      address
+      phoneNumber
+      email
+      score
+    }
+  }
+`;
+
+export const CONTROLLER_SELECT_ORGANIZATIONAL_UNIT_CONTACT = gql`
+  ${CONTROLLER_USER_FRAGMENT}
+  mutation controllerSelectOrganizationalUnitContact(
+    $organizationalUnitContactId: Int!
+  ) {
+    controllerSelectOrganizationalUnitContact(
+      organizationalUnitContactId: $organizationalUnitContactId
+    ) {
+      ...ControllerUser
+    }
+  }
+`;
+
 export const CONTROLLER_ADD_CONTROL_NOTE = gql`
   mutation controllerAddControlNote($controlId: Int!, $content: String!) {
     controllerAddControlNote(controlId: $controlId, content: $content) {
