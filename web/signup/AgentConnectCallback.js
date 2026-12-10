@@ -47,7 +47,7 @@ export function AgentConnectCallback() {
           "",
           6000
         );
-        history.push("/controller-login");
+        history.push("/login-selection");
       }
     });
   }

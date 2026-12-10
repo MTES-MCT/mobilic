@@ -262,7 +262,7 @@ function RootComponent() {
       location.pathname.startsWith(CONTROLLER_ROUTE_PREFIX + "/")
     ) {
       history.replace(
-        "/controller-login?next=" +
+        "/login-selection?next=" +
           encodeURIComponent(location.pathname + location.search)
       );
     } else if (
@@ -270,7 +270,6 @@ function RootComponent() {
       (!location.pathname.startsWith("/control/user-history") ||
         location.pathname.startsWith(CONTROLLER_ROUTE_PREFIX)) &&
       !location.pathname.startsWith("/login") &&
-      !location.pathname.startsWith("/controller-login") &&
       !location.pathname.startsWith("/logout") &&
       !location.pathname.startsWith("/activate_email") &&
       !location.pathname.startsWith("/redeem_invite") &&
