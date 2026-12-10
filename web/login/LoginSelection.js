@@ -6,6 +6,10 @@ import { RoleCard } from "../common/RoleCard";
 import { RoleSelection } from "../common/RoleSelection";
 import { RegistrationLink } from "../common/RegistrationLink";
 import { Main } from "../common/semantics/Main";
+import {
+  buildAgentConnectCallbackUrl,
+  buildAgentConnectUrl
+} from "../controller/utils/agentConnect";
 
 export default function LoginSelection() {
   usePageTitle("Connexion - Mobilic");
@@ -22,7 +26,7 @@ export default function LoginSelection() {
             image={<WorkerImage />}
           />
           <RoleCard
-            destination="/controller-login"
+            destination={buildAgentConnectUrl(buildAgentConnectCallbackUrl())}
             title="Contrôleur"
             description="Je suis Agent public de l'État et je me connecte à mon espace dédié"
             image={<ControllerImage />}

@@ -28,7 +28,6 @@ import Stats from "../landing/stats";
 import { RequestResetPassword, ResetPassword } from "../login/ResetPassword";
 import { SyncEmployeeValidation } from "../login/SyncEmployeeValidation";
 import LoginSelection from "../login/LoginSelection";
-import LoginController from "../login/login-controller";
 import Login from "../login/login";
 import { Logout } from "../login/logout";
 import { ActivateEmail } from "../signup/ActivateEmail";
@@ -202,13 +201,6 @@ export const ROUTES = [
     label: "Connexion Entreprise / Salarié",
     accessible: () => true,
     component: <Login />,
-    menuItemFilter: () => false
-  },
-  {
-    path: "/controller-login",
-    label: "Connexion Agent",
-    accessible: () => true,
-    component: <LoginController />,
     menuItemFilter: () => false
   },
   {
