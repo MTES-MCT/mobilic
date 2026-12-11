@@ -1,8 +1,8 @@
 export const MOTIF_TECHNICAL_MALFUNCTION = "dysfonctionnement_technique";
 
 export const MOTIFS = [
-  { value: "oubli", label: "Oubli" },
-  { value: "probleme_telephone", label: "Problème téléphone" },
+  { value: "oubli", label: "Oubli ponctuel" },
+  { value: "probleme_telephone", label: "Dysfonctionnement téléphone" },
   { value: MOTIF_TECHNICAL_MALFUNCTION, label: "Dysfonctionnement Mobilic" }
 ];
 

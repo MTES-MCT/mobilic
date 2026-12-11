@@ -41,7 +41,7 @@ export default function MotifSelect({ value, onChange, required = false }) {
           type="info"
           description={
             <>
-              Le motif «&nbsp;Problème téléphone&nbsp;» peut être sélectionné en
+              Le motif «&nbsp;Dysfonctionnement téléphone&nbsp;» peut être sélectionné en
               cas d'absence de réseau ou de batterie.
             </>
           }
