@@ -8,6 +8,7 @@ import KnownAddressAdmin from "./KnownAddresses";
 import SettingAdmin from "./Settings";
 import CompanyApiPanel from "./CompanyApiPanel";
 import CompanyTeamsPanel from "./CompanyTeamsPanel";
+import PreventiveAlerts from "./PreventiveAlerts";
 import { usePageTitle } from "../../common/UsePageTitle";
 import CompanyDetails from "../../home/CompanyDetails";
 import { fr } from "@codegouvfr/react-dsfr";
@@ -102,6 +103,11 @@ const COMPANY_SUB_PANELS = [
     label: "Paramètres",
     view: "settings",
     component: (props) => <SettingAdmin {...props} />,
+  },
+  {
+    label: "Alertes préventives",
+    view: "preventive-alerts",
+    component: (props) => <PreventiveAlerts {...props} />,
   },
   {
     label: "Groupe(s)",

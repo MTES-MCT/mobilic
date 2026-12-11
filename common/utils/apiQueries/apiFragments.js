@@ -12,6 +12,8 @@ export const COMPANY_SETTINGS_FRAGMENT = gql`
       allowOtherTask
       otherTaskLabel
       allowTemporaryEmployees
+      intelligentNotificationsEnabled
+      intelligentNotificationsConfig
     }
     weeklyThresholds {
       maxWorkInHours
