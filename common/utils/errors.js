@@ -159,6 +159,8 @@ export function defaultFormatGraphQLApiError(graphQLError, store) {
         }.`;
       case "EMPTY_ACTIVITY_DURATION":
         return `L'heure de fin de l'activité doit être strictement après l'heure de début`;
+      case "MISSING_PAST_REGISTRATION_MOTIF":
+        return `Un motif est obligatoire pour une saisie faite plus de 5 minutes après les faits.`;
       case "INVALID_EMAIL_ADDRESS":
         return `L'adresse email n'est pas valide`;
       case "MISSION_ALREADY_ENDED":
