@@ -62,7 +62,7 @@ export default function PreventiveAlerts({ company }) {
         if (!stopped) nextRefresh = setTimeout(refresh, 30000);
       }
     }
-    if (userId && companyId) refresh();
+    if (userId && companyId) void refresh();
     return () => {
       stopped = true;
       clearTimeout(nextRefresh);
@@ -72,6 +72,10 @@ export default function PreventiveAlerts({ company }) {
   const currentResult =
     result?.companyId === companyId && result.userId === userId ? result : null;
   const alerts = currentResult?.alerts ?? [];
+  let emptyMessage = "Aucune alerte pour cette entreprise.";
+  if (!currentResult) emptyMessage = "Chargement des alertes…";
+  if (currentResult?.error)
+    emptyMessage = "Les alertes sont momentanément indisponibles.";
 
   return (
     <Box p={3}>
@@ -80,13 +84,7 @@ export default function PreventiveAlerts({ company }) {
       </div>
       <hr />
       {!currentResult || currentResult.error || alerts.length === 0 ? (
-        <p className={localClasses.empty}>
-          {!currentResult
-            ? "Chargement des alertes…"
-            : currentResult.error
-              ? "Les alertes sont momentanément indisponibles."
-              : "Aucune alerte pour cette entreprise."}
-        </p>
+        <p className={localClasses.empty}>{emptyMessage}</p>
       ) : (
         <Table size="small" aria-label="Alertes préventives">
           <TableHead>

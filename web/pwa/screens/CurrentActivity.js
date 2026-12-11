@@ -11,6 +11,7 @@ import { useModals } from "common/utils/modals";
 import { missionLastLessThanAMinute } from "common/utils/mission";
 import Notice from "../../common/Notice";
 import { MobilicHeader } from "../../common/Header";
+import { useSnackbarAlerts } from "../../common/Snackbar";
 import { useHistory, useLocation } from "react-router-dom";
 import IntelligentReminderGate from "../components/IntelligentReminderGate";
 
@@ -29,6 +30,7 @@ export function CurrentActivity({
 }) {
   const currentTeam = resolveTeamAt(currentMission.teamChanges, now());
   const modals = useModals();
+  const alerts = useSnackbarAlerts();
 
   const history = useHistory();
   const location = useLocation();
@@ -126,8 +128,12 @@ export function CurrentActivity({
         at: now() + 600,
       });
     }
-    if (reminderKind === "break" && action === "confirm")
-      beginBreakIfPossible();
+    if (reminderKind === "break" && action === "confirm") {
+      void alerts.withApiErrorHandling(
+        beginBreakIfPossible,
+        "reminder-start-break",
+      );
+    }
     if (reminderKind === "break" && action === "done") {
       history.push(`/app/history?mission=${currentMission.id}`);
     }

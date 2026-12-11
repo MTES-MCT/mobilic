@@ -44,7 +44,7 @@ self.addEventListener("notificationclick", function (event) {
       data.actions.find(function (item) {
         return item.action === event.action;
       });
-    var candidate = (action && action.url) || data.url;
+    var candidate = action?.url || data.url;
     if (typeof candidate === "string" && candidate.startsWith("/")) {
       var url = new URL(candidate, self.location.origin);
       if (
@@ -65,7 +65,7 @@ self.addEventListener("notificationclick", function (event) {
   event.waitUntil(
     clients
       .matchAll({ type: "window", includeUncontrolled: true })
-      .then(function (clientList) {
+      .then(async function (clientList) {
         for (var client of clientList) {
           if (client.url.includes(self.location.origin) && "focus" in client) {
             if (destination) {
@@ -74,13 +74,10 @@ self.addEventListener("notificationclick", function (event) {
                 !client.navigate
               )
                 continue;
-              return client
-                .navigate(destination)
-                .then(function (updatedClient) {
-                  return updatedClient
-                    ? updatedClient.focus()
-                    : clients.openWindow(destination);
-                });
+              var updatedClient = await client.navigate(destination);
+              return updatedClient
+                ? updatedClient.focus()
+                : clients.openWindow(destination);
             }
             return client.focus();
           }

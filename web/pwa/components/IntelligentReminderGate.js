@@ -80,6 +80,41 @@ function ActionCard({ icon: Icon, label, onClick }) {
   );
 }
 
+const REMINDERS = {
+  "service-start": {
+    title: "Commencer le travail",
+    actions: [
+      [PlayArrowIcon, "Mission", "start"],
+      [ExploreIcon, "Tournée", "start"],
+      [EventBusyIcon, "Pas aujourd'hui", "not-working"],
+    ],
+  },
+  "service-end": {
+    title: "Fin de journée",
+    actions: [
+      [CheckCircleIcon, "Terminer", "confirm"],
+      [AccessTimeIcon, "Continuer", "later"],
+      [HistoryIcon, "Dans 10 min", "done"],
+    ],
+  },
+  "break-resume": {
+    title: "Fin de pause",
+    actions: [
+      [PlayArrowIcon, "Choisir l’activité", "confirm"],
+      [AccessTimeIcon, "Rester en pause", "later"],
+      [HistoryIcon, "Dans 10 min", "done"],
+    ],
+  },
+  break: {
+    title: "Prendre une pause",
+    actions: [
+      [PauseCircleFilledIcon, "Prendre une pause", "confirm"],
+      [AccessTimeIcon, "Plus tard", "later"],
+      [HistoryIcon, "Déjà prise", "done"],
+    ],
+  },
+};
+
 export default function IntelligentReminderGate({
   open,
   kind,
@@ -88,21 +123,13 @@ export default function IntelligentReminderGate({
   onNotWorkingToday,
 }) {
   const classes = useStyles();
-  const isStart = kind === "service-start";
-  const isEnd = kind === "service-end";
-  const isResume = kind === "break-resume";
-  const title = isStart
-    ? "Commencer le travail"
-    : isEnd
-      ? "Fin de journée"
-      : kind === "break-resume"
-        ? "Fin de pause"
-        : "Prendre une pause";
+  const reminder = REMINDERS[kind];
+  if (!reminder) return null;
 
   const choose = (action) => {
-    if (action === "start" && onStartMission) onStartMission();
-    if (action === "not-working" && onNotWorkingToday) onNotWorkingToday();
-    if (onClose) onClose(action);
+    if (action === "start") onStartMission?.();
+    if (action === "not-working") onNotWorkingToday?.();
+    onClose?.(action);
   };
 
   return (
@@ -114,66 +141,19 @@ export default function IntelligentReminderGate({
     >
       <Box className={classes.page}>
         <DialogTitle id="preventive-reminder-title" className={classes.header}>
-          {title}
+          {reminder.title}
         </DialogTitle>
         <DialogContent className={classes.content}>
-          {isStart ? (
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+            {reminder.actions.map(([icon, label, action]) => (
               <ActionCard
-                icon={PlayArrowIcon}
-                label="Mission"
-                onClick={() => choose("start")}
+                key={label}
+                icon={icon}
+                label={label}
+                onClick={() => choose(action)}
               />
-              <ActionCard
-                icon={ExploreIcon}
-                label="Tournée"
-                onClick={() => choose("start")}
-              />
-              <ActionCard
-                icon={EventBusyIcon}
-                label="Pas aujourd'hui"
-                onClick={() => choose("not-working")}
-              />
-            </Stack>
-          ) : (
-            <Stack spacing={2}>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-                <ActionCard
-                  icon={
-                    isResume
-                      ? PlayArrowIcon
-                      : isEnd
-                        ? CheckCircleIcon
-                        : PauseCircleFilledIcon
-                  }
-                  label={
-                    isResume
-                      ? "Choisir l’activité"
-                      : isEnd
-                        ? "Terminer"
-                        : "Prendre une pause"
-                  }
-                  onClick={() => choose("confirm")}
-                />
-                <ActionCard
-                  icon={AccessTimeIcon}
-                  label={
-                    isEnd
-                      ? "Continuer"
-                      : isResume
-                        ? "Rester en pause"
-                        : "Plus tard"
-                  }
-                  onClick={() => choose("later")}
-                />
-                <ActionCard
-                  icon={HistoryIcon}
-                  label={isEnd || isResume ? "Dans 10 min" : "Déjà prise"}
-                  onClick={() => choose("done")}
-                />
-              </Stack>
-            </Stack>
-          )}
+            ))}
+          </Stack>
           <Alert severity="warning" className={classes.safety}>
             Ne manipulez pas votre téléphone en conduisant. Arrêtez-vous dans un
             endroit sûr avant de répondre.
