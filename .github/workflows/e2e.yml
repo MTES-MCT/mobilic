@@ -3,7 +3,7 @@ name: Tests E2E (Playwright)
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [prod]
 
 permissions:
   contents: read
@@ -28,12 +28,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Image publiée par MTES-MCT/mobilic-api sur GHCR.
-      # TODO : passer au tag "master" une fois la PR #910 de l'API mergée.
       - name: Récupérer l'image de l'API
         run: |
-          docker pull ghcr.io/mtes-mct/mobilic-api:pr-910
-          docker tag ghcr.io/mtes-mct/mobilic-api:pr-910 mobilic-api
+          docker pull ghcr.io/mtes-mct/mobilic-api:prod
+          docker tag ghcr.io/mtes-mct/mobilic-api:prod mobilic-api
 
       - name: Démarrer l'API avec une base fraîchement seedée
         run: |
