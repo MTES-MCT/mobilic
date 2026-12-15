@@ -287,6 +287,7 @@ export function MissionDetails({
               ? () =>
                   modals.open("activityRevision", {
                     otherActivities: mission.allActivities,
+                    pastRegistrationJustificationAlreadyProvided: !!mission.pastRegistrationJustification,
                     createActivity: args =>
                       createActivity({
                         ...args,

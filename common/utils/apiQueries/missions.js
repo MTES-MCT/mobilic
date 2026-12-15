@@ -56,6 +56,7 @@ export const CREATE_MISSION_MUTATION = gql`
         id
         name
         context
+        pastRegistrationJustification
         vehicle {
           id
           name

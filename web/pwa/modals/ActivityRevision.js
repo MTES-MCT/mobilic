@@ -60,7 +60,8 @@ export default function ActivityRevisionOrCreationModal({
   defaultTime = null,
   forcedUser = null,
   displayWarningMessage = true,
-  handleCancelMission = null
+  handleCancelMission = null,
+  pastRegistrationJustificationAlreadyProvided = false
 }) {
   const store = useStoreSyncedWithLocalStorage();
   const modals = useModals();
@@ -92,6 +93,8 @@ export default function ActivityRevisionOrCreationModal({
 
   const activityType = event ? event.type : newActivityType;
 
+  const skipMotif = isCreation && pastRegistrationJustificationAlreadyProvided;
+
   const writtenTimes = event
     ? [
         newUserTime !== event.startTime && newUserTime,
@@ -99,6 +102,7 @@ export default function ActivityRevisionOrCreationModal({
       ]
     : [newUserTime, newUserEndTime];
   const motifRequired =
+    !skipMotif &&
     (!adminMode || userId === store.userId()) &&
     writtenTimes.some(
       time => time && now() - time > 5 * MINUTE && now() - time <= 24 * HOUR
@@ -588,13 +592,15 @@ export default function ActivityRevisionOrCreationModal({
               />
             </Box>
           )}
-          <Box py={4}>
-            <MotifSelect
-              value={userComment}
-              onChange={setUserComment}
-              required={motifRequired}
-            />
-          </Box>
+          {!skipMotif && (
+            <Box py={4}>
+              <MotifSelect
+                value={userComment}
+                onChange={setUserComment}
+                required={motifRequired}
+              />
+            </Box>
+          )}
         </>
       }
       actions={
