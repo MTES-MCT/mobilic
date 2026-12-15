@@ -101,8 +101,7 @@ export default function TerminateEmploymentModal({
         }
       );
 
-      const results =
-        response.data.employments.batchTerminateEmployments || [];
+      const results = response.data.employments.batchTerminateEmployments || [];
 
       let successCount = 0;
       let errorCount = 0;
@@ -127,7 +126,9 @@ export default function TerminateEmploymentModal({
           const successfulTerminations = results
             .filter(r => r.success)
             .map(r => {
-              const emp = toTerminate.find(e => e.employmentId === r.employmentId);
+              const emp = toTerminate.find(
+                e => e.employmentId === r.employmentId
+              );
               return {
                 employmentId: r.employmentId,
                 endDate: emp ? isoFormatLocalDate(emp.endDate) : null
@@ -184,7 +185,8 @@ export default function TerminateEmploymentModal({
               <table>
                 <thead
                   style={{
-                    position: selectedEmployees.length > 3 ? "sticky" : "static",
+                    position:
+                      selectedEmployees.length > 3 ? "sticky" : "static",
                     top: 0,
                     zIndex: 1,
                     backgroundColor: "var(--background-default-grey)"
@@ -199,7 +201,9 @@ export default function TerminateEmploymentModal({
                         borderRight: "1px solid var(--border-default-grey)"
                       }}
                     ></th>
-                    <th scope="col" style={{ width: "45%" }}>Salarié</th>
+                    <th scope="col" style={{ width: "45%" }}>
+                      Salarié
+                    </th>
                     <th scope="col" style={{ width: "45%" }}>
                       Date de fin de rattachement
                     </th>

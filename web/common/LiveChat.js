@@ -26,13 +26,13 @@ const useStyles = makeStyles(theme => ({
     color: theme.palette.primary.contrastText,
     height: CLOSE_BUTTON_SIZE,
     width: CLOSE_BUTTON_SIZE,
-    zIndex: CLOSE_BUTTON_Z_INDEX,
+    zIndex: CLOSE_BUTTON_Z_INDEX
   },
   closeButtonRight: {
-    right: CLOSE_BUTTON_OFFSET,
+    right: CLOSE_BUTTON_OFFSET
   },
   closeButtonLeft: {
-    left: CLOSE_BUTTON_LEFT_OFFSET,
+    left: CLOSE_BUTTON_LEFT_OFFSET
   },
   closeIcon: {
     fontSize: "1rem"
@@ -57,22 +57,27 @@ const useStyles = makeStyles(theme => ({
       maskImage: `url(${MobilicChatIcon})`,
       maskRepeat: "no-repeat",
       maskPosition: "center",
-      maskSize: "30px",
+      maskSize: "30px"
     }
   },
   mobilicChatIconRight: {
     position: "fixed",
     right: "20px",
-    bottom: "20px",
+    bottom: "20px"
   },
   mobilicChatIconLeft: {
     position: "fixed",
     left: "20px",
-    bottom: "20px",
+    bottom: "20px"
   }
 }));
 
-export const LiveChat = ({ userId, userInfo, position = 'br', open = false }) => {
+export const LiveChat = ({
+  userId,
+  userInfo,
+  position = "br",
+  open = false
+}) => {
   const [displayIcon, setDisplayIcon] = useState(false);
   const classes = useStyles();
   const brevoGlobal = globalThis;
@@ -93,13 +98,14 @@ export const LiveChat = ({ userId, userInfo, position = 'br', open = false }) =>
       lastName,
       phone,
       mobilic_id: userId ? String(userId) : null,
-      metabase_link: userId ? `https://metabase.mobilic.beta.gouv.fr/dashboard/6?id=${userId}` : null,
+      metabase_link: userId
+        ? `https://metabase.mobilic.beta.gouv.fr/dashboard/6?id=${userId}`
+        : null
     });
   };
 
   useEffect(() => {
-    if (!BREVO_CONV_ID)
-      return;
+    if (!BREVO_CONV_ID) return;
 
     const previousSetup = brevoGlobal.BrevoConversationsSetup;
     brevoGlobal.BrevoConversationsID = BREVO_CONV_ID;
@@ -111,7 +117,7 @@ export const LiveChat = ({ userId, userInfo, position = 'br', open = false }) =>
         syncBrevoVisitorData();
       },
       zIndex: BREVO_Z_INDEX,
-      buttonPosition: position,
+      buttonPosition: position
     };
 
     if (!brevoGlobal.BrevoConversations) {
@@ -122,19 +128,26 @@ export const LiveChat = ({ userId, userInfo, position = 'br', open = false }) =>
       };
     }
 
-    const existingScript = document.querySelector(`script[src="https://conversations-widget.brevo.com/brevo-conversations.js"]`);
+    const existingScript = document.querySelector(
+      `script[src="https://conversations-widget.brevo.com/brevo-conversations.js"]`
+    );
 
     if (existingScript) {
       return;
     }
 
     const script = document.createElement("script");
-    script.src = 'https://conversations-widget.brevo.com/brevo-conversations.js';
+    script.src =
+      "https://conversations-widget.brevo.com/brevo-conversations.js";
     script.async = true;
     document.head?.appendChild(script);
 
     return () => {
-      document.head?.querySelector(`script[src="https://conversations-widget.brevo.com/brevo-conversations.js"]`)?.remove();
+      document.head
+        ?.querySelector(
+          `script[src="https://conversations-widget.brevo.com/brevo-conversations.js"]`
+        )
+        ?.remove();
       brevoGlobal.BrevoConversations("hide");
       script?.remove();
       delete brevoGlobal.BrevoConversations;
@@ -157,7 +170,6 @@ export const LiveChat = ({ userId, userInfo, position = 'br', open = false }) =>
     }
   }, [open]);
 
-
   const hideChat = () => {
     if (brevoGlobal.BrevoConversations) {
       brevoGlobal.BrevoConversations("hide");
@@ -172,13 +184,12 @@ export const LiveChat = ({ userId, userInfo, position = 'br', open = false }) =>
     setDisplayIcon(true);
   };
 
-  if (!displayIcon)
-    return null;
+  if (!displayIcon) return null;
 
   return ReactDOM.createPortal(
     <>
-      <IconButton 
-        className={`${classes.closeButton} ${position === 'bl' ? classes.closeButtonLeft : classes.closeButtonRight}`} 
+      <IconButton
+        className={`${classes.closeButton} ${position === "bl" ? classes.closeButtonLeft : classes.closeButtonRight}`}
         onClick={hideChat}
       >
         <CloseIcon className={classes.closeIcon} />
@@ -186,11 +197,10 @@ export const LiveChat = ({ userId, userInfo, position = 'br', open = false }) =>
       <button
         type="button"
         aria-label="Ouvrir le chat"
-        className={`${classes.mobilicChatIcon} ${position === 'bl' ? classes.mobilicChatIconLeft : classes.mobilicChatIconRight}`}
+        className={`${classes.mobilicChatIcon} ${position === "bl" ? classes.mobilicChatIconLeft : classes.mobilicChatIconRight}`}
         onClick={openChat}
       />
-    </>
-    ,
+    </>,
     document.body
   );
 };
@@ -201,8 +211,8 @@ LiveChat.propTypes = {
     email: PropTypes.string,
     firstName: PropTypes.string,
     lastName: PropTypes.string,
-    phoneNumber: PropTypes.string,
+    phoneNumber: PropTypes.string
   }),
   position: PropTypes.oneOf(["bl", "br"]),
-  open: PropTypes.bool,
+  open: PropTypes.bool
 };

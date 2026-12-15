@@ -35,10 +35,8 @@ export default function UpdateCompanyDetailsModal({
     setNewNbWorkers
   } = useUpdateCompanyDetails(company, adminStore, handleClose);
 
-  const [
-    applyBusinessTypeToEmployees,
-    setApplyBusinessTypeToEmployees
-  ] = React.useState(false);
+  const [applyBusinessTypeToEmployees, setApplyBusinessTypeToEmployees] =
+    React.useState(false);
 
   const canSave = React.useMemo(
     () =>

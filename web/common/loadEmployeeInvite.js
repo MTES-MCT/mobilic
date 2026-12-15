@@ -16,7 +16,7 @@ export async function loadEmployeeInvite(token, store, api, setError) {
     });
   } catch (err) {
     setError(
-      formatApiError(err, (gqlError) => {
+      formatApiError(err, gqlError => {
         if (graphQLErrorMatchesCode(gqlError, "INVALID_TOKEN")) {
           return "le lien d'invitation est invalide";
         }

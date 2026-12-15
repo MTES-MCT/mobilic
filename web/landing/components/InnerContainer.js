@@ -10,7 +10,7 @@ export const InnerContainer = ({ children }) => {
         mx: "auto",
         py: { xs: 5, xl: 10 },
         px: { xs: 3, xl: 12 },
-        maxWidth: "1440px",
+        maxWidth: "1440px"
       }}
     >
       {children}

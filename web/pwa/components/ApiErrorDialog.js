@@ -43,8 +43,8 @@ export default function ApiErrorDialogModal({
   const displayTitle = title
     ? title
     : errors.some(e => e.hasRequestFailed)
-    ? `❌ Erreur${errors.length > 1 ? "s" : ""} d'enregistrement`
-    : `⚠️ Avertissement${errors.length > 1 ? "s" : ""}`;
+      ? `❌ Erreur${errors.length > 1 ? "s" : ""} d'enregistrement`
+      : `⚠️ Avertissement${errors.length > 1 ? "s" : ""}`;
 
   return (
     <Modal

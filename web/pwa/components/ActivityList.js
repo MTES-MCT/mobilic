@@ -187,34 +187,61 @@ function computeBreakBadgeType(prevActivity, nextActivity, eventsByActivityId) {
   if (prevEvents.length === 0 && nextEvents.length === 0) return null;
 
   // if either adjacent activity was added, the break is new
-  if (prevEvents.some(e => e.type === "CREATE") || nextEvents.some(e => e.type === "CREATE")) {
+  if (
+    prevEvents.some(e => e.type === "CREATE") ||
+    nextEvents.some(e => e.type === "CREATE")
+  ) {
     return "AJOUT";
   }
 
   // check if an UPDATE on either side affected the gap
-  const prevUpdate = prevEvents.find(e => e.type === "UPDATE" && e.before?.endTime !== e.after?.endTime);
-  const nextUpdate = nextEvents.find(e => e.type === "UPDATE" && e.before?.startTime !== e.after?.startTime);
+  const prevUpdate = prevEvents.find(
+    e => e.type === "UPDATE" && e.before?.endTime !== e.after?.endTime
+  );
+  const nextUpdate = nextEvents.find(
+    e => e.type === "UPDATE" && e.before?.startTime !== e.after?.startTime
+  );
   if (!prevUpdate && !nextUpdate) return null;
 
   // check if the gap existed before the modifications
-  const prevEndBefore = prevUpdate ? prevUpdate.before.endTime : prevActivity.endTime;
-  const nextStartBefore = nextUpdate ? nextUpdate.before.startTime : nextActivity.startTime;
+  const prevEndBefore = prevUpdate
+    ? prevUpdate.before.endTime
+    : prevActivity.endTime;
+  const nextStartBefore = nextUpdate
+    ? nextUpdate.before.startTime
+    : nextActivity.startTime;
   const hadGap = prevEndBefore < nextStartBefore;
 
   return hadGap ? "MODIFICATION" : "AJOUT";
 }
 
-function DurationDisplay({ endTime, startTime, duration, classes, datetimeFormatter }) {
+function DurationDisplay({
+  endTime,
+  startTime,
+  duration,
+  classes,
+  datetimeFormatter
+}) {
   const iconClass = endTime ? classes.durationIcon : classes.ongoingLabel;
   const textClass = endTime ? classes.duration : "";
   const durationValue = duration ?? (endTime ? endTime - startTime : 0);
   return (
     <span className={classes.durationGroup}>
-      <span className={`fr-icon--sm fr-icon-time-line ${iconClass}`} aria-hidden="true" />
+      <span
+        className={`fr-icon--sm fr-icon-time-line ${iconClass}`}
+        aria-hidden="true"
+      />
       <span className={textClass}>
-        {endTime
-          ? formatTimerWithMinSuffix(durationValue)
-          : <><span className={classes.ongoingLabel}>En cours</span><span className={classes.horaires}>{` depuis ${datetimeFormatter(startTime)}`}</span></>}
+        {endTime ? (
+          formatTimerWithMinSuffix(durationValue)
+        ) : (
+          <>
+            <span className={classes.ongoingLabel}>En cours</span>
+            <span
+              className={classes.horaires}
+            >{` depuis ${datetimeFormatter(startTime)}`}</span>
+          </>
+        )}
       </span>
     </span>
   );
@@ -254,12 +281,20 @@ function ActivityItem({
   );
 
   return (
-    <div className={isDismissed ? classes.activityCardDismissed : classes.activityCard}>
+    <div
+      className={
+        isDismissed ? classes.activityCardDismissed : classes.activityCard
+      }
+    >
       <div className={classes.activityRow}>
         <div className={isDismissed ? classes.dismissedAvatar : classes.avatar}>
-          {ACTIVITIES[activity.type].renderIcon({ className: classes.avatarIcon })}
+          {ACTIVITIES[activity.type].renderIcon({
+            className: classes.avatarIcon
+          })}
         </div>
-        <div className={`${classes.activityInfo} ${isDismissed ? classes.dismissedText : ""} ${isLongBreak ? classes.longBreak : ""}`}>
+        <div
+          className={`${classes.activityInfo} ${isDismissed ? classes.dismissedText : ""} ${isLongBreak ? classes.longBreak : ""}`}
+        >
           <span className={isLongBreak ? "" : classes.activityName}>
             {isLongBreak
               ? "Repos journalier"
@@ -267,7 +302,9 @@ function ActivityItem({
                   activity.isMissionDeleted ? " (activité supprimée)" : ""
                 }`}
           </span>
-          <span className={`${classes.infoRow} ${activity.operation?.type === ACTIVITIES_OPERATIONS.update ? classes.strikethrough : ""}`}>
+          <span
+            className={`${classes.infoRow} ${activity.operation?.type === ACTIVITIES_OPERATIONS.update ? classes.strikethrough : ""}`}
+          >
             <DurationDisplay
               endTime={activity.displayedEndTime}
               startTime={activity.displayedStartTime}
@@ -299,52 +336,54 @@ function ActivityItem({
         </div>
         {editActivityEvent && (
           <div className={classes.editButtonWrapper}>
-          <Button
-            size="small"
-            priority="tertiary no outline"
-            onClick={() =>
-              modals.open("activityRevision", {
-                event: activity,
-                otherActivities: isBreak
-                  ? allMissionActivities
-                  : allMissionActivities.filter(
-                      a => a.startTime !== activity.startTime
-                    ),
-                handleRevisionAction: (
-                  activity,
-                  actionType,
-                  newUserStartTime,
-                  newUserEndTime,
-                  userComment,
-                  forAllTeam
-                ) =>
-                  editActivityEvent(
+            <Button
+              size="small"
+              priority="tertiary no outline"
+              onClick={() =>
+                modals.open("activityRevision", {
+                  event: activity,
+                  otherActivities: isBreak
+                    ? allMissionActivities
+                    : allMissionActivities.filter(
+                        a => a.startTime !== activity.startTime
+                      ),
+                  handleRevisionAction: (
                     activity,
                     actionType,
                     newUserStartTime,
                     newUserEndTime,
                     userComment,
                     forAllTeam
-                  ),
-                createActivity,
-                previousMissionEnd,
-                cancellable: true,
-                teamChanges,
-                allowTeamMode,
-                nullableEndTime: nullableEndTimeInEditActivity,
-                allowSupportActivity
-              })
-            }
-          >
-            Modifier
-          </Button>
+                  ) =>
+                    editActivityEvent(
+                      activity,
+                      actionType,
+                      newUserStartTime,
+                      newUserEndTime,
+                      userComment,
+                      forAllTeam
+                    ),
+                  createActivity,
+                  previousMissionEnd,
+                  cancellable: true,
+                  teamChanges,
+                  allowTeamMode,
+                  nullableEndTime: nullableEndTimeInEditActivity,
+                  allowSupportActivity
+                })
+              }
+            >
+              Modifier
+            </Button>
           </div>
         )}
       </div>
       {activityEvents.length > 0 && (
         <ActivityHistorySection
           activityEvents={activityEvents}
-          shouldDisplayInitialEmployeeVersion={shouldDisplayInitialEmployeeVersion}
+          shouldDisplayInitialEmployeeVersion={
+            shouldDisplayInitialEmployeeVersion
+          }
           validationTime={employeeValidationTime}
           activity={activity}
           onDispute={onDispute}
@@ -405,7 +444,7 @@ export function ActivityList({
 
   const eventsByActivityId = React.useMemo(() => {
     const map = new Map();
-    eventsHistory.forEach((e) => {
+    eventsHistory.forEach(e => {
       if (e.resourceType === "activity") {
         const list = map.get(e.resourceId) || [];
         list.push(e);
@@ -507,38 +546,42 @@ export function ActivityList({
               <Description>Pas d'activités sur cette journée</Description>
             )}
           {augmentedAndSortedActivities.map((activity, index) => {
-              const isBreak = activity.type === ACTIVITIES.break.name;
-              const breakBadgeType = isBreak
-                ? computeBreakBadgeType(
-                    augmentedAndSortedActivities[index - 1],
-                    augmentedAndSortedActivities[index + 1],
-                    eventsByActivityId
-                  )
-                : null;
-              return (
-                <ActivityItem
-                  activity={activity}
-                  editActivityEvent={editActivityEvent}
-                  createActivity={createActivity}
-                  allMissionActivities={allMissionActivities}
-                  previousMissionEnd={previousMissionEnd}
-                  teamChanges={teamChanges}
-                  allowTeamMode={allowTeamMode}
-                  allowSupportActivity={allowSupportActivity}
-                  allowOtherTask={allowOtherTask}
-                  nullableEndTimeInEditActivity={nullableEndTimeInEditActivity}
-                  key={activity.id ? "a" + activity.id : index}
-                  datetimeFormatter={datetimeFormatter}
-                  activityEvents={eventsByActivityId.get(activity.id) || []}
-                  shouldDisplayInitialEmployeeVersion={shouldDisplayInitialEmployeeVersion}
-                  employeeValidationTime={validationTimeByMission?.get(activity.missionId) || null}
-                  onDispute={onDispute}
-                  onCancelDispute={onCancelDispute}
-                  isWithinCancelDelay={isWithinCancelDelay}
-                  breakBadgeType={breakBadgeType}
-                />
-              );
-            })}
+            const isBreak = activity.type === ACTIVITIES.break.name;
+            const breakBadgeType = isBreak
+              ? computeBreakBadgeType(
+                  augmentedAndSortedActivities[index - 1],
+                  augmentedAndSortedActivities[index + 1],
+                  eventsByActivityId
+                )
+              : null;
+            return (
+              <ActivityItem
+                activity={activity}
+                editActivityEvent={editActivityEvent}
+                createActivity={createActivity}
+                allMissionActivities={allMissionActivities}
+                previousMissionEnd={previousMissionEnd}
+                teamChanges={teamChanges}
+                allowTeamMode={allowTeamMode}
+                allowSupportActivity={allowSupportActivity}
+                allowOtherTask={allowOtherTask}
+                nullableEndTimeInEditActivity={nullableEndTimeInEditActivity}
+                key={activity.id ? "a" + activity.id : index}
+                datetimeFormatter={datetimeFormatter}
+                activityEvents={eventsByActivityId.get(activity.id) || []}
+                shouldDisplayInitialEmployeeVersion={
+                  shouldDisplayInitialEmployeeVersion
+                }
+                employeeValidationTime={
+                  validationTimeByMission?.get(activity.missionId) || null
+                }
+                onDispute={onDispute}
+                onCancelDispute={onCancelDispute}
+                isWithinCancelDelay={isWithinCancelDelay}
+                breakBadgeType={breakBadgeType}
+              />
+            );
+          })}
         </div>
       )}
       {view === "chart" && canDisplayChart && (

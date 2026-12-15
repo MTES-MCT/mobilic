@@ -45,7 +45,7 @@ export function TotpSetup() {
     setLoading(false);
   };
 
-  const handleVerify = async (e) => {
+  const handleVerify = async e => {
     e.preventDefault();
     setLoading(true);
     await alerts.withApiErrorHandling(async () => {
@@ -84,8 +84,8 @@ export function TotpSetup() {
     return (
       <Section title="Double authentification (2FA)" component="h2">
         <Typography variant="body1" sx={{ mb: 2 }}>
-          Scannez ce QR code avec votre application d'authentification
-          (Google Authenticator, Authy, Bitwarden…), puis saisissez le code à 6 chiffres
+          Scannez ce QR code avec votre application d'authentification (Google
+          Authenticator, Authy, Bitwarden…), puis saisissez le code à 6 chiffres
           pour activer la 2FA.
         </Typography>
         <Box sx={{ display: "flex", justifyContent: "center", my: 3 }}>
@@ -125,8 +125,8 @@ export function TotpSetup() {
   return (
     <Section title="Double authentification (2FA)" component="h2">
       <Typography variant="body1" sx={{ mb: 2 }}>
-        Renforcez la sécurité de votre compte administrateur en activant
-        la double authentification (TOTP).
+        Renforcez la sécurité de votre compte administrateur en activant la
+        double authentification (TOTP).
       </Typography>
       <LoadingButton loading={loading} onClick={handleSetup}>
         Configurer la 2FA

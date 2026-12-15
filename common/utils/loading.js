@@ -11,10 +11,8 @@ export function LoadingScreenContextProvider({ children }) {
     new NonConcurrentExecutionQueue()
   )[0];
 
-  const [
-    syncingWithBackendCounter,
-    setSyncingWithBackendCounter
-  ] = React.useState(0); // We use a counter instead of a boolean because multiple syncs can run simultaneously
+  const [syncingWithBackendCounter, setSyncingWithBackendCounter] =
+    React.useState(0); // We use a counter instead of a boolean because multiple syncs can run simultaneously
 
   const withLoadingScreen = async (sync, options = {}, nonBlocking = false) => {
     setSyncingWithBackendCounter(currentCounter => currentCounter + 1);

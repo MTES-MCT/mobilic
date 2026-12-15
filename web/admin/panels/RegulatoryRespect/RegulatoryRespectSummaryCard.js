@@ -13,7 +13,7 @@ import {
 } from "common/utils/time";
 import { MOBILIC_BLUE } from "common/utils/theme";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   card: {
     borderBottom: `4px solid ${MOBILIC_BLUE}`
   },

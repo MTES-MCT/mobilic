@@ -40,12 +40,7 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-export function ControllerHomeCard({
-  text,
-  icon,
-  link,
-  onClick
-}) {
+export function ControllerHomeCard({ text, icon, link, onClick }) {
   const classes = useStyles();
 
   let buttonActionProps = { onClick };

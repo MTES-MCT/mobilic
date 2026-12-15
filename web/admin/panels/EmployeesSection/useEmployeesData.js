@@ -49,7 +49,7 @@ const STATUS_BADGE = {
 const TEMPORARY_END_NOTICE_THRESHOLD_DAYS = 7;
 const TEMPORARY_DETACHED_VISIBLE_DAYS = 365;
 
-const isLessThanTwelveHoursAgo = (ts) => {
+const isLessThanTwelveHoursAgo = ts => {
   const nbSecondsElapsed = now() - ts;
   return nbSecondsElapsed <= DAY / 2;
 };
@@ -64,7 +64,8 @@ export function useEmployeesData(company) {
   const [hasClosedInviteModal, setHasClosedInviteModal] = React.useState(false);
 
   const companyId = React.useMemo(() => company?.id || null, [company]);
-  const allowTemporaryEmployees = !!adminStore.settings?.allowTemporaryEmployees;
+  const allowTemporaryEmployees =
+    !!adminStore.settings?.allowTemporaryEmployees;
 
   useEnsureEmployments();
   useEnsureTeams();
@@ -80,7 +81,7 @@ export function useEmployeesData(company) {
     if (adminStore?.teams?.length > 0) {
       setTeams([
         { name: NO_TEAMS_LABEL, id: NO_TEAM_ID, rankName: "zzz" },
-        ...adminStore.teams.map((team) => ({ ...team, rankName: team.name }))
+        ...adminStore.teams.map(team => ({ ...team, rankName: team.name }))
       ]);
     } else {
       setTeams([]);
@@ -91,7 +92,7 @@ export function useEmployeesData(company) {
     if (!teams) {
       return [];
     }
-    return teams.filter((team) => team.selected).map((team) => team.id);
+    return teams.filter(team => team.selected).map(team => team.id);
   }, [teams]);
 
   const setForceUpdate = React.useState({
@@ -107,12 +108,16 @@ export function useEmployeesData(company) {
     setTimeout(validEmploymentsTableRef?.current?.updateScrollPosition, 0);
 
   const handleTogglePendingTable = () => {
-    setOpenPendingTable((value) => !value);
+    setOpenPendingTable(value => !value);
     setTimeout(validEmploymentsTableRef?.current?.updateScrollPosition, 0);
   };
 
   const inviteEmployee = async ({
-    idOrEmail, hasAdminRights, teamId, isTemporary, endDate
+    idOrEmail,
+    hasAdminRights,
+    teamId,
+    isTemporary,
+    endDate
   }) => {
     const payload = {
       hasAdminRights: isTemporary ? false : !!hasAdminRights,
@@ -168,7 +173,7 @@ export function useEmployeesData(company) {
     }
   }
 
-  const cancelEmployment = async (employment) => {
+  const cancelEmployment = async employment => {
     try {
       await api.graphQlMutate(CANCEL_EMPLOYMENT_MUTATION, {
         employmentId: employment.id
@@ -193,7 +198,7 @@ export function useEmployeesData(company) {
   });
 
   const companyEmployments = React.useMemo(
-    () => adminStore.employments.filter((e) => e.companyId === companyId),
+    () => adminStore.employments.filter(e => e.companyId === companyId),
     [adminStore.employments, companyId]
   );
 
@@ -202,8 +207,8 @@ export function useEmployeesData(company) {
   const pendingEmployments = React.useMemo(
     () =>
       companyEmployments
-        .filter((e) => !e.isAcknowledged)
-        .map((e) => ({
+        .filter(e => !e.isAcknowledged)
+        .map(e => ({
           pending: true,
           idOrEmail: e.email || e.user?.id,
           hasAdminRights: e.hasAdminRights,
@@ -266,14 +271,14 @@ export function useEmployeesData(company) {
   );
 
   const remindableEmployments = React.useMemo(
-    () => pendingEmployments.filter((e) => !e.isExpired),
+    () => pendingEmployments.filter(e => !e.isExpired),
     [pendingEmployments]
   );
 
   const disableRemindAllPendingInvitations = React.useMemo(
     () =>
       remindableEmployments.every(
-        (e) =>
+        e =>
           e.latestInviteEmailTime &&
           isLessThanTwelveHoursAgo(e.latestInviteEmailTime)
       ),
@@ -282,8 +287,8 @@ export function useEmployeesData(company) {
 
   const hasMadeInvitations = React.useMemo(
     () =>
-      companyEmployments.filter((e) => e.user?.id !== adminStore.userId)
-        .length > 0,
+      companyEmployments.filter(e => e.user?.id !== adminStore.userId).length >
+      0,
     [adminStore.userId, companyEmployments]
   );
 
@@ -295,15 +300,15 @@ export function useEmployeesData(company) {
   const validEmployments = React.useMemo(
     () =>
       companyEmployments
-        .filter((e) => {
+        .filter(e => {
           return (
             selectedTeamIds.length === 0 ||
             selectedTeamIds.includes(e.teamId) ||
             (selectedTeamIds.includes(NO_TEAM_ID) && !e.teamId)
           );
         })
-        .filter((e) => e.isAcknowledged)
-        .map((e) => {
+        .filter(e => e.isAcknowledged)
+        .map(e => {
           const isDetached = e.endDate ? e.endDate <= today : false;
           const isInactive = !isDetached && e.isInactive;
           const statusBadge = isDetached
@@ -339,17 +344,17 @@ export function useEmployeesData(company) {
   );
 
   const areThereEmploymentsWithoutBusinessType = React.useMemo(
-    () => validEmployments.filter((e) => !e.business).length > 0,
+    () => validEmployments.filter(e => !e.business).length > 0,
     [validEmployments]
   );
 
   const activeValidEmployments = React.useMemo(
-    () => validEmployments.filter((e) => e.active),
+    () => validEmployments.filter(e => e.active),
     [validEmployments]
   );
 
   const inactiveEmployees = React.useMemo(
-    () => activeValidEmployments.filter((e) => e.isInactive),
+    () => activeValidEmployments.filter(e => e.isInactive),
     [activeValidEmployments]
   );
 
@@ -379,9 +384,9 @@ export function useEmployeesData(company) {
     }
   }, [shouldShowInactiveBanner, inactiveEmployees.length]);
 
-  const handleBatchTerminateSuccess = async (terminatedEmployments) => {
+  const handleBatchTerminateSuccess = async terminatedEmployments => {
     for (const { employmentId, endDate } of terminatedEmployments) {
-      const employment = companyEmployments.find((e) => e.id === employmentId);
+      const employment = companyEmployments.find(e => e.id === employmentId);
       if (employment) {
         await adminStore.dispatch({
           type: ADMIN_ACTIONS.update,
@@ -436,7 +441,8 @@ export function useEmployeesData(company) {
     cutoffDate.setDate(cutoffDate.getDate() - TEMPORARY_DETACHED_VISIBLE_DAYS);
     const cutoffStr = isoFormatLocalDate(cutoffDate);
     return validEmployments.filter(
-      (e) => e.isTemporary && !(e.isDetached && e.endDate && e.endDate < cutoffStr)
+      e =>
+        e.isTemporary && !(e.isDetached && e.endDate && e.endDate < cutoffStr)
     );
   }, [validEmployments]);
 
@@ -447,19 +453,19 @@ export function useEmployeesData(company) {
     );
     const thresholdStr = isoFormatLocalDate(thresholdDate);
     return temporaryEmployments
-      .filter((e) => !e.isDetached && e.endDate && e.endDate <= thresholdStr)
+      .filter(e => !e.isDetached && e.endDate && e.endDate <= thresholdStr)
       .sort((a, b) => (a.endDate < b.endDate ? -1 : 1));
   }, [temporaryEmployments]);
 
   const longTermEmployments = React.useMemo(
-    () => validEmployments.filter((e) => !e.isTemporary),
+    () => validEmployments.filter(e => !e.isTemporary),
     [validEmployments]
   );
 
-  const handleUpdateEndDate = (entry) => {
+  const handleUpdateEndDate = entry => {
     modals.open("updateTemporaryEndDate", {
       employee: entry,
-      onSuccess: (updatedEmployment) => {
+      onSuccess: updatedEmployment => {
         adminStore.dispatch({
           type: ADMIN_ACTIONS.update,
           payload: {
@@ -514,7 +520,7 @@ export function useEmployeesData(company) {
       adminStore.dispatch({
         type: ADMIN_ACTIONS.create,
         payload: {
-          items: employments.map((e) => ({ ...e, companyId })),
+          items: employments.map(e => ({ ...e, companyId })),
           entity: "employments"
         }
       });
@@ -552,7 +558,8 @@ export function useEmployeesData(company) {
     });
   };
 
-  const [singleInviteModalOpen, setSingleInviteModalOpen] = React.useState(false);
+  const [singleInviteModalOpen, setSingleInviteModalOpen] =
+    React.useState(false);
 
   const handleSingleInvite = () => {
     trackEvent(INVITE_NEW_EMPLOYEE_CLICK);

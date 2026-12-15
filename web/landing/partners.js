@@ -73,7 +73,7 @@ const interfacedSrcs = require.context(
   /\.(png|jpe?g|svg)$/
 );
 
-const reducedInterfacedLogos = ['perff'];
+const reducedInterfacedLogos = ["perff"];
 
 const useStyles = makeStyles(theme => ({
   whiteSection: {
@@ -128,7 +128,7 @@ export function Partners() {
   const [showAllPartners, setShowAllPartners] = React.useState(false);
 
   const shuffledPartners = useMemo(() => {
-    return shuffle(partnersSrcs.keys().filter(src => src.startsWith('./')));
+    return shuffle(partnersSrcs.keys().filter(src => src.startsWith("./")));
   }, []);
 
   React.useEffect(() => {
@@ -244,8 +244,9 @@ export function Partners() {
                   alignItems="center"
                   spacing={{ xs: 2, sm: 4 }}
                 >
-                  {interfacedSrcs.keys()
-                    .filter(src => src.startsWith('./'))
+                  {interfacedSrcs
+                    .keys()
+                    .filter(src => src.startsWith("./"))
                     .map(src => {
                       const imgModule = interfacedSrcs(src);
                       // Si c'est un module ES (pour les SVG), utiliser .default
@@ -255,7 +256,13 @@ export function Partners() {
                           <img
                             alt={src}
                             src={imgSrc}
-                            className={reducedInterfacedLogos.some(logo => src.includes(logo)) ? classes.interfacedImageSmall : classes.interfacedImage}
+                            className={
+                              reducedInterfacedLogos.some(logo =>
+                                src.includes(logo)
+                              )
+                                ? classes.interfacedImageSmall
+                                : classes.interfacedImage
+                            }
                           />
                         </Grid>
                       );
@@ -283,8 +290,9 @@ export function Partners() {
                   alignItems="center"
                   spacing={{ xs: 2, sm: 4 }}
                 >
-                  {sponsorsSrcs.keys()
-                    .filter(src => src.startsWith('./'))
+                  {sponsorsSrcs
+                    .keys()
+                    .filter(src => src.startsWith("./"))
                     .map(src => {
                       const imgModule = sponsorsSrcs(src);
                       const imgSrc = imgModule.default || imgModule;

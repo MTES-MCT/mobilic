@@ -33,8 +33,8 @@ const useStyles = makeStyles(theme => ({
     color: props.disabled
       ? theme.palette.grey[500]
       : props.colored
-      ? theme.palette.primary.contrastText
-      : props.color,
+        ? theme.palette.primary.contrastText
+        : props.color,
     cursor: props.disabled ? "inherit" : "pointer"
   }),
   cardContent: {
@@ -213,7 +213,9 @@ export function ActivitySwitch({
                 <ActivitySwitchCard
                   label={
                     activity.name === ACTIVITIES.drive.name
-                      ? (company.settings.allowOtherTask ? "Conduite" : "Travail")
+                      ? company.settings.allowOtherTask
+                        ? "Conduite"
+                        : "Travail"
                       : activity.label
                   }
                   subLabel={

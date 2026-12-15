@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import {
   frenchFormatDateStringOrTimeStamp,
   getStartOfDay,
-  unixTimestampToDate,
+  unixTimestampToDate
 } from "common/utils/time";
 import { useApi } from "common/utils/api";
 import { useAdminStore } from "../../store/store";
@@ -49,7 +49,13 @@ import { PastMissionNotice } from "./PastMissionNotice";
 import { MISSION_QUERY } from "common/utils/apiQueries/missions";
 import { MissionDrawerHeader } from "../../drawers/DrawerHeader";
 import { MissionDetailsObservations } from "./MissionDetailsObservations";
-import { RunningTag, ToValidateTag, WaitingTag, ValidatedTag, DeletedTag } from "../../drawers/Tags";
+import {
+  RunningTag,
+  ToValidateTag,
+  WaitingTag,
+  ValidatedTag,
+  DeletedTag
+} from "../../drawers/Tags";
 import { computeMissionStatus } from "../../utils/missionsStatus";
 
 export function MissionDetails({
@@ -103,7 +109,7 @@ export function MissionDetails({
 
   async function loadMission() {
     const alreadyFetchedMission = missionsSelector(adminStore)?.find(
-      (m) => m.id === missionId
+      m => m.id === missionId
     );
     if (alreadyFetchedMission) {
       setMission(alreadyFetchedMission);
@@ -159,7 +165,7 @@ export function MissionDetails({
   const onValidate = async () => {
     setLoading(true);
     const usersToValidate = entriesToValidateByAdmin.map(
-      (workerEntryToValidate) => workerEntryToValidate.user.id
+      workerEntryToValidate => workerEntryToValidate.user.id
     );
     await missionActions.validateMission(
       usersToValidate,
@@ -177,13 +183,13 @@ export function MissionDetails({
   }, [missionId]);
 
   React.useEffect(() => {
-    const [deleted, notDeleted] = partition(workerEntries, (workerEntry) =>
+    const [deleted, notDeleted] = partition(workerEntries, workerEntry =>
       entryDeleted(workerEntry)
     );
     setEntriesDeleted(deleted);
     const [toBeValidatedByAdmin, notToBeValidatedByAdmin] = partition(
       notDeleted,
-      (workerEntry) =>
+      workerEntry =>
         entryToBeValidatedByAdmin(
           workerEntry,
           adminStore.userId,
@@ -194,7 +200,7 @@ export function MissionDetails({
     setEntriesToValidateByAdmin(toBeValidatedByAdmin);
     const [validatedByAdmin, toValidateByWorker] = partition(
       notToBeValidatedByAdmin,
-      (workerEntry) => workerEntry.adminValidation
+      workerEntry => workerEntry.adminValidation
     );
     setEntriesValidatedByAdmin(validatedByAdmin);
     setEntriesToValidateByWorker(toValidateByWorker);
@@ -208,8 +214,8 @@ export function MissionDetails({
     if (mission) {
       const entries = missionToValidationEntries(mission);
       entries.sort((e1, e2) => e1.user.id - e2.user.id);
-      const userIdsInMission = entries.map((e) => e.user.id);
-      usersToAdd.forEach((user) => {
+      const userIdsInMission = entries.map(e => e.user.id);
+      usersToAdd.forEach(user => {
         if (!userIdsInMission.includes(user.id)) {
           entries.unshift({
             user,
@@ -244,7 +250,7 @@ export function MissionDetails({
   if (loading) {
     return <CircularProgress color="primary" />;
   }
-  
+
   if (missionLoadError)
     return <Typography color="error">{missionLoadError}</Typography>;
 
@@ -275,7 +281,7 @@ export function MissionDetails({
         onClose={handleClose}
         onEditMissionName={
           globalFieldsEditable && editableMissionName
-            ? (newName) => missionActions.changeName(newName)
+            ? newName => missionActions.changeName(newName)
             : null
         }
         missionStatusLabel={missionStatusLabel}
@@ -290,7 +296,7 @@ export function MissionDetails({
               <>
                 Cette mission a été supprimée le{" "}
                 {frenchFormatDateStringOrTimeStamp(
-                  unixTimestampToDate(mission?.deletedAt),
+                  unixTimestampToDate(mission?.deletedAt)
                 )}{" "}
                 par {mission?.deletedBy}.
               </>
@@ -336,9 +342,7 @@ export function MissionDetails({
           mission.endLocation.kilometerReading &&
           mission.endLocation.kilometerReading >=
             mission.startLocation.kilometerReading && (
-            <Typography
-              className={classes.kilometers}
-            >
+            <Typography className={classes.kilometers}>
               Distance parcourue :{" "}
               <span className={classes.kilometersValue}>
                 {mission.endLocation.kilometerReading -
@@ -357,14 +361,14 @@ export function MissionDetails({
                   trackEvent(ADD_EMPLOYEE_IN_MISSION_PANEL);
                   modals.open("selectEmployee", {
                     users: adminStore.users.filter(
-                      (u) =>
+                      u =>
                         u.companyId === mission.companyId &&
                         !userIdsWithEntries.includes(u.id) &&
-                        !usersToAdd.map((u2) => u2.id).includes(u.id)
+                        !usersToAdd.map(u2 => u2.id).includes(u.id)
                     ),
-                    handleSelect: (user) =>
-                      setUsersToAdd((users) => [
-                        ...users.filter((u) => u.id !== user.id),
+                    handleSelect: user =>
+                      setUsersToAdd(users => [
+                        ...users.filter(u => u.id !== user.id),
                         user
                       ])
                   });
@@ -373,8 +377,12 @@ export function MissionDetails({
           }
         />
         <List className={classes.employeeList}>
-          {entriesToValidateByAdmin.map((e) => (
-            <ListItem key={`admin-${e.user.id}`} disableGutters className={classes.employeeListItem}>
+          {entriesToValidateByAdmin.map(e => (
+            <ListItem
+              key={`admin-${e.user.id}`}
+              disableGutters
+              className={classes.employeeListItem}
+            >
               <MissionEmployeeCard
                 className={classes.employeeCard}
                 mission={mission}
@@ -382,9 +390,15 @@ export function MissionDetails({
                 showUserName={hasMultipleWorkers}
                 showExpenditures={showExpenditures}
                 headingComponent="h3"
-                statusTag={hasMultipleWorkers ? (
-                  e.hasEndedMission ? <ToValidateTag /> : <RunningTag />
-                ) : null}
+                statusTag={
+                  hasMultipleWorkers ? (
+                    e.hasEndedMission ? (
+                      <ToValidateTag />
+                    ) : (
+                      <RunningTag />
+                    )
+                  ) : null
+                }
                 onCreateActivity={
                   entryToBeValidatedByAdmin(
                     e,
@@ -395,7 +409,7 @@ export function MissionDetails({
                     ? () =>
                         modals.open("activityRevision", {
                           otherActivities: mission.activities,
-                          handleSeveralActions: (actions) =>
+                          handleSeveralActions: actions =>
                             missionActions.severalActionsActivity({
                               actions,
                               user: e.user
@@ -408,7 +422,7 @@ export function MissionDetails({
                           nullableEndTime: false,
                           defaultTime: mission.startTime || day,
                           forcedUser: e.user,
-                          displayWarningMessage: false,
+                          displayWarningMessage: false
                         })
                     : null
                 }
@@ -419,16 +433,16 @@ export function MissionDetails({
                     adminMayOverrideValidation,
                     overrideValidationJustification
                   ) || !e.activities
-                    ? async (entry) =>
+                    ? async entry =>
                         modals.open("activityRevision", {
                           event: entry,
                           otherActivities:
                             entry.type === ACTIVITIES.break.name
                               ? mission.activities
                               : mission.activities.filter(
-                                  (a) => a.startTime !== entry.startTime
+                                  a => a.startTime !== entry.startTime
                                 ),
-                          handleSeveralActions: (actions) =>
+                          handleSeveralActions: actions =>
                             missionActions.severalActionsActivity({
                               actions,
                               user: e.user
@@ -447,7 +461,7 @@ export function MissionDetails({
                             });
                             await refreshData();
                             handleClose();
-                          },
+                          }
                         })
                     : null
                 }
@@ -470,9 +484,7 @@ export function MissionDetails({
                     : null
                 }
                 removeUser={() =>
-                  setUsersToAdd((users) =>
-                    users.filter((u) => u.id !== e.user.id)
-                  )
+                  setUsersToAdd(users => users.filter(u => u.id !== e.user.id))
                 }
                 alwaysOpen
                 simplified
@@ -491,7 +503,7 @@ export function MissionDetails({
               <LoadingButton
                 size="large"
                 className={classes.validationButton}
-                onClick={async (e) => {
+                onClick={async e => {
                   e.stopPropagation();
                   trackEvent(VALIDATE_MISSION_IN_MISSION_PANEL);
                   onValidate();
@@ -509,25 +521,39 @@ export function MissionDetails({
               les aura validées."
             />
           )}
-          {entriesToValidateByWorker.map((e) => (
-            <ListItem key={`worker-${e.user.id}`} disableGutters className={classes.employeeListItem}>
+          {entriesToValidateByWorker.map(e => (
+            <ListItem
+              key={`worker-${e.user.id}`}
+              disableGutters
+              className={classes.employeeListItem}
+            >
               <MissionEmployeeCard
                 className={classes.employeeCard}
                 mission={mission}
                 user={e.user}
                 showUserName={hasMultipleWorkers}
                 showExpenditures={showExpenditures}
-                statusTag={hasMultipleWorkers ? (
-                  e.hasEndedMission ? <WaitingTag /> : <RunningTag />
-                ) : null}
+                statusTag={
+                  hasMultipleWorkers ? (
+                    e.hasEndedMission ? (
+                      <WaitingTag />
+                    ) : (
+                      <RunningTag />
+                    )
+                  ) : null
+                }
                 alwaysOpen
                 simplified
                 day={day}
               />
             </ListItem>
           ))}
-          {entriesValidatedByAdmin.map((e) => (
-            <ListItem key={`validated-${e.user.id}`} disableGutters className={classes.employeeListItem}>
+          {entriesValidatedByAdmin.map(e => (
+            <ListItem
+              key={`validated-${e.user.id}`}
+              disableGutters
+              className={classes.employeeListItem}
+            >
               <MissionEmployeeCard
                 className={classes.employeeCard}
                 mission={mission}
@@ -543,8 +569,12 @@ export function MissionDetails({
               />
             </ListItem>
           ))}
-          {entriesDeleted.map((e) => (
-            <ListItem key={`deleted-${e.user.id}`} disableGutters className={classes.employeeListItem}>
+          {entriesDeleted.map(e => (
+            <ListItem
+              key={`deleted-${e.user.id}`}
+              disableGutters
+              className={classes.employeeListItem}
+            >
               <MissionEmployeeCard
                 className={classes.employeeCard}
                 mission={mission}

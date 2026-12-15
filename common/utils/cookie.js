@@ -9,7 +9,12 @@ export function clearCookie(name, isRootPath = false) {
   setCookie(name, "", -1, isRootPath);
 }
 
-export function setCookie(name, value, expirationDays = null, isRootPath = false) {
+export function setCookie(
+  name,
+  value,
+  expirationDays = null,
+  isRootPath = false
+) {
   let cookie = `${name}=${value};secure`;
   if (expirationDays) {
     const maxAge = expirationDays * 24 * 60 * 60;

@@ -8,14 +8,14 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { useTypographyStyles } from "../common/typography/TypographyStyles";
 import { LinkButton } from "../common/LinkButton";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: "flex",
     flexDirection: "column",
     justifyContent: "flex-start",
     alignItems: "flex-start",
     gap: theme.spacing(2),
-    width: "100%",
+    width: "100%"
   },
   mainRow: {
     display: "flex",
@@ -23,35 +23,35 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "space-between",
     alignItems: "flex-start",
     gap: theme.spacing(2),
-    width: "100%",
+    width: "100%"
   },
   companyNameWrapper: {
     display: "flex",
     flexDirection: "row",
     alignItems: "flex-start",
     flexWrap: "wrap",
-    gap: theme.spacing(2),
+    gap: theme.spacing(2)
   },
   detailsRow: {
     display: "flex",
     flexDirection: "row",
-    flexWrap: 'wrap',
-    gap: theme.spacing(3),
+    flexWrap: "wrap",
+    gap: theme.spacing(3)
   },
   companyName: {
     ...theme.typography.h3,
-    margin: 0,
+    margin: 0
   },
   fieldRow: {
     display: "flex",
     flexDirection: "row",
     alignItems: "flex-end",
     gap: theme.spacing(1),
-    ...theme.typography.body1,
+    ...theme.typography.body1
   },
   fieldText: {
-    fontSize: `${theme.spacing(2)}`,
-  },
+    fontSize: `${theme.spacing(2)}`
+  }
 }));
 
 export default function CompanyDetails({ company }) {
@@ -62,7 +62,7 @@ export default function CompanyDetails({ company }) {
 
   const printActivity = React.useMemo(
     () => formatActivity(adminStore.business),
-    [adminStore.business],
+    [adminStore.business]
   );
 
   return (
@@ -77,7 +77,7 @@ export default function CompanyDetails({ company }) {
             onClick={() =>
               modals.open("updateCompanyDetailsModal", {
                 company,
-                adminStore,
+                adminStore
               })
             }
           >

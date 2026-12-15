@@ -18,7 +18,7 @@ export const useCgu = () => {
     [store.userInfo().userAgreementStatus?.cguVersion]
   );
 
-  const updateCgu = async (accept) => {
+  const updateCgu = async accept => {
     const apiResponse = await api.graphQlMutate(
       accept ? ACCEPT_CGU_MUTATION : REJECT_CGU_MUTATION,
       { userId, cguVersion },

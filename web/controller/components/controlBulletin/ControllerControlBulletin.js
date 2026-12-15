@@ -18,7 +18,7 @@ import { syncControllerUser } from "../../utils/loadControllerUserData";
 import {
   checkRequiredFieldStep1,
   checkRequiredFieldStep2,
-  CONTROL_BULLETIN_VEHICLE_WEIGHT,
+  CONTROL_BULLETIN_VEHICLE_WEIGHT
 } from "../../utils/controlBulletin";
 import { ButtonsGroup } from "@codegouvfr/react-dsfr/ButtonsGroup";
 import { useInfractions } from "../../utils/contextInfractions";
@@ -68,7 +68,7 @@ export function ControllerControlBulletin({
   const { setIsReportingInfractions } = useInfractions();
   const { controlData } = useControl();
 
-  const onUpdateGrecoId = (newGrecoId) => {
+  const onUpdateGrecoId = newGrecoId => {
     setGrecoId(newGrecoId);
     setFieldUpdated(true);
   };
@@ -101,13 +101,17 @@ export function ControllerControlBulletin({
     }
   };
 
-  const handleEditControlBulletin = (e) => {
+  const handleEditControlBulletin = e => {
     const { name, value } = e.target;
-    setControlBulletinTmp((prevState) => ({
+    setControlBulletinTmp(prevState => ({
       ...prevState,
       [name]: value,
-      ...( name === "vehicleWeight" && value !== CONTROL_BULLETIN_VEHICLE_WEIGHT.REAL ? {
-         realVehicleWeight: null } : {})
+      ...(name === "vehicleWeight" &&
+      value !== CONTROL_BULLETIN_VEHICLE_WEIGHT.REAL
+        ? {
+            realVehicleWeight: null
+          }
+        : {})
     }));
 
     setFieldUpdated(true);
@@ -117,7 +121,7 @@ export function ControllerControlBulletin({
     setFieldUpdated(true);
   };
 
-  const onSaveButton = async (newControlBulletin) => {
+  const onSaveButton = async newControlBulletin => {
     if (
       STEPS[step].checkRequiredField &&
       !STEPS[step].checkRequiredField(newControlBulletin)
@@ -155,13 +159,13 @@ export function ControllerControlBulletin({
     }
   };
 
-  const handleButtonClick = async (buttonType) => {
+  const handleButtonClick = async buttonType => {
     switch (buttonType) {
       case "save":
         onSaveButton(controlBulletinTmp);
         break;
       case "cancel":
-        await onClose().then((closed) => {
+        await onClose().then(closed => {
           if (closed) {
             setControlBulletinTmp(controlBulletin);
             setStep(1);
@@ -222,7 +226,10 @@ export function ControllerControlBulletin({
             observation: newControlBulletin.observation,
             isVehicleImmobilized: newControlBulletin.isVehicleImmobilized,
             vehicleWeight: newControlBulletin.vehicleWeight,
-            realVehicleWeight: newControlBulletin.realVehicleWeight != null ? parseFloat(newControlBulletin.realVehicleWeight) : null,
+            realVehicleWeight:
+              newControlBulletin.realVehicleWeight != null
+                ? parseFloat(newControlBulletin.realVehicleWeight)
+                : null
           },
           { context: { nonPublicApi: true } }
         );

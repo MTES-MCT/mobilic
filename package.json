@@ -135,7 +135,8 @@
       "prettier --write"
     ],
     "*.{js,ts,tsx,mjs}": [
-      "./scripts/lint-fix.sh"
+      "./scripts/lint-fix.sh",
+      "prettier --write"
     ]
   },
   "devDependencies": {

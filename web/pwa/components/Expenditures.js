@@ -62,8 +62,9 @@ export function Expenditures({
             className={classes.singleExpenditure}
           >
             <Box
-              className={`${classes.expenditure} ${expCount > 0 &&
-                classes.selected}`}
+              className={`${classes.expenditure} ${
+                expCount > 0 && classes.selected
+              }`}
               onClick={() => {
                 setExpenditures({
                   ...expenditures,
@@ -85,14 +86,14 @@ export function Expenditures({
             <Collapse in={listPossibleSpendingDays.length > 1 && expCount > 0}>
               <List className={classes.daysList}>
                 {listPossibleSpendingDays.map(spendingDay => {
-                  const isDaySelected = !!expenditures[expenditure]?.includes(
-                    spendingDay
-                  );
+                  const isDaySelected =
+                    !!expenditures[expenditure]?.includes(spendingDay);
                   return (
                     <ListItem
                       disableGutters
-                      className={`${classes.expenditure} ${isDaySelected &&
-                        classes.selected}`}
+                      className={`${classes.expenditure} ${
+                        isDaySelected && classes.selected
+                      }`}
                       key={spendingDay}
                       onClick={() => {
                         setExpenditures({

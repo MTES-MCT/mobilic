@@ -12,7 +12,7 @@ import { MandatoryField } from "../../common/MandatoryField";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { SIREN_QUERY } from "common/utils/apiQueries/misc";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   button: {
     marginTop: theme.spacing(2)
   },
@@ -48,7 +48,7 @@ export function SelectSirenStep({
     setHasValidatedSiren(false);
   }
 
-  const handleSirenSubmit = async (e) => {
+  const handleSirenSubmit = async e => {
     e.preventDefault();
     resetApiResponse();
     setLoadingSirenInfo(true);
@@ -90,7 +90,7 @@ export function SelectSirenStep({
       >
         <SirenInputField
           siren={siren}
-          setSiren={(value) => {
+          setSiren={value => {
             resetApiResponse();
             setSiren(value);
           }}

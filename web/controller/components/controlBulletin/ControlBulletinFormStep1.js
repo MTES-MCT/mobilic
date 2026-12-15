@@ -8,9 +8,9 @@ import { MandatoryField } from "../../../common/MandatoryField";
 import { Input } from "../../../common/forms/Input";
 import { Select } from "../../../common/forms/Select";
 import { BirthDate } from "../../../common/forms/BirthDate";
-import { 
+import {
   MunicipalityAutocomplete,
-  LocationAutocomplete 
+  LocationAutocomplete
 } from "../../../common/LocationAutocomplete";
 
 export function ControlBulletinFormStep1({
@@ -39,16 +39,19 @@ export function ControlBulletinFormStep1({
         showErrors={showErrors}
         searchByCodeAndLabel={true}
         onChange={(_, newValue) => {
-          editControlBulletinField(JSON.stringify(newValue), "locationDepartment");
+          editControlBulletinField(
+            JSON.stringify(newValue),
+            "locationDepartment"
+          );
           editControlBulletinField("", "locationCommune");
           editControlBulletinField("", "locationLieu");
           setDepartmentCode(newValue?.code);
         }}
       />
-      
+
       <MunicipalityAutocomplete
         value={controlBulletin.locationCommune || ""}
-        onChange={(newValue) => {
+        onChange={newValue => {
           editControlBulletinField(newValue, "locationCommune");
           if (!newValue) {
             editControlBulletinField("", "locationLieu");
@@ -59,10 +62,10 @@ export function ControlBulletinFormStep1({
         required={true}
         showErrors={showErrors}
       />
-      
+
       <LocationAutocomplete
         value={controlBulletin.locationLieu || ""}
-        onChange={(newValue) => {
+        onChange={newValue => {
           editControlBulletinField(newValue, "locationLieu");
         }}
         departmentCode={departmentCode}
@@ -74,7 +77,7 @@ export function ControlBulletinFormStep1({
       <Input
         nativeInputProps={{
           value: controlBulletin.userLastName || "",
-          onChange: (e) => handleEditControlBulletin(e),
+          onChange: e => handleEditControlBulletin(e),
           name: "userLastName"
         }}
         label="Nom du salarié"
@@ -87,7 +90,7 @@ export function ControlBulletinFormStep1({
       <Input
         nativeInputProps={{
           value: controlBulletin.userFirstName || "",
-          onChange: (e) => handleEditControlBulletin(e),
+          onChange: e => handleEditControlBulletin(e),
           name: "userFirstName"
         }}
         label="Prénom du salarié"
@@ -100,14 +103,14 @@ export function ControlBulletinFormStep1({
       <BirthDate
         label="Date de naissance du salarié"
         userBirthDate={controlBulletin.userBirthDate}
-        setUserBirthDate={(newDateString) =>
+        setUserBirthDate={newDateString =>
           editControlBulletinField(newDateString, "userBirthDate")
         }
       />
       <Select
         label="Nationalité du salarié"
         nativeSelectProps={{
-          onChange: (e) => handleEditControlBulletin(e),
+          onChange: e => handleEditControlBulletin(e),
           value: controlBulletin.userNationality || "",
           name: "userNationality"
         }}
@@ -120,7 +123,7 @@ export function ControlBulletinFormStep1({
         <option value="" disabled>
           Sélectionnez une nationalité
         </option>
-        {COUNTRIES.map((option) => (
+        {COUNTRIES.map(option => (
           <option key={option.value} value={option.value}>
             {option.label}
           </option>

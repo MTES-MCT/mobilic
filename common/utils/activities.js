@@ -260,21 +260,15 @@ export function convertNewActivityIntoActivityOperations(
 ) {
   const activities = allActivities.filter(a => a.userId === userId);
 
-  const activitiesStartedBeforeEndingInBetween = getActivitiesStartedBeforeEndingInBetween(
-    activities,
-    startTime,
-    endTime
-  );
+  const activitiesStartedBeforeEndingInBetween =
+    getActivitiesStartedBeforeEndingInBetween(activities, startTime, endTime);
   const activitiesPurelyInBetween = getActivitiesStrictlyInBetween(
     activities,
     startTime,
     endTime
   );
-  const activitiesStartedInBetweenEndingAfter = getActivitiesStartedInBetweenEndingAfter(
-    activities,
-    startTime,
-    endTime
-  );
+  const activitiesStartedInBetweenEndingAfter =
+    getActivitiesStartedInBetweenEndingAfter(activities, startTime, endTime);
   const activitiesFullyOverlapping = getActivitiesStrictlyOverlapping(
     activities,
     startTime,

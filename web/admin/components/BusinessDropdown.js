@@ -6,7 +6,12 @@ import { BUSINESS_TYPES } from "common/utils/businessTypes";
 const toOptionValue = (transportType, businessType) =>
   `${transportType}__${businessType}`;
 
-export function BusinessDropdown({ employmentId, companyId, business, disabled = false }) {
+export function BusinessDropdown({
+  employmentId,
+  companyId,
+  business,
+  disabled = false
+}) {
   const { udpateEmployeeBusinessType } = useUpdateEmployeeBusinessType(
     employmentId,
     companyId

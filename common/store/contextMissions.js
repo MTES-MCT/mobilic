@@ -26,8 +26,8 @@ export function StoreMissionsContextProvider({ children }) {
     store.companies()
   );
 
-  const missions = unfilteredMissions.filter((m) => m.activities.length > 0);
-  const notDeletedMissions = missions.filter((m) => !m.deletedAt);
+  const missions = unfilteredMissions.filter(m => m.activities.length > 0);
+  const notDeletedMissions = missions.filter(m => !m.deletedAt);
 
   const currentMission =
     notDeletedMissions.length > 0

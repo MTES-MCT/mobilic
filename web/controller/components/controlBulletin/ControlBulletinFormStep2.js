@@ -3,9 +3,9 @@ import React from "react";
 import Stack from "@mui/material/Stack";
 import { Checkbox } from "@codegouvfr/react-dsfr/Checkbox";
 import { COUNTRIES } from "../../utils/country";
-import { 
+import {
   CONTROL_BULLETIN_TRANSPORT_TYPE,
-  CONTROL_BULLETIN_VEHICLE_WEIGHT,
+  CONTROL_BULLETIN_VEHICLE_WEIGHT
 } from "../../utils/controlBulletin";
 import { Input } from "../../../common/forms/Input";
 import { Select } from "../../../common/forms/Select";
@@ -174,45 +174,38 @@ export function ControlBulletinFormStep2({
           name: "vehicleWeight"
         }}
         state={
-          !controlBulletin.vehicleWeight && showErrors
-            ? "error"
-            : "default"
+          !controlBulletin.vehicleWeight && showErrors ? "error" : "default"
         }
       >
         <option value=""></option>
-        {
-          Object.values(CONTROL_BULLETIN_VEHICLE_WEIGHT).map(
-            (value) => (
-              <option key={value} value={value}>
-                {value}
-              </option>
-            )
-          )
-        }
+        {Object.values(CONTROL_BULLETIN_VEHICLE_WEIGHT).map(value => (
+          <option key={value} value={value}>
+            {value}
+          </option>
+        ))}
       </Select>
-      {
-        controlBulletin.vehicleWeight === CONTROL_BULLETIN_VEHICLE_WEIGHT.REAL && (
-          <Input
-            nativeInputProps={{
-              value: controlBulletin.realVehicleWeight || "",
-              name: "realVehicleWeight",
-              onChange: e => handleEditControlBulletin(e),
-              type: "number",
-              inputMode: "decimal",
-              step: "0.01",
-              min: "0",
-            }}
-            label="Poids réel constaté (en tonnes)"
-            state={
-              !controlBulletin.realVehicleWeight && showErrors
-                ? "error"
-                : "default"
-            }
-            stateRelatedMessage="Veuillez compléter ce champ."
-            required
-          />
-        )
-      }
+      {controlBulletin.vehicleWeight ===
+        CONTROL_BULLETIN_VEHICLE_WEIGHT.REAL && (
+        <Input
+          nativeInputProps={{
+            value: controlBulletin.realVehicleWeight || "",
+            name: "realVehicleWeight",
+            onChange: e => handleEditControlBulletin(e),
+            type: "number",
+            inputMode: "decimal",
+            step: "0.01",
+            min: "0"
+          }}
+          label="Poids réel constaté (en tonnes)"
+          state={
+            !controlBulletin.realVehicleWeight && showErrors
+              ? "error"
+              : "default"
+          }
+          stateRelatedMessage="Veuillez compléter ce champ."
+          required
+        />
+      )}
       <Checkbox
         legend=""
         options={[

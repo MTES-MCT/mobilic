@@ -17,9 +17,9 @@ export function removeParamsFromQueryString(qs, params) {
   const qsWithoutQuestionMark = qs.startsWith("?") ? qs.slice(1) : qs;
   const filteredQsParams = qsWithoutQuestionMark
     .split("&")
-    .map((p) => p.split("="))
-    .filter((p) => !params.includes(p[0]));
-  return filteredQsParams.map((p) => p.join("=")).join("&");
+    .map(p => p.split("="))
+    .filter(p => !params.includes(p[0]));
+  return filteredQsParams.map(p => p.join("=")).join("&");
 }
 
 export function FranceConnectCallback() {
@@ -69,7 +69,7 @@ export function FranceConnectCallback() {
         captureSentryException(err);
 
         if (
-          err.graphQLErrors?.some((e) =>
+          err.graphQLErrors?.some(e =>
             graphQLErrorMatchesCode(e, "AUTHENTICATION_ERROR")
           )
         ) {
@@ -78,7 +78,7 @@ export function FranceConnectCallback() {
         }
 
         if (
-          err.graphQLErrors?.some((e) =>
+          err.graphQLErrors?.some(e =>
             graphQLErrorMatchesCode(e, "FC_USER_ALREADY_REGISTERED")
           )
         ) {

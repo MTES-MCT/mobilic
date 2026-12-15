@@ -18,7 +18,7 @@ export const useActivitiesWorkTimeEntries = ({ period, appliedDateRange }) => {
   }, []);
 
   const selectedUsers = useMemo(() => {
-    const selected = users.filter((u) => u.selected);
+    const selected = users.filter(u => u.selected);
     if (selected.length === 0) {
       return users;
     }
@@ -32,25 +32,25 @@ export const useActivitiesWorkTimeEntries = ({ period, appliedDateRange }) => {
     }
     void refreshDeletedMissions(
       appliedDateRange.minDate,
-      appliedDateRange.maxDate,
+      appliedDateRange.maxDate
     );
   }, [
     showDeletedMissions,
     appliedDateRange,
     adminStore.userId,
     adminStore.companyId,
-    refreshDeletedMissions,
+    refreshDeletedMissions
   ]);
 
   const selectedWorkDays = useMemo(
     () =>
       adminStore.workDays.filter(
-        (wd) =>
-          selectedUsers.map((u) => u.id).includes(wd.user.id) &&
+        wd =>
+          selectedUsers.map(u => u.id).includes(wd.user.id) &&
           (!appliedDateRange.minDate || wd.day >= appliedDateRange.minDate) &&
-          (!appliedDateRange.maxDate || wd.day <= appliedDateRange.maxDate),
+          (!appliedDateRange.maxDate || wd.day <= appliedDateRange.maxDate)
       ),
-    [appliedDateRange, selectedUsers, adminStore.workDays],
+    [appliedDateRange, selectedUsers, adminStore.workDays]
   );
 
   // We create this object to have missions filled with stats easily accessible by id to avoid doing costly computations for each entry in the work time table.
@@ -66,7 +66,7 @@ export const useActivitiesWorkTimeEntries = ({ period, appliedDateRange }) => {
 
   const periodAggregates = useMemo(
     () => aggregateWorkDayPeriods(selectedWorkDays, period),
-    [selectedWorkDays, period],
+    [selectedWorkDays, period]
   );
 
   // Deleted missions are excluded from the server-computed workDays, so we build
@@ -76,13 +76,13 @@ export const useActivitiesWorkTimeEntries = ({ period, appliedDateRange }) => {
     if (period !== "day") {
       return [];
     }
-    const selectedUserIds = new Set(selectedUsers.map((u) => u.id));
+    const selectedUserIds = new Set(selectedUsers.map(u => u.id));
     const entries = [];
-    Object.values(missionsById).forEach((mission) => {
+    Object.values(missionsById).forEach(mission => {
       if (!mission.isDeleted || !mission.userStats) {
         return;
       }
-      Object.values(mission.userStats).forEach((userStat) => {
+      Object.values(mission.userStats).forEach(userStat => {
         const user = userStat.user;
         if (!user || !selectedUserIds.has(user.id)) {
           return;
@@ -105,7 +105,7 @@ export const useActivitiesWorkTimeEntries = ({ period, appliedDateRange }) => {
           startTime,
           lastActivityStartTime: userStat.lastActivityStartTime || startTime,
           missionNames: { [mission.id]: mission.name },
-          regulationComputations: null,
+          regulationComputations: null
         });
       });
     });
@@ -114,13 +114,13 @@ export const useActivitiesWorkTimeEntries = ({ period, appliedDateRange }) => {
 
   const workTimeEntries = useMemo(
     () => [...periodAggregates, ...deletedMissionEntries],
-    [periodAggregates, deletedMissionEntries],
+    [periodAggregates, deletedMissionEntries]
   );
 
   return {
     missionsById,
     workTimeEntries,
     handleShowDeletedMissions,
-    selectedWorkDaysCount: selectedWorkDays.length,
+    selectedWorkDaysCount: selectedWorkDays.length
   };
 };

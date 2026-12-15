@@ -222,9 +222,7 @@ export default function ActivityRevisionOrCreationModal({
 
     // close old gap left side
     if (newUserTime > event.startTime) {
-      const actBefore = userActivities.find(
-        a => a.endTime === event.startTime
-      );
+      const actBefore = userActivities.find(a => a.endTime === event.startTime);
       if (actBefore) {
         const extendTo = Math.min(newUserTime, event.endTime);
         gapOps.push({
@@ -241,9 +239,7 @@ export default function ActivityRevisionOrCreationModal({
 
     // close old gap right side
     if (newUserEndTime < event.endTime) {
-      const actAfter = userActivities.find(
-        a => a.startTime === event.endTime
-      );
+      const actAfter = userActivities.find(a => a.startTime === event.endTime);
       if (actAfter) {
         const extendTo = Math.max(newUserEndTime, event.startTime);
         gapOps.push({
@@ -521,8 +517,8 @@ export default function ActivityRevisionOrCreationModal({
                     {id === store.userId()
                       ? formatPersonName(store.userInfo())
                       : coworkers[id.toString()]
-                      ? formatPersonName(coworkers[id.toString()])
-                      : "Inconnu"}
+                        ? formatPersonName(coworkers[id.toString()])
+                        : "Inconnu"}
                   </MenuItem>
                 ))}
                 <MenuItem key={-1} value={-1}>

@@ -12,27 +12,27 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import {
   CREATE_VEHICLE_MUTATION,
   EDIT_VEHICLE_MUTATION,
-  TERMINATE_VEHICLE_MUTATION,
+  TERMINATE_VEHICLE_MUTATION
 } from "common/utils/apiQueries/admin";
 import BatchInviteModal from "../modals/BatchInviteModal";
 import { BATCH_ADD_VEHICLES_SUBMIT } from "common/utils/matomoTags";
 import {
   formatRegistrationNumber,
-  registrationSortKey,
+  registrationSortKey
 } from "common/utils/vehicles";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   title: {
-    ...theme.typography.h4,
+    ...theme.typography.h4
   },
   description: {
     ...theme.typography.body1,
-    marginBottom: theme.spacing(2),
+    marginBottom: theme.spacing(2)
   },
   augmentedTable: {
     "& table.MuiTable-root": {
       borderTop: "none !important",
-      tableLayout: "fixed",
+      tableLayout: "fixed"
     },
     "& tr.MuiTableRow-head": {
       backgroundColor: "#EEEEEE !important",
@@ -41,11 +41,11 @@ const useStyles = makeStyles((theme) => ({
       "& th": {
         textTransform: "none",
         borderBottom: "none",
-        background: "transparent !important",
-      },
+        background: "transparent !important"
+      }
     },
     "& tr.MuiTableRow-root:not(.MuiTableRow-head)": {
-      borderBottom: "1px solid #CECECE",
+      borderBottom: "1px solid #CECECE"
     },
     "& .MuiIconButton-root": {
       width: 32,
@@ -54,15 +54,15 @@ const useStyles = makeStyles((theme) => ({
       borderRadius: 0,
       padding: 8,
       "& + .MuiIconButton-root": {
-        marginLeft: "16px !important",
+        marginLeft: "16px !important"
       },
       color: "#000091 !important",
       "& .MuiSvgIcon-root": {
         fontSize: 16,
-        color: "inherit !important",
-      },
-    },
-  },
+        color: "inherit !important"
+      }
+    }
+  }
 }));
 
 function isValidRegistrationNumber(value) {
@@ -94,21 +94,20 @@ export default function VehicleAdmin({ company }) {
       name: "registrationNumber",
       propertyForSorting: "registrationNumberCanonical",
       sortable: true,
-      format: (registrationNumber) =>
-        formatRegistrationNumber(registrationNumber),
+      format: registrationNumber => formatRegistrationNumber(registrationNumber)
     },
     {
       label: "Nom usuel",
       name: "alias",
       edit: true,
-      sortable: true,
-    },
+      sortable: true
+    }
   ];
   const vehicles = adminStore.vehicles
-    .filter((v) => v.companyId === companyId)
-    .map((v) => ({
+    .filter(v => v.companyId === companyId)
+    .map(v => ({
       ...v,
-      registrationNumberCanonical: registrationSortKey(v),
+      registrationNumberCanonical: registrationSortKey(v)
     }));
 
   const handleBatchAddVehicles = async ({ entries }) => {
@@ -122,9 +121,9 @@ export default function VehicleAdmin({ company }) {
           {
             registrationNumber,
             alias: null,
-            companyId,
+            companyId
           },
-          { context: { nonPublicApi: true } },
+          { context: { nonPublicApi: true } }
         );
         adminStore.dispatch({
           type: ADMIN_ACTIONS.create,
@@ -133,10 +132,10 @@ export default function VehicleAdmin({ company }) {
             items: [
               {
                 ...apiResponse.data.vehicles.createVehicle,
-                companyId,
-              },
-            ],
-          },
+                companyId
+              }
+            ]
+          }
         });
         successCount++;
       } catch (err) {
@@ -151,13 +150,13 @@ export default function VehicleAdmin({ company }) {
       alerts.warning(
         `${successCount} véhicule(s) ajouté(s), ${failedEntries.length} en erreur (doublon ou format invalide).`,
         "batch-vehicle-warning",
-        6000,
+        6000
       );
     } else {
       alerts.error(
         "Aucun véhicule n'a pu être ajouté. Vérifiez les immatriculations saisies.",
         "batch-vehicle-error",
-        6000,
+        6000
       );
     }
 
@@ -188,24 +187,24 @@ export default function VehicleAdmin({ company }) {
                 EDIT_VEHICLE_MUTATION,
                 {
                   id: vehicle.id,
-                  alias,
+                  alias
                 },
-                { context: { nonPublicApi: true } },
+                { context: { nonPublicApi: true } }
               );
               adminStore.dispatch({
                 type: ADMIN_ACTIONS.update,
                 payload: {
                   id: vehicle.id,
                   entity: "vehicles",
-                  update: apiResponse.data.vehicles.editVehicle,
-                },
+                  update: apiResponse.data.vehicles.editVehicle
+                }
               });
             } catch (err) {
               captureSentryException(err);
             }
           }}
           defaultSortBy="registrationNumberCanonical"
-          onRowDelete={(vehicle) =>
+          onRowDelete={vehicle =>
             modals.open("confirmation", {
               textButtons: true,
               title: "Confirmer suppression",
@@ -214,18 +213,18 @@ export default function VehicleAdmin({ company }) {
                   await api.graphQlMutate(
                     TERMINATE_VEHICLE_MUTATION,
                     {
-                      id: vehicle.id,
+                      id: vehicle.id
                     },
-                    { context: { nonPublicApi: true } },
+                    { context: { nonPublicApi: true } }
                   );
                   adminStore.dispatch({
                     type: ADMIN_ACTIONS.delete,
-                    payload: { id: vehicle.id, entity: "vehicles" },
+                    payload: { id: vehicle.id, entity: "vehicles" }
                   });
                 } catch (err) {
                   captureSentryException(err);
                 }
-              },
+              }
             })
           }
         />

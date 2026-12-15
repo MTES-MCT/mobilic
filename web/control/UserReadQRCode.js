@@ -11,7 +11,7 @@ import Modal from "../common/Modal";
 import Box from "@mui/material/Box";
 import { HTTP_QUERIES } from "common/utils/apiQueries/httpQueries";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   container: {
     display: "flex",
     flexShrink: 0,
@@ -40,10 +40,9 @@ export default function UserReadQRCodeModal({ open, handleClose }) {
 
   async function getReadLink() {
     try {
-      const json = await api.jsonHttpQuery(
-        HTTP_QUERIES.generateUserReadToken,
-        { json: {} }
-      );
+      const json = await api.jsonHttpQuery(HTTP_QUERIES.generateUserReadToken, {
+        json: {}
+      });
       const token = json.token;
       const controlToken = json.controlToken;
       setLink(

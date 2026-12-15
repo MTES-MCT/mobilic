@@ -47,9 +47,10 @@ export function Event({
   const store = useStoreSyncedWithLocalStorage();
   const modals = useModals();
 
-  const displayName = authorName
-    || (submitter ? formatPersonName(submitter) : null)
-    || (isAutomatic ? "Mobilic" : formatPersonName(store.userInfo()));
+  const displayName =
+    authorName ||
+    (submitter ? formatPersonName(submitter) : null) ||
+    (isAutomatic ? "Mobilic" : formatPersonName(store.userInfo()));
 
   return (
     <ListItem disableGutters>

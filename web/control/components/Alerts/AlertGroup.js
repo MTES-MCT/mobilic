@@ -58,7 +58,10 @@ const getAlertsNumber = (
   type
 ) => {
   if (type === "custom") {
-    return alerts.filter(alert => !!(alert.day || alert.week)).length || alerts.length;
+    return (
+      alerts.filter(alert => !!(alert.day || alert.week)).length ||
+      alerts.length
+    );
   }
   if (readOnlyAlerts || !isSanctionReportable) {
     return alerts.filter(alert => !!(alert.day || alert.week)).length;
@@ -116,18 +119,20 @@ export function AlertGroup({
   );
 
   const alertsGroupedByBusinessTypes = React.useMemo(
-    () => groupBy(alerts, alert => {
-      // For custom infractions, group by sanction (NATINF code) instead of business
-      // so each NATINF gets its own description displayed
-      if (alert.type === "custom") {
-        return `custom_${alert.sanction}`;
-      }
-      return alert.business?.id ?? "unknown";
-    }),
+    () =>
+      groupBy(alerts, alert => {
+        // For custom infractions, group by sanction (NATINF code) instead of business
+        // so each NATINF gets its own description displayed
+        if (alert.type === "custom") {
+          return `custom_${alert.sanction}`;
+        }
+        return alert.business?.id ?? "unknown";
+      }),
     [alerts]
   );
 
-  const infringementLabelFormatted = type === 'custom' ? infringementLabel.toUpperCase() : infringementLabel;
+  const infringementLabelFormatted =
+    type === "custom" ? infringementLabel.toUpperCase() : infringementLabel;
 
   useEffect(() => {
     if (!isReportingInfractions) {
@@ -157,9 +162,28 @@ export function AlertGroup({
           }}
         >
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "flex-start", alignContent: "flex-start", justifyContent: "space-between" }}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                alignContent: "flex-start",
+                justifyContent: "space-between"
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start"
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "1rem"
+                  }}
+                >
                   <Typography
                     className="bold"
                     color="primary"
@@ -207,15 +231,14 @@ export function AlertGroup({
           </>
         )}
         {/* Computed infractions for MOBILIC/NO_LIC controls */}
-        {type !== "custom" && (controlType === CONTROL_TYPES.MOBILIC.label ||
-          controlType === CONTROL_TYPES.NO_LIC.label) &&
+        {type !== "custom" &&
+          (controlType === CONTROL_TYPES.MOBILIC.label ||
+            controlType === CONTROL_TYPES.NO_LIC.label) &&
           Object.entries(alertsGroupedByBusinessTypes).map(
             ([businessId, alertsByBusiness]) => {
               const firstAlert = alertsByBusiness[0];
-              const {
-                description: alertDescription,
-                business: alertBusiness
-              } = firstAlert;
+              const { description: alertDescription, business: alertBusiness } =
+                firstAlert;
               return (
                 <React.Fragment key={`alertsByBusiness_${businessId}`}>
                   {displayBusinessType && alertBusiness && (
@@ -241,19 +264,20 @@ export function AlertGroup({
               );
             }
           )}
-        {type !== "custom" && controlType === CONTROL_TYPES.LIC_PAPIER.label && (
-          <>
-            <Description>{alerts[0].description}</Description>
-            {alerts[0].unit === PERIOD_UNITS.DAY && (
-              <InfractionDay alerts={alerts} sanction={sanction} />
-            )}
-            {alerts[0].unit === PERIOD_UNITS.WEEK && (
-              <>
-                <InfractionWeek alerts={alerts} sanction={sanction} />
-              </>
-            )}
-          </>
-        )}
+        {type !== "custom" &&
+          controlType === CONTROL_TYPES.LIC_PAPIER.label && (
+            <>
+              <Description>{alerts[0].description}</Description>
+              {alerts[0].unit === PERIOD_UNITS.DAY && (
+                <InfractionDay alerts={alerts} sanction={sanction} />
+              )}
+              {alerts[0].unit === PERIOD_UNITS.WEEK && (
+                <>
+                  <InfractionWeek alerts={alerts} sanction={sanction} />
+                </>
+              )}
+            </>
+          )}
       </AccordionDetails>
     </Accordion>
   );
@@ -269,7 +293,11 @@ export function AlertCard({ alert }) {
       variant="outlined"
       className={classes.container}
     >
-      <AccordionSummary expandIcon={<span className="fr-icon-arrow-down-s-line" aria-hidden="true" />}>
+      <AccordionSummary
+        expandIcon={
+          <span className="fr-icon-arrow-down-s-line" aria-hidden="true" />
+        }
+      >
         <Grid
           container
           spacing={2}

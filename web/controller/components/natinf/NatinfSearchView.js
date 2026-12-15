@@ -1,4 +1,3 @@
-
 import React from "react";
 import classNames from "classnames";
 import { makeStyles } from "@mui/styles";
@@ -39,7 +38,7 @@ const useStyles = makeStyles(theme => ({
   },
   recentSearchTitle: {
     fontSize: "0.875rem", // fr-text--sm
-    color: "var(--text-mention-grey)",
+    color: "var(--text-mention-grey)"
   },
   resultsContainer: {
     marginTop: theme.spacing(2)
@@ -48,7 +47,7 @@ const useStyles = makeStyles(theme => ({
     fontSize: "0.875rem", // fr-text--sm
     marginBottom: theme.spacing(2),
     color: "var(--text-mention-grey)",
-    fontWeight: 500,
+    fontWeight: 500
   },
   footerActions: {
     position: "fixed",
@@ -107,19 +106,22 @@ export function NatinfSearchView({
 
   // Load recent searches from localStorage
   React.useEffect(() => {
-    const stored = localStorage.getItem('natinf_recent_searches');
+    const stored = localStorage.getItem("natinf_recent_searches");
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
         // Ensure stored items are objects with code+label (not legacy strings)
-        if (Array.isArray(parsed) && parsed.every(item => typeof item === 'object' && item.code)) {
+        if (
+          Array.isArray(parsed) &&
+          parsed.every(item => typeof item === "object" && item.code)
+        ) {
           setRecentSearches(parsed);
         } else {
-          localStorage.removeItem('natinf_recent_searches');
+          localStorage.removeItem("natinf_recent_searches");
         }
       } catch {
         alerts.error("Une erreur est survenue", {}, 6000);
-        localStorage.removeItem('natinf_recent_searches');
+        localStorage.removeItem("natinf_recent_searches");
       }
     }
   }, []);
@@ -155,7 +157,7 @@ export function NatinfSearchView({
       const results = (response.data.searchNatinf || [])
         .filter(natinf => !searchByCode || natinf.code.includes(searchQuery))
         .sort((a, b) => Number.parseInt(a.code) - Number.parseInt(b.code));
-      
+
       setSearchResults(results);
     } catch (err) {
       alerts.error(formatApiError(err), "", 6000);
@@ -165,21 +167,24 @@ export function NatinfSearchView({
     }
   };
 
-  const handleAccordionChange = (natinf) => (event, isExpanded) => {
+  const handleAccordionChange = natinf => (event, isExpanded) => {
     setExpandedAccordion(isExpanded ? natinf.code : null);
     if (isExpanded) {
-      const updated = [natinf, ...recentSearches.filter(r => r.code !== natinf.code)]
+      const updated = [
+        natinf,
+        ...recentSearches.filter(r => r.code !== natinf.code)
+      ]
         .slice(0, 5)
         .sort((a, b) => Number.parseInt(a.code) - Number.parseInt(b.code));
       setRecentSearches(updated);
-      localStorage.setItem('natinf_recent_searches', JSON.stringify(updated));
+      localStorage.setItem("natinf_recent_searches", JSON.stringify(updated));
     }
   };
 
   const resetExpandedAccordion = () => {
     setExpandedAccordion(null);
-  }
-  
+  };
+
   const handleShowConfirmation = () => {
     if (selectedInfractionsCount === 0) {
       alerts.warning("Veuillez sélectionner au moins une infraction", "", 3000);
@@ -197,9 +202,11 @@ export function NatinfSearchView({
     onConfirm();
   };
 
-  const selectedInfractionsCount = customInfractions.flatMap(item => item.days).length;
+  const selectedInfractionsCount = customInfractions.flatMap(
+    item => item.days
+  ).length;
 
-  const getInfractionDays = (code) => {
+  const getInfractionDays = code => {
     const infraction = customInfractions.find(item => item.code === code);
     return infraction ? infraction.days : [];
   };
@@ -217,17 +224,16 @@ export function NatinfSearchView({
           setShowConfirmation(false);
           clearCustomInfractions();
           onClose();
-          resolve(true)
+          resolve(true);
         },
         handleConfirm: () => {
           resolve(false);
         }
       });
-    })
+    });
+  };
 
-  }
-
-  const handleRemoveCustomInfraction = (sanction) => {
+  const handleRemoveCustomInfraction = sanction => {
     return new Promise(resolve => {
       modals.open("confirmationRemoveInfringementModal", {
         handleCancel: () => resolve(false),
@@ -237,10 +243,17 @@ export function NatinfSearchView({
         }
       });
     });
-  }
+  };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", width: "100%", height: "100vh" }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100vh"
+      }}
+    >
       <Box
         sx={{
           flexShrink: 0,
@@ -263,164 +276,193 @@ export function NatinfSearchView({
           Fermer
         </Button>
       </Box>
-      <Box sx={{  flexGrow: 1, paddingBottom: "120px" }}>
-      <Container maxWidth="md" className={classes.container}>
-      {!showConfirmation ? (
-        <>
-          <Typography className={classes.title}>
-            Rechercher des infractions
-          </Typography>
-          <SearchBar
-            label=""
-            placeholder="Qualification, n° NATINF..."
-            onButtonClick={performSearch}
-            renderInput={({ className, id, type }) => (
-              <input
-                className={className}
-                id={id}
+      <Box sx={{ flexGrow: 1, paddingBottom: "120px" }}>
+        <Container maxWidth="md" className={classes.container}>
+          {!showConfirmation ? (
+            <>
+              <Typography className={classes.title}>
+                Rechercher des infractions
+              </Typography>
+              <SearchBar
+                label=""
                 placeholder="Qualification, n° NATINF..."
-                type={type}
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                autoFocus={true}
+                onButtonClick={performSearch}
+                renderInput={({ className, id, type }) => (
+                  <input
+                    className={className}
+                    id={id}
+                    placeholder="Qualification, n° NATINF..."
+                    type={type}
+                    value={searchQuery}
+                    onChange={e => setSearchQuery(e.target.value)}
+                    autoFocus={true}
+                  />
+                )}
+                className={classes.searchContainer}
               />
-            )}
-            className={classes.searchContainer}
-          />
 
-          {!searchQuery && recentSearches.length > 0 && (
-            <Box className={classes.recentSearches} >
-              <Typography className={classes.recentSearchTitle}>
-                Recherches récentes
-              </Typography>
-              <div>
-                {recentSearches.map(natinf => (
-                  <NatinfResultAccordion
-                    key={natinf.code}
-                    natinf={natinf}
-                    selectedDays={getInfractionDays(natinf.code)}
-                    onDaySelect={addDayToCustomInfraction}
-                    onDayRemove={removeDayFromCustomInfraction}
-                    controlTime={controlTime}
-                    expanded={expandedAccordion === natinf.code}
-                    onChange={handleAccordionChange(natinf)}
-                  />
-                ))}
-              </div>
-            </Box>
-          )}
+              {!searchQuery && recentSearches.length > 0 && (
+                <Box className={classes.recentSearches}>
+                  <Typography className={classes.recentSearchTitle}>
+                    Recherches récentes
+                  </Typography>
+                  <div>
+                    {recentSearches.map(natinf => (
+                      <NatinfResultAccordion
+                        key={natinf.code}
+                        natinf={natinf}
+                        selectedDays={getInfractionDays(natinf.code)}
+                        onDaySelect={addDayToCustomInfraction}
+                        onDayRemove={removeDayFromCustomInfraction}
+                        controlTime={controlTime}
+                        expanded={expandedAccordion === natinf.code}
+                        onChange={handleAccordionChange(natinf)}
+                      />
+                    ))}
+                  </div>
+                </Box>
+              )}
 
-          {isSearching && (
-            <Box display="flex" justifyContent="center" py={4}>
-              <CircularProgress size={32} />
-            </Box>
-          )}
+              {isSearching && (
+                <Box display="flex" justifyContent="center" py={4}>
+                  <CircularProgress size={32} />
+                </Box>
+              )}
 
-          {!isSearching && searchQuery.length >= 2 && searchResults.length > 0 && (
-            <Box className={classes.resultsContainer}>
-              <Typography className={classes.resultsTitle}>
-                Résultats ({searchResults.length})
-              </Typography>
-              <div>
-                {searchResults.map(natinf => (
-                  <NatinfResultAccordion
-                    key={natinf.code}
-                    natinf={natinf}
-                    selectedDays={getInfractionDays(natinf.code)}
-                    onDaySelect={addDayToCustomInfraction}
-                    onDayRemove={removeDayFromCustomInfraction}
-                    controlTime={controlTime}
-                    expanded={expandedAccordion === natinf.code}
-                    onChange={handleAccordionChange(natinf)}
-                  />
-                ))}
-              </div>
-            </Box>
-          )}
+              {!isSearching &&
+                searchQuery.length >= 2 &&
+                searchResults.length > 0 && (
+                  <Box className={classes.resultsContainer}>
+                    <Typography className={classes.resultsTitle}>
+                      Résultats ({searchResults.length})
+                    </Typography>
+                    <div>
+                      {searchResults.map(natinf => (
+                        <NatinfResultAccordion
+                          key={natinf.code}
+                          natinf={natinf}
+                          selectedDays={getInfractionDays(natinf.code)}
+                          onDaySelect={addDayToCustomInfraction}
+                          onDayRemove={removeDayFromCustomInfraction}
+                          controlTime={controlTime}
+                          expanded={expandedAccordion === natinf.code}
+                          onChange={handleAccordionChange(natinf)}
+                        />
+                      ))}
+                    </div>
+                  </Box>
+                )}
 
-          {!isSearching && searchQuery.length >= 2 && searchResults.length === 0 && (
-            <Box py={4}>
-              <Typography variant="body2" color="textSecondary" align="center">
-                Aucun résultat trouvé
-              </Typography>
-            </Box>
-          )}
-        </>
-      ) : (
-        <>
-          <Typography className={classes.title}>
-            Confirmer votre sélection
-          </Typography>
-          <Typography variant="body2" className={classes.confirmationDescription}>
-            Ces infractions seront ajoutées au contrôle et resteront modifiables par la suite.
-          </Typography>
-          {customInfractions.filter(item => item.days.length > 0).length === 0 ? (
-            <Box py={4}>
-              <Typography variant="body2" color="textSecondary" align="center">
-                Aucune infraction sélectionnée
-              </Typography>
-            </Box>
+              {!isSearching &&
+                searchQuery.length >= 2 &&
+                searchResults.length === 0 && (
+                  <Box py={4}>
+                    <Typography
+                      variant="body2"
+                      color="textSecondary"
+                      align="center"
+                    >
+                      Aucun résultat trouvé
+                    </Typography>
+                  </Box>
+                )}
+            </>
           ) : (
-            <Stack spacing={2}>
-              {customInfractions
-                .filter(item => item.days.length > 0)
-                .map(infraction => (
-                  <NatinfResultAccordion
-                    key={infraction.code}
-                    natinf={infraction}
-                    selectedDays={infraction.days}
-                    onDaySelect={addDayToCustomInfraction}
-                    onDayRemove={removeDayFromCustomInfraction}
-                    controlTime={controlTime}
-                    expanded={expandedAccordion === infraction.code}
-                    onChange={(event, isExpanded) =>
-                      setExpandedAccordion(isExpanded ? infraction.code : null)
-                    }
-                    onDelete={() => handleRemoveCustomInfraction(infraction.code)}
-                  />
-                ))}
-            </Stack>
+            <>
+              <Typography className={classes.title}>
+                Confirmer votre sélection
+              </Typography>
+              <Typography
+                variant="body2"
+                className={classes.confirmationDescription}
+              >
+                Ces infractions seront ajoutées au contrôle et resteront
+                modifiables par la suite.
+              </Typography>
+              {customInfractions.filter(item => item.days.length > 0).length ===
+              0 ? (
+                <Box py={4}>
+                  <Typography
+                    variant="body2"
+                    color="textSecondary"
+                    align="center"
+                  >
+                    Aucune infraction sélectionnée
+                  </Typography>
+                </Box>
+              ) : (
+                <Stack spacing={2}>
+                  {customInfractions
+                    .filter(item => item.days.length > 0)
+                    .map(infraction => (
+                      <NatinfResultAccordion
+                        key={infraction.code}
+                        natinf={infraction}
+                        selectedDays={infraction.days}
+                        onDaySelect={addDayToCustomInfraction}
+                        onDayRemove={removeDayFromCustomInfraction}
+                        controlTime={controlTime}
+                        expanded={expandedAccordion === infraction.code}
+                        onChange={(event, isExpanded) =>
+                          setExpandedAccordion(
+                            isExpanded ? infraction.code : null
+                          )
+                        }
+                        onDelete={() =>
+                          handleRemoveCustomInfraction(infraction.code)
+                        }
+                      />
+                    ))}
+                </Stack>
+              )}
+            </>
           )}
-        </>
-      )}
 
-      <Box className={classNames(classes.footerActions, showConfirmation ? classes.footerActionsColumn : classes.footerActionsRow)}>
-      {!showConfirmation ? (
-        <>
-          <Typography variant="body2" className={classes.footerInfo}>
-            {selectedInfractionsCount} infraction{selectedInfractionsCount > 1 ? "s" : ""}{" "}
-            sélectionnée{selectedInfractionsCount > 1 ? "s" : ""}
-          </Typography>
-          <Button
-            onClick={handleShowConfirmation}
-            disabled={selectedInfractionsCount === 0}
+          <Box
+            className={classNames(
+              classes.footerActions,
+              showConfirmation
+                ? classes.footerActionsColumn
+                : classes.footerActionsRow
+            )}
           >
-            Continuer
-          </Button>
-        </>
-      ) : (
-        <>
-          <Button
-            onClick={handleConfirm}
-            disabled={selectedInfractionsCount === 0}
-            size="large"
-            style={{ width: "100%", justifyContent: "center" }}
-          >
-            Ajouter au contrôle
-          </Button>
-          <Button
-            onClick={() => setShowConfirmation(false)}
-            priority="secondary"
-            size="large"
-            style={{ width: "100%", justifyContent: "center" }}
-          >
-            Rechercher d'autres infractions
-          </Button>
-        </>
-      )}
-    </Box>
-    </Container>
-    </Box>
+            {!showConfirmation ? (
+              <>
+                <Typography variant="body2" className={classes.footerInfo}>
+                  {selectedInfractionsCount} infraction
+                  {selectedInfractionsCount > 1 ? "s" : ""} sélectionnée
+                  {selectedInfractionsCount > 1 ? "s" : ""}
+                </Typography>
+                <Button
+                  onClick={handleShowConfirmation}
+                  disabled={selectedInfractionsCount === 0}
+                >
+                  Continuer
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  onClick={handleConfirm}
+                  disabled={selectedInfractionsCount === 0}
+                  size="large"
+                  style={{ width: "100%", justifyContent: "center" }}
+                >
+                  Ajouter au contrôle
+                </Button>
+                <Button
+                  onClick={() => setShowConfirmation(false)}
+                  priority="secondary"
+                  size="large"
+                  style={{ width: "100%", justifyContent: "center" }}
+                >
+                  Rechercher d'autres infractions
+                </Button>
+              </>
+            )}
+          </Box>
+        </Container>
+      </Box>
     </Box>
   );
 }

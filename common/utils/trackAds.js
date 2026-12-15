@@ -4,7 +4,7 @@ const initAxeptio = () => {
     cookiesVersion: "V1.0"
   };
 
-  (function(d, s) {
+  (function (d, s) {
     const t = d.getElementsByTagName(s)[0];
     const e = d.createElement(s);
     e.async = true;

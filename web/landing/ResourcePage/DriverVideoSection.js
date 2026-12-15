@@ -25,8 +25,7 @@ export function DriverVideoSection({ buttonStyle }) {
         size="small"
         className={buttonStyle}
         linkProps={{
-          href:
-            "https://www.youtube.com/channel/UCqJlEoGiU1jcFjJWAr1BcVg/videos",
+          href: "https://www.youtube.com/channel/UCqJlEoGiU1jcFjJWAr1BcVg/videos",
           target: "_blank"
         }}
       >

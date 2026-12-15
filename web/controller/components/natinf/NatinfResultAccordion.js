@@ -7,7 +7,12 @@ import { makeStyles } from "@mui/styles";
 import { alertNumberBase } from "../../../common/styles/alertNumber";
 import { fr } from "@codegouvfr/react-dsfr";
 import { Calendar } from "react-multi-date-picker";
-import { addDaysToDate, textualPrettyFormatDay, unixToJSTimestamp, CONTROL_HISTORY_DEPTH } from "common/utils/time";
+import {
+  addDaysToDate,
+  textualPrettyFormatDay,
+  unixToJSTimestamp,
+  CONTROL_HISTORY_DEPTH
+} from "common/utils/time";
 import { Tag } from "@codegouvfr/react-dsfr/Tag";
 import Stack from "@mui/material/Stack";
 import { capitalizeFirstLetter } from "common/utils/string";
@@ -55,11 +60,15 @@ export function NatinfResultAccordion({
       date.setHours(0, 0, 0, 0);
       return Math.trunc(date.getTime() / 1000);
     });
-    newDays.filter(ts => !selectedDays.includes(ts)).forEach(day => onDaySelect(natinf, day));
-    selectedDays.filter(ts => !newDays.includes(ts)).forEach(day => onDayRemove(natinf.code, day));
+    newDays
+      .filter(ts => !selectedDays.includes(ts))
+      .forEach(day => onDaySelect(natinf, day));
+    selectedDays
+      .filter(ts => !newDays.includes(ts))
+      .forEach(day => onDayRemove(natinf.code, day));
   };
 
-  const handleTagRemove = (day) => {
+  const handleTagRemove = day => {
     onDayRemove(natinf.code, day);
   };
 
@@ -88,31 +97,54 @@ export function NatinfResultAccordion({
           }}
         >
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "flex-start", alignContent: "flex-start", justifyContent: "space-between" }}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
-                  <Typography className="bold" color="primary" fontSize="0.875rem">
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                alignContent: "flex-start",
+                justifyContent: "space-between"
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start"
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "1rem"
+                  }}
+                >
+                  <Typography
+                    className="bold"
+                    color="primary"
+                    fontSize="0.875rem"
+                  >
                     NATINF {natinf.code}
-                  </Typography>          
-                  {
-                    selectedDays.length > 0 && (
+                  </Typography>
+                  {selectedDays.length > 0 && (
                     <div>
                       <WarningBadge className={classes.alertNumber}>
                         {selectedDays.length}
                       </WarningBadge>
                     </div>
                   )}
-   
                 </div>
-                <Typography fontWeight="500" fontSize="0.875rem" style={{ textTransform: "uppercase" }}>
+                <Typography
+                  fontWeight="500"
+                  fontSize="0.875rem"
+                  style={{ textTransform: "uppercase" }}
+                >
                   {natinf.label}
                 </Typography>
               </div>
               <AccordionActions open={expanded} onDelete={onDelete} />
             </div>
-
           </div>
-
         </div>
       </AccordionSummary>
       <AccordionDetails className={classes.details}>

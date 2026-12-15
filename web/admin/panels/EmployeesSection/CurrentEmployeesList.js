@@ -6,7 +6,7 @@ import Notice from "../../../common/Notice";
 import { useAugmentedTableStyles } from "./useAugmentedTableStyles";
 import CollapsibleSectionHeader from "./CollapsibleSectionHeader";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: "flex",
     flexDirection: "column",
@@ -44,7 +44,7 @@ const CurrentEmployeesList = ({
         <CollapsibleSectionHeader
           label={label}
           open={open}
-          onToggle={() => setOpen((value) => !value)}
+          onToggle={() => setOpen(value => !value)}
         />
       </div>
       {areThereEmploymentsWithoutBusinessType && (
@@ -96,7 +96,7 @@ const CurrentEmployeesList = ({
           defaultSortBy="lastName"
           alwaysSortBy={[["isDetached", "asc"]]}
           virtualizedAttachScrollTo={containerRef.current}
-          rowClassName={(row) =>
+          rowClassName={row =>
             !row.active ? classes.terminatedEmployment : ""
           }
           virtualized

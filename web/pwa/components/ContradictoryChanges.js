@@ -7,10 +7,19 @@ import Skeleton from "@mui/material/Skeleton";
 import { makeStyles } from "@mui/styles";
 import { fr } from "@codegouvfr/react-dsfr";
 import { Event } from "../../common/Event";
-import { MISSION_RESOURCE_TYPES, isSplitEvent } from "common/utils/contradictory";
-import { getChangeIconAndText, getEventAuthorName } from "../../common/logEvent";
+import {
+  MISSION_RESOURCE_TYPES,
+  isSplitEvent
+} from "common/utils/contradictory";
+import {
+  getChangeIconAndText,
+  getEventAuthorName
+} from "../../common/logEvent";
 import { now, formatDateTimeLiteral } from "common/utils/time";
-import { ACTIVITIES, getActivityLabelDependingOnMissionType } from "common/utils/activities";
+import {
+  ACTIVITIES,
+  getActivityLabelDependingOnMissionType
+} from "common/utils/activities";
 import { isConnectionError } from "common/utils/errors";
 import { Accordion, AccordionDetails } from "@mui/material";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -104,9 +113,10 @@ export function ContradictoryChanges({
     contradictoryInfo.contradictoryComputationError;
 
   const disputeEvents = React.useMemo(() => {
-    const historyActivities = mission.resourcesWithHistory?.resources
-      ?.filter(r => r.type === MISSION_RESOURCE_TYPES.activity)
-      ?.map(r => r.resource) || [];
+    const historyActivities =
+      mission.resourcesWithHistory?.resources
+        ?.filter(r => r.type === MISSION_RESOURCE_TYPES.activity)
+        ?.map(r => r.resource) || [];
     const storeActivities = mission.allActivities || mission.activities || [];
     const historyIds = new Set(historyActivities.map(a => a.id));
     const activities = [
@@ -136,7 +146,12 @@ export function ContradictoryChanges({
           _disputedAction: disputedAction
         };
       });
-  }, [mission.allActivities, mission.activities, mission.resourcesWithHistory, userId]);
+  }, [
+    mission.allActivities,
+    mission.activities,
+    mission.resourcesWithHistory,
+    userId
+  ]);
 
   const userChangesHistory = [
     ...changesHistory.filter(
@@ -184,14 +199,22 @@ export function ContradictoryChanges({
                     userChange._activityType,
                     allowOtherTask
                   );
-                  const action = userChange._disputedAction || "la modification";
+                  const action =
+                    userChange._disputedAction || "la modification";
                   const text = `a contesté ${action} de l'activité ${activityLabel} (motif : "${userChange._disputeText}")`;
                   return (
                     <Event
                       key={`dispute-${userChange.resourceId}`}
-                      icon={<span className="fr-icon-warning-fill" aria-hidden="true" />}
+                      icon={
+                        <span
+                          className="fr-icon-warning-fill"
+                          aria-hidden="true"
+                        />
+                      }
                       iconClassName={classes.disputeEvent}
-                      iconBackgroundColor={fr.colors.decisions.background.flat.warning.default}
+                      iconBackgroundColor={
+                        fr.colors.decisions.background.flat.warning.default
+                      }
                       text={text}
                       submitterId={userChange.submitterId}
                       time={userChange.time}
@@ -199,45 +222,57 @@ export function ContradictoryChanges({
                     />
                   );
                 }
-                const changes = getChangeIconAndText(userChange, allowOtherTask);
+                const changes = getChangeIconAndText(
+                  userChange,
+                  allowOtherTask
+                );
                 const isSplit = isSplitEvent(userChange);
-                const context = userChange.type === "DELETE"
-                  ? userChange.before?.dismissContext
-                  : userChange.after?.context;
-                const motif = isSplit ? null : (context?.comment || context?.userComment);
+                const context =
+                  userChange.type === "DELETE"
+                    ? userChange.before?.dismissContext
+                    : userChange.after?.context;
+                const motif = isSplit
+                  ? null
+                  : context?.comment || context?.userComment;
                 return changes.map(({ icon, text: rawText, color }) => {
                   let text = rawText;
-                  if (userChange.resourceType === MISSION_RESOURCE_TYPES.activity) {
+                  if (
+                    userChange.resourceType === MISSION_RESOURCE_TYPES.activity
+                  ) {
                     const data = userChange.after || userChange.before;
                     const label = ACTIVITIES[data?.type]?.label;
                     if (label) {
                       if (userChange.type === "DELETE") {
                         text = `a supprimé l'activité ${label} démarrée le ${formatDateTimeLiteral(userChange.before.startTime)}`;
-                      } else if (userChange.type === "CREATE" && data.endTime && !isSplit) {
+                      } else if (
+                        userChange.type === "CREATE" &&
+                        data.endTime &&
+                        !isSplit
+                      ) {
                         text = `a ajouté l'activité ${label} du ${formatDateTimeLiteral(data.startTime)} au ${formatDateTimeLiteral(data.endTime)}`;
                       }
                     }
                   }
                   if (motif) text = `${text} (motif : "${motif}")`;
                   return (
-                  <Event
-                    key={`${(userChange.after || userChange.before).id}${text}`}
-                    icon={icon}
-                    iconClassName={iconClassName(userChange)}
-                    text={text}
-                    authorName={getEventAuthorName(userChange)}
-                    submitter={userChange.submitter}
-                    submitterId={userChange.submitterId}
-                    time={userChange.time}
-                    withFullDate={true}
-                    iconBackgroundColor={color}
-                    isAutomatic={
-                      userChange.resourceType ===
-                        MISSION_RESOURCE_TYPES.autoValidationAdmin ||
-                      userChange.resourceType ===
-                        MISSION_RESOURCE_TYPES.autoValidationEmployee
-                    }
-                  />
+                    <Event
+                      key={`${(userChange.after || userChange.before).id}${text}`}
+                      icon={icon}
+                      iconClassName={iconClassName(userChange)}
+                      text={text}
+                      authorName={getEventAuthorName(userChange)}
+                      submitter={userChange.submitter}
+                      submitterId={userChange.submitterId}
+                      time={userChange.time}
+                      withFullDate={true}
+                      iconBackgroundColor={color}
+                      isAutomatic={
+                        userChange.resourceType ===
+                          MISSION_RESOURCE_TYPES.autoValidationAdmin ||
+                        userChange.resourceType ===
+                          MISSION_RESOURCE_TYPES.autoValidationEmployee
+                      }
+                    />
                   );
                 });
               })}

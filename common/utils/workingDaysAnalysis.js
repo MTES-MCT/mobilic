@@ -3,22 +3,22 @@ import { getDaysBetweenTwoDates } from "./time";
 // Helper: Check if activity was added after the day it describes
 function isActivityAddedLate(activity, dayString) {
   if (!activity.receptionTime) return false;
-  
+
   const dayEnd = new Date(dayString);
   dayEnd.setHours(23, 59, 59, 999);
-  
+
   return new Date(activity.receptionTime) > dayEnd;
 }
 
 // Helper: Check if mission was registered as "past registration"
 function isMissionPosteriori(mission) {
   if (mission.pastRegistrationJustification) return true;
-  
+
   if (!mission.allActivities?.length) return false;
-  
+
   const missionEndDate = new Date(mission.endTime || Date.now());
   missionEndDate.setHours(23, 59, 59, 999);
-  
+
   return mission.allActivities.every(activity => {
     if (!activity.receptionTime) return false;
     return new Date(activity.receptionTime) > missionEndDate;
@@ -38,7 +38,7 @@ function getModifiedDays(activity) {
   if (!hasChanged) return [];
   return [
     ...getDaysBetweenTwoDates(firstVersion.startTime, firstVersion.endTime),
-    ...getDaysBetweenTwoDates(activity.startTime, activity.endTime),
+    ...getDaysBetweenTwoDates(activity.startTime, activity.endTime)
   ];
 }
 
@@ -47,17 +47,17 @@ export function analyzeWorkingDays(missions, referenceDate) {
   const allWorkingDays = new Set();
   const daysAddedPosteriori = new Set();
   const daysModified = new Set();
-  
-  missions.forEach((mission) => {
+
+  missions.forEach(mission => {
     const missionAddedLate = isMissionPosteriori(mission);
 
-    mission.allActivities?.forEach((activity) => {
+    mission.allActivities?.forEach(activity => {
       const activityDays = getDaysBetweenTwoDates(
         activity.startTime,
         activity.endTime
       );
 
-      activityDays.forEach((day) => {
+      activityDays.forEach(day => {
         allWorkingDays.add(day);
 
         // Check if day was added after it occurred

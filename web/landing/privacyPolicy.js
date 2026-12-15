@@ -74,56 +74,56 @@ const dataInfra = [
     "Scalingo",
     "Hébergement de la base de données",
     "France",
-     
+
     <ExternalLink url={scalingoLink} title="Garantie Scalingo" />
   ],
   [
     "OVH",
     "Hébergement des logs",
     "France",
-     
+
     <ExternalLink url={ovhLink} title="Garantie OVH" />
   ],
   [
     "Scaleway",
     "Hébergement de photographies des documents",
     "France",
-     
+
     <ExternalLink url={scalewayLink} title="Garantie Scaleway" />
   ],
   [
     "Sentry",
     "Tracking d’erreurs",
     "États-Unis",
-     
+
     <ExternalLink url={sentryLink} title="Garantie Sentry" />
   ],
   [
     "Metabase",
     "Mesure d’audience",
     "France",
-     
+
     <ExternalLink url={metabaseLink} title="Garantie Metabase" />
   ],
   [
     "Mailjet",
     "Envoi d’e-mails / Newsletter",
     "France",
-     
+
     <ExternalLink url={mailjetLink} title="Garantie Mailjet" />
   ],
   [
     "Brevo",
     "Envoi d’e-mails / Newsletter / Support / Chat",
     "France",
-     
+
     <ExternalLink url={brevoLink} title="Garantie Brevo" />
   ],
   [
     "Livestorm",
     "Webinaires",
     "Irlande",
-     
+
     <ExternalLink url={livestormLink} title="Garantie Livestorm" />
   ]
 ];
@@ -146,9 +146,10 @@ function PrivacyPolicyContent() {
         <Box>
           <h2>Qui est responsable de Mobilic&nbsp;?</h2>
           <p>
-            Mobilic, développé par le ministère des Transports, est sous la responsabilité de la Direction
-            générale des infrastructures, des transports et des mobilités
-            (DGITM), sous-direction du droit social des transports.
+            Mobilic, développé par le ministère des Transports, est sous la
+            responsabilité de la Direction générale des infrastructures, des
+            transports et des mobilités (DGITM), sous-direction du droit social
+            des transports.
           </p>
           <p>
             Elle s’engage à assurer un traitement de ces données conforme au
@@ -335,9 +336,7 @@ function PrivacyPolicyContent() {
             </li>
             <li>par courrier à l&lsquo;adresse suivante&nbsp;:</li>
             <address>
-              <Typography>
-                Ministère des Transports
-              </Typography>
+              <Typography>Ministère des Transports</Typography>
               <Typography>
                 À l&lsquo;attention du Délégué à la protection des données (DPD)
               </Typography>

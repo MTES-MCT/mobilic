@@ -52,7 +52,7 @@ const STATUS_MAP = {
   }
 };
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   root: {
     paddingBottom: theme.spacing(2)
   },
@@ -135,7 +135,7 @@ export function XlsxVerifier() {
   const [verifyResponse, setVerifyResponse] = React.useState(null);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    validator: (file) => {
+    validator: file => {
       if (!file.name.endsWith(".xlsx"))
         return {
           code: "bad-extension",
@@ -143,7 +143,7 @@ export function XlsxVerifier() {
         };
     },
     accept: ".xlsx",
-    onDropAccepted: async (files) => {
+    onDropAccepted: async files => {
       const file = files[0];
       setFileName(file.name);
       setLoading(true);
@@ -167,7 +167,7 @@ export function XlsxVerifier() {
       }
       setLoading(false);
     },
-    onDropRejected: (fileRejections) => {
+    onDropRejected: fileRejections => {
       alerts.error(
         "Fichier invalide. Seuls les fichiers avec extension .xlsx sont acceptés",
         "rejection",

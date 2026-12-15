@@ -4,9 +4,7 @@ import { formatDay, CONTROL_HISTORY_DEPTH } from "common/utils/time";
 import { Description } from "../../../common/typography/Description";
 import { Stack } from "@mui/material";
 
-export function ControllerControlHistory({
-  tokenInfo
-}) {
+export function ControllerControlHistory({ tokenInfo }) {
   return (
     <Stack rowGap={1}>
       <>
@@ -14,7 +12,7 @@ export function ControllerControlHistory({
           Les {CONTROL_HISTORY_DEPTH} derniers jours
         </Typography>
         <Description noMargin>
-          Depuis le {" "}
+          Depuis le{" "}
           {formatDay(
             new Date(tokenInfo.historyStartDay).getTime() / 1000,
             true

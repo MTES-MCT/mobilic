@@ -56,11 +56,11 @@ export const entryToBeValidatedByAdmin = (
   );
 };
 
-export const entryToBeValidatedByWorker = (tableEntry) => {
+export const entryToBeValidatedByWorker = tableEntry => {
   if (tableEntry.isDeleted) {
     return false;
   }
-  return (!tableEntry.adminValidation && !tableEntry.workerValidation);
+  return !tableEntry.adminValidation && !tableEntry.workerValidation;
 };
 
 const entryValidatedByWorkerOrOutdated = tableEntry =>

@@ -8,23 +8,23 @@ import { InactiveEmployeesDropdown } from "../../components/InactiveEmployeesDro
 import { ADMIN_ADD_MISSION, ADMIN_ADD_HOLIDAY } from "common/utils/matomoTags";
 import { useMatomo } from "@datapunt/matomo-tracker-react";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   pageHeader: {
     display: "flex",
     justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: "center"
   },
   pageHeaderLeft: {
     display: "flex",
     alignItems: "center",
-    gap: theme.spacing(2),
+    gap: theme.spacing(2)
   },
   pageTitle: {
     fontSize: "1.5rem",
     fontWeight: 700,
     margin: 0,
-    lineHeight: "2.5rem",
-  },
+    lineHeight: "2.5rem"
+  }
 }));
 
 const ActivitiesPanelHeader = ({ setOpenLogHoliday, setOpenNewMission }) => {

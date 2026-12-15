@@ -6,7 +6,7 @@ import { loadActivitiesData } from "../../utils/activities";
 import { ADMIN_ACTIONS } from "../../store/reducers/root";
 import useLoadMoreWorkDays from "./useLoadMoreWorkDays";
 
-const withLocalLoadingScreen = (setLoading) => async (sync) => {
+const withLocalLoadingScreen = setLoading => async sync => {
   setLoading(true);
   try {
     await sync();
@@ -29,12 +29,12 @@ export const useActivitiesData = () => {
   const [companies, setCompanies] = useState([]);
   const lastValidDateRangeRef = useRef({
     minDate: adminStore.activitiesFilters.minDate,
-    maxDate: adminStore.activitiesFilters.maxDate,
+    maxDate: adminStore.activitiesFilters.maxDate
   });
   const minDateOfFetchedData = adminStore.minWorkDaysDate;
 
-  const employeeFilterUserIds = users.some((u) => u.selected)
-    ? users.filter((u) => u.selected).map((u) => u.id)
+  const employeeFilterUserIds = users.some(u => u.selected)
+    ? users.filter(u => u.selected).map(u => u.id)
     : null;
   const employeeFilterKey =
     employeeFilterUserIds?.slice().sort().join(",") ?? "";
@@ -42,7 +42,7 @@ export const useActivitiesData = () => {
   const { isLoadingMoreWorkDays, loadMoreWorkDays } = useLoadMoreWorkDays({
     minDate,
     maxDate,
-    userIds: employeeFilterUserIds,
+    userIds: employeeFilterUserIds
   });
 
   const isDateRangeValid = useCallback((start, end) => {
@@ -51,7 +51,7 @@ export const useActivitiesData = () => {
     }
 
     const daysDiff = Math.ceil(
-      (new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24),
+      (new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24)
     );
     return daysDiff <= 365;
   }, []);
@@ -67,18 +67,16 @@ export const useActivitiesData = () => {
     }
     adminStore.dispatch({
       type: ADMIN_ACTIONS.updateActivitiesFilters,
-      payload: { maxDate },
+      payload: { maxDate }
     });
   }, [maxDate, minDate, isDateRangeValid]);
 
   useEffect(() => {
     if (adminCompanies) {
-      const newCompaniesWithCurrentSelectionStatus = adminCompanies.map(
-        (c) => ({
-          ...c,
-          selected: c.id === adminStore.companyId,
-        }),
-      );
+      const newCompaniesWithCurrentSelectionStatus = adminCompanies.map(c => ({
+        ...c,
+        selected: c.id === adminStore.companyId
+      }));
       setCompanies(newCompaniesWithCurrentSelectionStatus);
     }
   }, [adminCompanies]);
@@ -87,7 +85,7 @@ export const useActivitiesData = () => {
     if (minDate) {
       adminStore.dispatch({
         type: ADMIN_ACTIONS.updateActivitiesFilters,
-        payload: { minDate },
+        payload: { minDate }
       });
     }
   }, [minDate]);
@@ -117,7 +115,7 @@ export const useActivitiesData = () => {
       minDate,
       maxDate,
       reset: true,
-      userIds: employeeFilterUserIds,
+      userIds: employeeFilterUserIds
     });
 
   const prevDateRangeRef = useRef({ minDate, maxDate });
@@ -189,6 +187,6 @@ export const useActivitiesData = () => {
     loadMoreWorkDays,
     company,
     companies,
-    appliedDateRange,
+    appliedDateRange
   };
 };

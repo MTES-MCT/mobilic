@@ -27,7 +27,7 @@ export function useControlBulletinActions({
   }, [controlData?.deliveredByHand]);
 
   const saveHandDeliveryStatus = React.useCallback(
-    async (delivered) => {
+    async delivered => {
       try {
         if (!controlId) {
           return;
@@ -46,7 +46,7 @@ export function useControlBulletinActions({
           response?.data?.controllerUpdateDeliveryStatus &&
           onControlDataUpdate
         ) {
-          onControlDataUpdate((prevData) => ({
+          onControlDataUpdate(prevData => ({
             ...prevData,
             ...response.data.controllerUpdateDeliveryStatus,
             controlBulletin: {
@@ -72,7 +72,7 @@ export function useControlBulletinActions({
   );
 
   const handleHandDeliveredChange = React.useCallback(
-    (e) => {
+    e => {
       const newValue = e.target.checked;
       setHandDelivered(newValue);
       saveHandDeliveryStatus(newValue);
@@ -87,7 +87,7 @@ export function useControlBulletinActions({
       try {
         await alerts.withApiErrorHandling(async () => {
           const variables = {
-            controlId: controlId.toString(),
+            controlId: controlId.toString()
           };
 
           if (emails) {
@@ -109,7 +109,7 @@ export function useControlBulletinActions({
             success = true;
 
             if (onControlDataUpdate) {
-              onControlDataUpdate((prevData) => ({
+              onControlDataUpdate(prevData => ({
                 ...prevData,
                 sentToAdmin: forAdmin ? true : prevData?.sentToAdmin,
                 sentToDriver: !forAdmin ? true : prevData?.sentToDriver
@@ -141,7 +141,7 @@ export function useControlBulletinActions({
   );
 
   const handleHandDeliveryConfirm = React.useCallback(
-    async (delivered) => {
+    async delivered => {
       setHandDelivered(delivered);
       await saveHandDeliveryStatus(delivered);
       setIsHandDeliveryModalOpen(false);
@@ -150,7 +150,7 @@ export function useControlBulletinActions({
   );
 
   const handleHandDeliveryConfirmWithoutClose = React.useCallback(
-    async (delivered) => {
+    async delivered => {
       setHandDelivered(delivered);
       await saveHandDeliveryStatus(delivered);
     },

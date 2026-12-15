@@ -11,22 +11,22 @@ import CloseButton from "../../../common/CloseButton";
 import {
   buildLogLocationPayloadFromAddress,
   CREATE_MISSION_MUTATION,
-  LOG_LOCATION_MUTATION,
+  LOG_LOCATION_MUTATION
 } from "common/utils/apiQueries/missions";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   missionTitle: {
     margin: 0,
     marginRight: theme.spacing(4),
     fontSize: "2em",
-    fontWeight: "bold",
+    fontWeight: "bold"
   },
   missionTitleContainer: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: theme.spacing(3),
-  },
+    padding: theme.spacing(3)
+  }
 }));
 
 const NewMissionDrawer = ({ open, onClose }) => {
@@ -54,7 +54,7 @@ const NewMissionDrawer = ({ open, onClose }) => {
         disableKilometerReading={true}
         withDay={true}
         withEndLocation={true}
-        handleSubmit={async (missionInfos) =>
+        handleSubmit={async missionInfos =>
           await alerts.withApiErrorHandling(async () => {
             const missionResponse = await api.graphQlMutate(
               CREATE_MISSION_MUTATION,
@@ -68,8 +68,8 @@ const NewMissionDrawer = ({ open, onClose }) => {
                   ? missionInfos.vehicle.registrationNumber
                   : null,
                 pastRegistrationJustification:
-                  missionInfos.pastRegistrationJustification,
-              },
+                  missionInfos.pastRegistrationJustification
+              }
             );
             const mission = missionResponse.data.activities.createMission;
             const startLocationResponse = api
@@ -78,10 +78,10 @@ const NewMissionDrawer = ({ open, onClose }) => {
                 buildLogLocationPayloadFromAddress(
                   missionInfos.address,
                   mission.id,
-                  true,
-                ),
+                  true
+                )
               )
-              .then((response) => response.data.activities.logLocation);
+              .then(response => response.data.activities.logLocation);
 
             const endLocationResponse = api
               .graphQlMutate(
@@ -89,10 +89,10 @@ const NewMissionDrawer = ({ open, onClose }) => {
                 buildLogLocationPayloadFromAddress(
                   missionInfos.endAddress,
                   mission.id,
-                  false,
-                ),
+                  false
+                )
               )
-              .then((response) => response.data.activities.logLocation);
+              .then(response => response.data.activities.logLocation);
 
             await Promise.all([startLocationResponse, endLocationResponse]);
             history.push("/admin/activities");

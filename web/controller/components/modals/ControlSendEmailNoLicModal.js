@@ -81,30 +81,29 @@ export default function ControlSendEmailNoLicModal({
             {getSentStatusMessage()}
           </Typography>
 
-          {
-            (!sentToDriver && !sentToAdmin) && (
-              <Notice
-                title="Une fois envoyé, le bulletin ne pourra plus être modifié."
-                severity="warning"
-                iconDisplayed
-                style={{ marginBottom: "2rem" }}
-              />
-            )
-          }
+          {!sentToDriver && !sentToAdmin && (
+            <Notice
+              title="Une fois envoyé, le bulletin ne pourra plus être modifié."
+              severity="warning"
+              iconDisplayed
+              style={{ marginBottom: "2rem" }}
+            />
+          )}
 
           <Box mb="1.5rem">
             <Checkbox
               size="small"
               options={[
                 {
-                  label: "Le bulletin a été remis au conducteur au format papier",
+                  label:
+                    "Le bulletin a été remis au conducteur au format papier",
                   nativeInputProps: {
                     checked: handDelivered,
                     onChange: e => {
                       handleHandDeliveredChange(e);
                     },
                     disabled: sentToDriver
-                  },
+                  }
                 }
               ]}
             />
@@ -137,10 +136,7 @@ export default function ControlSendEmailNoLicModal({
           >
             Annuler
           </Button>
-          <Button
-            onClick={handleSubmit}
-            disabled={isLoading}
-          >
+          <Button onClick={handleSubmit} disabled={isLoading}>
             {isLoading ? "Envoi..." : "Envoyer le bulletin"}
           </Button>
         </>

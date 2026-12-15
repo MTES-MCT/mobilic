@@ -42,7 +42,8 @@ export function useActivityHistory({
 
   // fetch persisted history
   React.useEffect(() => {
-    if (!mission || !cacheContradictoryInfoInStore || historyLoadedRef.current) return;
+    if (!mission || !cacheContradictoryInfoInStore || historyLoadedRef.current)
+      return;
     historyLoadedRef.current = true;
 
     async function loadHistory() {
@@ -55,13 +56,16 @@ export function useActivityHistory({
         const dismissed = resources
           .filter(
             r =>
-              r.type === MISSION_RESOURCE_TYPES.activity && r.resource.dismissedAt
+              r.type === MISSION_RESOURCE_TYPES.activity &&
+              r.resource.dismissedAt
           )
           .map(r => r.resource);
         setDismissedActivities(dismissed);
         const grouped = {};
         activityEvents
-          .filter(e => isTimeShift(e) || e.type === "DELETE" || isRetroactiveCreate(e))
+          .filter(
+            e => isTimeShift(e) || e.type === "DELETE" || isRetroactiveCreate(e)
+          )
           .forEach(event => {
             const id = event.resourceId;
             if (!grouped[id]) grouped[id] = [];
@@ -108,7 +112,11 @@ export function useActivityHistory({
           submitter: null,
           __virtual: true,
           after: null,
-          before: { startTime: a.startTime, endTime: a.endTime, type: activityType },
+          before: {
+            startTime: a.startTime,
+            endTime: a.endTime,
+            type: activityType
+          },
           context: a.__virtualContext
         });
       } else if (a.__virtualAction === "create") {
@@ -119,7 +127,11 @@ export function useActivityHistory({
           time: timestamp,
           submitter: null,
           __virtual: true,
-          after: { startTime: a.startTime, endTime: a.endTime, type: activityType },
+          after: {
+            startTime: a.startTime,
+            endTime: a.endTime,
+            type: activityType
+          },
           before: null,
           context: a.__virtualContext
         });
@@ -237,35 +249,71 @@ export function useActivityHistory({
       const prevPersistedEvents = historyByActivityId[prev.id] || [];
       const nextPersistedEvents = historyByActivityId[next.id] || [];
 
-      const prevEndChanged = prev.__tagType === "AJOUT"
-        || prev.__virtualAction === "create"
-        || (prev.__virtualEdits || []).some(e => e.before?.endTime !== e.after?.endTime)
-        || prevPersistedEvents.some(e => e.type === "UPDATE" && e.before?.endTime !== e.after?.endTime);
-      const nextStartChanged = next.__tagType === "AJOUT"
-        || next.__virtualAction === "create"
-        || (next.__virtualEdits || []).some(e => e.before?.startTime !== e.after?.startTime)
-        || nextPersistedEvents.some(e => e.type === "UPDATE" && e.before?.startTime !== e.after?.startTime);
+      const prevEndChanged =
+        prev.__tagType === "AJOUT" ||
+        prev.__virtualAction === "create" ||
+        (prev.__virtualEdits || []).some(
+          e => e.before?.endTime !== e.after?.endTime
+        ) ||
+        prevPersistedEvents.some(
+          e => e.type === "UPDATE" && e.before?.endTime !== e.after?.endTime
+        );
+      const nextStartChanged =
+        next.__tagType === "AJOUT" ||
+        next.__virtualAction === "create" ||
+        (next.__virtualEdits || []).some(
+          e => e.before?.startTime !== e.after?.startTime
+        ) ||
+        nextPersistedEvents.some(
+          e => e.type === "UPDATE" && e.before?.startTime !== e.after?.startTime
+        );
 
       // fallback: if the activity is modified but has no events (split case), treat as changed
-      const prevSplitFallback = !prevEndChanged && prev.__hasModification && prev.__virtualAction === "edit" && prevPersistedEvents.length === 0;
-      const nextSplitFallback = !nextStartChanged && next.__hasModification && next.__virtualAction === "edit" && nextPersistedEvents.length === 0;
+      const prevSplitFallback =
+        !prevEndChanged &&
+        prev.__hasModification &&
+        prev.__virtualAction === "edit" &&
+        prevPersistedEvents.length === 0;
+      const nextSplitFallback =
+        !nextStartChanged &&
+        next.__hasModification &&
+        next.__virtualAction === "edit" &&
+        nextPersistedEvents.length === 0;
 
-      if (!prevEndChanged && !nextStartChanged && !prevSplitFallback && !nextSplitFallback) return;
+      if (
+        !prevEndChanged &&
+        !nextStartChanged &&
+        !prevSplitFallback &&
+        !nextSplitFallback
+      )
+        return;
 
       // determine AJOUT vs MODIFICATION: did the gap exist before?
-      const prevOriginalEnd = (prev.__virtualEdits || []).find(e => e.before?.endTime !== e.after?.endTime)?.before?.endTime
-        ?? prevPersistedEvents.find(e => e.type === "UPDATE" && e.before?.endTime !== e.after?.endTime)?.before?.endTime
-        ?? prev.endTime;
-      const nextOriginalStart = (next.__virtualEdits || []).find(e => e.before?.startTime !== e.after?.startTime)?.before?.startTime
-        ?? nextPersistedEvents.find(e => e.type === "UPDATE" && e.before?.startTime !== e.after?.startTime)?.before?.startTime
-        ?? next.startTime;
+      const prevOriginalEnd =
+        (prev.__virtualEdits || []).find(
+          e => e.before?.endTime !== e.after?.endTime
+        )?.before?.endTime ??
+        prevPersistedEvents.find(
+          e => e.type === "UPDATE" && e.before?.endTime !== e.after?.endTime
+        )?.before?.endTime ??
+        prev.endTime;
+      const nextOriginalStart =
+        (next.__virtualEdits || []).find(
+          e => e.before?.startTime !== e.after?.startTime
+        )?.before?.startTime ??
+        nextPersistedEvents.find(
+          e => e.type === "UPDATE" && e.before?.startTime !== e.after?.startTime
+        )?.before?.startTime ??
+        next.startTime;
 
       // if adjacent activity was created by manager or we hit the split fallback → gap is new (AJOUT)
-      const isNewGap = prevSplitFallback || nextSplitFallback
-        || prev.__virtualAction === "create"
-        || next.__virtualAction === "create"
-        || prev.__tagType === "AJOUT"
-        || next.__tagType === "AJOUT";
+      const isNewGap =
+        prevSplitFallback ||
+        nextSplitFallback ||
+        prev.__virtualAction === "create" ||
+        next.__virtualAction === "create" ||
+        prev.__tagType === "AJOUT" ||
+        next.__tagType === "AJOUT";
       const hadGap = isNewGap ? false : prevOriginalEnd < nextOriginalStart;
 
       entry.__hasModification = true;

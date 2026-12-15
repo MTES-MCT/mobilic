@@ -21,11 +21,8 @@ export function ControlBulletinFormStep3({
   onModifyInfractions,
   isMinistryOfInterior
 }) {
-  const {
-    groupedAlerts,
-    isReportingInfractions,
-    setIsReportingInfractions
-  } = useInfractions();
+  const { groupedAlerts, isReportingInfractions, setIsReportingInfractions } =
+    useInfractions();
   const { controlData, canDownloadBDC } = useControl();
 
   const groupedAlertsToDisplay = React.useMemo(() => {
@@ -66,9 +63,7 @@ export function ControlBulletinFormStep3({
             ? "Renseigner son RIO est obligatoire"
             : "Numéro présent sur votre carte contrôleur"
         }
-        state={
-          isMinistryOfInterior && !grecoId ? "error" : "default"
-        }
+        state={isMinistryOfInterior && !grecoId ? "error" : "default"}
         stateRelatedMessage={
           isMinistryOfInterior && !grecoId
             ? "Le matricule est obligatoire pour télécharger le bulletin de contrôle"

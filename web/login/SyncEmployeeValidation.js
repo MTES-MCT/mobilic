@@ -18,7 +18,7 @@ import {
   THIRD_PARTY_CLIENT_EMPLOYMENT_QUERY
 } from "common/utils/apiQueries/auth";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   container: {
     textAlign: "left",
     paddingRight: theme.spacing(12),
@@ -94,7 +94,7 @@ export function SyncEmployeeValidation() {
           !user?.hasConfirmedEmail || !user?.hasActivatedEmail
         );
       } catch (err) {
-        const errorMessage = formatApiError(err, (gqlError) => {
+        const errorMessage = formatApiError(err, gqlError => {
           if (graphQLErrorMatchesCode(gqlError, "AUTHORIZATION_ERROR")) {
             return "Paramètres invalides. Veuillez suivre le lien d'activation inclus dans le mail reçu. Si le problème persiste, contactez votre éditeur de logiciel.";
           }
@@ -234,7 +234,7 @@ export function SyncEmployeeValidation() {
                     disabled={mustAcceptAccountCreation}
                     size="small"
                     className={classes.validationButton}
-                    onClick={async (e) => {
+                    onClick={async e => {
                       e.stopPropagation();
                       await confirmTokenGeneration();
                     }}

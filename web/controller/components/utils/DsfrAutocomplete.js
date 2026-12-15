@@ -51,7 +51,7 @@ export function DsfrAutocomplete({
           // Ignore JSON parse errors
         }
       }
-      
+
       if (typeof fieldValue === "object" && fieldValue.label) {
         return options.find(opt => opt.label === fieldValue.label) || null;
       }

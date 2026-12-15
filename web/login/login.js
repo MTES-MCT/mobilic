@@ -38,10 +38,10 @@ function startLoginToDashboardTransaction() {
     name: "admin.login_to_dashboard_ready",
     op: "navigation"
   });
-  Sentry.configureScope((scope) => scope.setSpan(transaction));
+  Sentry.configureScope(scope => scope.setSpan(transaction));
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   forgotPasswordLink: {
     marginBottom: theme.spacing(2)
   },
@@ -77,7 +77,7 @@ export default function Login() {
   const history = useHistory();
   const classes = useStyles();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setErrorMessage(null);
     setLoading(true);
@@ -102,7 +102,7 @@ export default function Login() {
         await store.updateUserIdAndInfo();
       },
       "login",
-      (graphQLError) => {
+      graphQLError => {
         if (graphQLErrorMatchesCode(graphQLError, "AUTHENTICATION_ERROR")) {
           return "Identifiants incorrects.";
         }
@@ -155,7 +155,7 @@ export default function Login() {
           await store.updateUserIdAndInfo();
         },
         "login",
-        (graphQLError) => {
+        graphQLError => {
           if (graphQLErrorMatchesCode(graphQLError, "AUTHENTICATION_ERROR")) {
             setTotpCode("");
             return "Code de vérification invalide ou expiré.";
@@ -164,9 +164,7 @@ export default function Login() {
             setTotpStep(false);
             setChallengeToken(null);
             setTotpCode("");
-            setErrorMessage(
-              "Trop de tentatives. Veuillez vous reconnecter."
-            );
+            setErrorMessage("Trop de tentatives. Veuillez vous reconnecter.");
             return "Compte temporairement bloqué.";
           }
         }
@@ -194,8 +192,7 @@ export default function Login() {
               />
               <Typography variant="body1" sx={{ mb: 3 }}>
                 Saisissez le code à 6 chiffres généré par votre application
-                d'authentification (Google Authenticator, Authy,
-                Bitwarden…).
+                d'authentification (Google Authenticator, Authy, Bitwarden…).
               </Typography>
               <Box my={1}>
                 <form
@@ -206,7 +203,7 @@ export default function Login() {
                   <OtpInput
                     label="Code de vérification"
                     value={totpCode}
-                    onChange={(code) => {
+                    onChange={code => {
                       setTotpCode(code);
                       if (errorMessage) setErrorMessage(null);
                       if (code.length === 6) handleTotpSubmit(null, code);
@@ -223,10 +220,7 @@ export default function Login() {
                     </Typography>
                   )}
                   {errorMessage && (
-                    <div
-                      className="fr-error-text fr-mt-2w"
-                      role="alert"
-                    >
+                    <div className="fr-error-text fr-mt-2w" role="alert">
                       {errorMessage}
                     </div>
                   )}
@@ -293,7 +287,7 @@ export default function Login() {
                   nativeInputProps={{
                     autoComplete: "current-password",
                     value: password,
-                    onChange: (e) => setPassword(e.target.value)
+                    onChange: e => setPassword(e.target.value)
                   }}
                   required
                 />
@@ -318,7 +312,7 @@ export default function Login() {
                   <Typography className={classes.forgotPasswordLink}>
                     <Link
                       href="/request_reset_password"
-                      onClick={(e) => {
+                      onClick={e => {
                         e.preventDefault();
                         history.push("/request_reset_password");
                       }}

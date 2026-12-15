@@ -96,7 +96,7 @@ export function ControllerControlBottomMenu({
   });
 
   const handleSendNoLic = React.useCallback(
-    async (emailAddress, forAdmin=true) => {
+    async (emailAddress, forAdmin = true) => {
       const success = await handleSend([emailAddress], forAdmin);
       if (success && setControlData) {
         if (forAdmin) {
@@ -127,8 +127,7 @@ export function ControllerControlBottomMenu({
         <Typography variant="h5" component="h2">
           Bulletin de contrôle
         </Typography>
-        {
-          (!sentToAdmin && !sentToDriver) && (
+        {!sentToAdmin && !sentToDriver && (
           <Button
             priority={bulletinExists ? "tertiary" : "primary"}
             size="small"
@@ -140,8 +139,7 @@ export function ControllerControlBottomMenu({
           >
             {bulletinExists ? "Modifier" : "Créer"}
           </Button>
-          )
-        }
+        )}
       </TitleContainer>
 
       {bulletinExists ? (
@@ -164,7 +162,10 @@ export function ControllerControlBottomMenu({
               <Typography variant="h6">Bulletin {controlId}</Typography>
               <Description noMargin>
                 modifié le{" "}
-                {formatDateTime(controlData.controlBulletinUpdateTime, true)}{" "}
+                {formatDateTime(
+                  controlData.controlBulletinUpdateTime,
+                  true
+                )}{" "}
               </Description>
             </Box>
           </Box>
@@ -183,7 +184,7 @@ export function ControllerControlBottomMenu({
                     checked: handDelivered,
                     onChange: handleHandDeliveredChange,
                     disabled: sentToDriver
-                  },
+                  }
                 }
               ]}
             />

@@ -20,7 +20,7 @@ export function ValidateMissionButton({ mission, user }) {
     <LoadingButton
       priority="secondary"
       size="small"
-      onClick={async (e) => {
+      onClick={async e => {
         e.stopPropagation();
         trackEvent(VALIDATE_MISSION_IN_VALIDATION_PANEL);
         try {
@@ -50,8 +50,9 @@ export function ValidateMissionButton({ mission, user }) {
 }
 
 ValidateMissionButton.propTypes = {
-  mission: PropTypes.shape({ id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]) })
-    .isRequired,
+  mission: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.number, PropTypes.string])
+  }).isRequired,
   user: PropTypes.shape({
     id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired
   }).isRequired

@@ -58,14 +58,14 @@ export default function ImpersonationSearch() {
     );
     const page = response.data.searchUsersForImpersonation;
     if (append) {
-      setResults((prev) => [...prev, ...(page.results || [])]);
+      setResults(prev => [...prev, ...(page.results || [])]);
     } else {
       setResults(page.results || []);
     }
     setHasMore(page.hasMore);
   };
 
-  const handleSearch = async (e) => {
+  const handleSearch = async e => {
     if (e) e.preventDefault();
     if (searchInput.length < 3) return;
     setLoading(true);
@@ -85,7 +85,7 @@ export default function ImpersonationSearch() {
     setLoadingMore(false);
   };
 
-  const handleImpersonate = async (userId) => {
+  const handleImpersonate = async userId => {
     setImpersonating(true);
     try {
       await alerts.withApiErrorHandling(async () => {
@@ -123,14 +123,20 @@ export default function ImpersonationSearch() {
                   justifyContent: "center"
                 }}
               >
-                <Box sx={{ flex: 1, maxWidth: 500, "& .fr-input-group": { mb: 0 } }}>
+                <Box
+                  sx={{
+                    flex: 1,
+                    maxWidth: 500,
+                    "& .fr-input-group": { mb: 0 }
+                  }}
+                >
                   <Input
                     label=""
                     nativeInputProps={{
                       placeholder:
                         "Email, nom, prénom ou SIREN (min. 3 caractères)",
                       value: searchInput,
-                      onChange: (e) => setSearchInput(e.target.value)
+                      onChange: e => setSearchInput(e.target.value)
                     }}
                   />
                 </Box>
@@ -156,11 +162,11 @@ export default function ImpersonationSearch() {
                   noCaption
                   bordered
                   headers={["Nom", "Email", "Entreprise (SIREN)", "Action"]}
-                  data={results.map((user) => [
+                  data={results.map(user => [
                     `${user.firstName} ${user.lastName}`,
                     user.email,
                     user.companies
-                      .map((c) => `${c.name} (${c.siren || "—"})`)
+                      .map(c => `${c.name} (${c.siren || "—"})`)
                       .join(", ") || "—",
                     <Button
                       key={user.id}

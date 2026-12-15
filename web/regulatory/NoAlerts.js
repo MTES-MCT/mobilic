@@ -4,13 +4,13 @@ import Typography from "@mui/material/Typography";
 import { makeStyles } from "@mui/styles";
 import { fr } from "@codegouvfr/react-dsfr";
 
-const useStyles = makeStyles((theme) => ({
-  card: (employeeView) => ({
+const useStyles = makeStyles(theme => ({
+  card: employeeView => ({
     backgroundColor: employeeView
       ? fr.colors.decisions.text.inverted.success.default
       : "white",
-    padding: theme.spacing(2),
-  }),
+    padding: theme.spacing(2)
+  })
 }));
 
 export function NoAlerts({ employeeView = false }) {

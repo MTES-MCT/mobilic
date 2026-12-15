@@ -20,13 +20,13 @@ export const RegulatoryRespectChart = () => {
   const { summary } = useRegulatoryAlertsSummaryContext();
   const [selectedView, setSelectedView] = useState("chart");
   const data = [...summary.dailyAlerts, ...summary.weeklyAlerts]
-    .filter((alert) => alert.alertsType in ALERT_COLORS)
-    .map((alert) => ({
+    .filter(alert => alert.alertsType in ALERT_COLORS)
+    .map(alert => ({
       name: PRETTY_LABELS[alert.alertsType],
       value: alert.nbAlerts,
       fill: ALERT_COLORS[alert.alertsType]
     }))
-    .filter((d) => d.value > 0);
+    .filter(d => d.value > 0);
 
   if (data.length === 0) {
     return;
@@ -47,7 +47,7 @@ export const RegulatoryRespectChart = () => {
       ) : (
         <Box paddingX={4}>
           <Table
-            data={data.map((d) => [d.name, d.value])}
+            data={data.map(d => [d.name, d.value])}
             headers={["Alerte", "Nombre"]}
           />
         </Box>

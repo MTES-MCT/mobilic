@@ -25,7 +25,7 @@ export default function UpdatePasswordModal() {
       ? "Le mot de passe n'est pas identique"
       : null;
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setLoading(true);
     await alerts.withApiErrorHandling(async () => {

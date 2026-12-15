@@ -26,22 +26,22 @@ const useLoadMoreWorkDays = ({ minDate, maxDate, userIds }) => {
       adminStore,
       alerts,
       api,
-      withLoadingScreen: async (sync) => await sync(),
+      withLoadingScreen: async sync => await sync(),
       minDate,
       maxDate,
       reset: false,
-      userIds,
+      userIds
     })
       .finally(() => {
         isFetchingMoreWorkDaysRef.current = false;
         setIsLoadingMoreWorkDays(false);
       })
-      .catch((err) => console.error(err));
+      .catch(err => console.error(err));
   };
 
   return {
     isLoadingMoreWorkDays,
-    loadMoreWorkDays,
+    loadMoreWorkDays
   };
 };
 

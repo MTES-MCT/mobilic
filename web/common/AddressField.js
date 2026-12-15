@@ -13,7 +13,10 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Notice from "./Notice";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { isInputSearchable } from "./utils/geoplateforme";
-import { useGeoplateforme, useGeoplateforme_Reverse } from "./utils/useGeoplateforme";
+import {
+  useGeoplateforme,
+  useGeoplateforme_Reverse
+} from "./utils/useGeoplateforme";
 
 const useStyles = makeStyles(theme => ({
   geolocationButton: {
@@ -52,15 +55,16 @@ export function AddressField({
     endpoint: "search",
     inputValue,
     params: {},
-    resultMapper: (json) => json.features || [],
+    resultMapper: json => json.features || [],
     enabled: isInputSearchable(inputValue)
   });
 
-  const { options: reverseOptions, loading: reverseLoading } = useGeoplateforme_Reverse({
-    position: currentPosition,
-    resultMapper: (json) => json.features || [],
-    enabled: !!currentPosition && !isInputSearchable(inputValue)
-  });
+  const { options: reverseOptions, loading: reverseLoading } =
+    useGeoplateforme_Reverse({
+      position: currentPosition,
+      resultMapper: json => json.features || [],
+      enabled: !!currentPosition && !isInputSearchable(inputValue)
+    });
 
   const options = React.useMemo(() => {
     if (inputValue === "" && !currentPosition) {
@@ -70,7 +74,14 @@ export function AddressField({
       return reverseOptions.concat(detaultOptions());
     }
     return searchOptions;
-  }, [inputValue, currentPosition, searchOptions, reverseOptions, value, defaultAddresses]);
+  }, [
+    inputValue,
+    currentPosition,
+    searchOptions,
+    reverseOptions,
+    value,
+    defaultAddresses
+  ]);
 
   const loading = searchLoading || reverseLoading;
 
@@ -84,7 +95,8 @@ export function AddressField({
       groupBy={
         isInputSearchable(inputValue)
           ? null
-          : option => option.default ? "Adresses enregistrées" : "Adresses proches"
+          : option =>
+              option.default ? "Adresses enregistrées" : "Adresses proches"
       }
       getOptionLabel={option => {
         if (typeof option === "string") {

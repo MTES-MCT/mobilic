@@ -9,7 +9,7 @@ import {
 
 // Tells whether a mission's activities were added, edited, or deleted
 // after the fact, rather than tracked live ("AJOUT" | "MODIFICATION" | "SUPPRESSION" | null).
-export const useLastMissionEditType = (mission) => {
+export const useLastMissionEditType = mission => {
   const api = useApi();
   const alerts = useSnackbarAlerts();
   const cacheContradictoryInfoInStore = useCacheContradictoryInfoInPwaStore();

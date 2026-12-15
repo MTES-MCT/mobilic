@@ -13,17 +13,17 @@ import {
   ToValidateTag,
   WaitingTag,
   ValidatedTag,
-  DeletedTag,
+  DeletedTag
 } from "./Tags";
 import { MISSION_STATUS } from "../utils/missionsStatus";
 import {
   formatCompleteDayOfWeekAndDay,
   isoFormatLocalDate,
   MONDAY,
-  textualPrettyFormatDay,
+  textualPrettyFormatDay
 } from "common/utils/time";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   container: {
     backgroundColor: fr.colors.decisions.background.default.grey.hover,
     paddingTop: theme.spacing(3),
@@ -51,8 +51,8 @@ const useStyles = makeStyles((theme) => ({
     color: fr.colors.decisions.background.flat.blueFrance.default,
     marginTop: theme.spacing(1),
     fontSize: "1.75rem",
-    fontWeight: "bold",
-  },
+    fontWeight: "bold"
+  }
 }));
 
 const WorkerName = ({ name }) => {
@@ -100,10 +100,10 @@ export const DayDrawerHeader = ({
   stillRunning,
   noAdminValidation,
   isDayHoliday = false,
-  onClose,
+  onClose
 }) => {
   const classes = useStyles();
-  const formattedDay = formatCompleteDayOfWeekAndDay(periodStart)
+  const formattedDay = formatCompleteDayOfWeekAndDay(periodStart);
   const alertsDay = isoFormatLocalDate(periodStart);
   const isStartOfWeek = new Date(periodStart * 1000).getDay() === MONDAY;
   return (
@@ -114,13 +114,13 @@ export const DayDrawerHeader = ({
           {formattedDay}
         </Typography>
         {!isDayHoliday && (
-        <GenericRegulatoryAlerts
-          userId={userId}
-          day={alertsDay}
-          includeWeeklyAlerts={isStartOfWeek}
-          stillRunning={stillRunning}
-          noAdminValidation={noAdminValidation}
-        />
+          <GenericRegulatoryAlerts
+            userId={userId}
+            day={alertsDay}
+            includeWeeklyAlerts={isStartOfWeek}
+            stillRunning={stillRunning}
+            noAdminValidation={noAdminValidation}
+          />
         )}
       </>
     </DrawerHeader>
@@ -133,7 +133,7 @@ export const MissionDrawerHeader = ({
   onEditMissionName,
   doesMissionSpanOnMultipleDays = false,
   day,
-  onClose,
+  onClose
 }) => {
   const classes = useStyles();
   const { name: missionName, isHoliday, startTime } = mission;

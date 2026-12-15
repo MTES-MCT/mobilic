@@ -4,7 +4,12 @@ import { loadCompanyTeams } from "./loadCompaniesData";
 export const NO_TEAM_ID = -1;
 export const NO_TEAMS_LABEL = "Aucun groupe";
 
-export async function loadTeamsData({ adminStore, alerts, api, withLoadingScreen }) {
+export async function loadTeamsData({
+  adminStore,
+  alerts,
+  api,
+  withLoadingScreen
+}) {
   const companyId = adminStore.companyId;
   if (companyId) {
     await withLoadingScreen(

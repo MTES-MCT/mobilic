@@ -28,19 +28,19 @@ export function TeamFilter({
 
   const handleChange = (event, value) => {
     const selectedIds = multiple
-      ? value.map((u) => u.id)
+      ? value.map(u => u.id)
       : value
         ? [value.id]
         : [];
     setTeams(
-      teams.map((u) => ({
+      teams.map(u => ({
         ...u,
         selected: selectedIds.includes(u.id)
       }))
     );
   };
 
-  const selectedTeams = teams.filter((team) => team.selected);
+  const selectedTeams = teams.filter(team => team.selected);
 
   const value = useMemo(() => {
     if (multiple) {
@@ -58,9 +58,11 @@ export function TeamFilter({
       options={orderBy(teams, [orderByProperty])}
       limitTags={1}
       size={size}
-      popupIcon={<span className="fr-icon-arrow-down-s-line" aria-hidden="true" />}
+      popupIcon={
+        <span className="fr-icon-arrow-down-s-line" aria-hidden="true" />
+      }
       disableCloseOnSelect={multiple}
-      getOptionLabel={(option) => option.name}
+      getOptionLabel={option => option.name}
       renderOption={(props, option) => (
         <li {...props} className={`${props.className} ${classes.dsfrOption}`}>
           {multiple && (
@@ -75,7 +77,7 @@ export function TeamFilter({
       )}
       value={value}
       onChange={handleSelect || handleChange}
-      renderInput={(params) => (
+      renderInput={params => (
         <TextField
           className={classes.formControl}
           {...params}

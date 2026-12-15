@@ -7,7 +7,7 @@ import { makeStyles } from "@mui/styles";
 import CloseIcon from "@mui/icons-material/Close";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   green: {
     color: theme.palette.success.main
   },

@@ -13,7 +13,7 @@ const BUSINESS_OPTIONS = {
   TRM: [
     { value: "LONG_DISTANCE", label: "Longue distance" },
     { value: "SHORT_DISTANCE", label: "Courte distance" },
-    { value: "SHIPPING", label: "Messagerie, Fonds et valeur" },
+    { value: "SHIPPING", label: "Messagerie, Fonds et valeur" }
   ],
   TRV: [
     { value: "FREQUENT", label: "Lignes régulières" },
@@ -25,7 +25,7 @@ const BUSINESS_OPTIONS = {
   ],
   DEM: [
     { value: "LONG_DISTANCE", label: "Longue distance" },
-    { value: "SHORT_DISTANCE", label: "Courte distance" },
+    { value: "SHORT_DISTANCE", label: "Courte distance" }
   ]
 };
 
@@ -78,7 +78,10 @@ export function BusinessType({
         : ""
     );
   }, [transportType]);
-  React.useEffect(() => onChangeBusinessType({ transportType, businessType }), [transportType, businessType]);
+  React.useEffect(
+    () => onChangeBusinessType({ transportType, businessType }),
+    [transportType, businessType]
+  );
 
   const isSmDown = useIsWidthDown("sm");
 

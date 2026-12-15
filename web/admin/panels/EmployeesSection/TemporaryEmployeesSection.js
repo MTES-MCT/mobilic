@@ -8,35 +8,35 @@ import Notice from "../../../common/Notice";
 import { formatPersonName } from "common/utils/coworkers";
 import { frenchFormatDateStringOrTimeStamp } from "common/utils/time";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: "flex",
     flexDirection: "column",
-    gap: theme.spacing(2),
+    gap: theme.spacing(2)
   },
   terminatedEmployment: {
-    color: theme.palette.text.disabled,
+    color: theme.palette.text.disabled
   },
   extendLink: {
-    marginLeft: theme.spacing(1),
+    marginLeft: theme.spacing(1)
   },
   tooltipOverflow: {
     "& .MuiTableContainer-root": {
-      overflowY: "visible !important",
+      overflowY: "visible !important"
     },
     "& .ReactVirtualized__Table": {
-      overflow: "visible !important",
+      overflow: "visible !important"
     },
     "& .ReactVirtualized__Grid": {
-      overflow: "visible !important",
+      overflow: "visible !important"
     },
     "& .ReactVirtualized__Grid__innerScrollContainer": {
-      overflow: "visible !important",
+      overflow: "visible !important"
     },
     "& .fr-tooltip.fr-placement": {
-      zIndex: 1100,
-    },
-  },
+      zIndex: 1100
+    }
+  }
 }));
 
 const TemporaryEmployeesSection = ({
@@ -44,7 +44,7 @@ const TemporaryEmployeesSection = ({
   temporaryEmployments,
   temporaryEndingSoon,
   handleUpdateEndDate,
-  containerRef,
+  containerRef
 }) => {
   const classes = useStyles();
   const tableClasses = useAugmentedTableStyles();
@@ -86,7 +86,7 @@ const TemporaryEmployeesSection = ({
       <CollapsibleSectionHeader
         label="Salariés temporaires"
         open={open}
-        onToggle={() => setOpen((value) => !value)}
+        onToggle={() => setOpen(value => !value)}
       />
       {open && (
         <>
@@ -106,7 +106,7 @@ const TemporaryEmployeesSection = ({
             defaultSortBy="lastName"
             alwaysSortBy={[["isDetached", "asc"]]}
             virtualizedAttachScrollTo={containerRef.current}
-            rowClassName={(row) =>
+            rowClassName={row =>
               !row.active ? classes.terminatedEmployment : ""
             }
             virtualized

@@ -209,10 +209,7 @@ export function VerticalTimeline({
               noWrap
               variant="caption"
             >
-              {getActivityLabelDependingOnMissionType(
-                type,
-                allowOtherTask
-              )}
+              {getActivityLabelDependingOnMissionType(type, allowOtherTask)}
             </Typography>
           </Box>
         ))}

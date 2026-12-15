@@ -58,32 +58,32 @@ export const VIDEOS = {
     id: "873642814",
     title: "ludovic_almy",
     author: "Ludovic Almy",
-    position: "Responsable d'exploitation dans le déménagement",
+    position: "Responsable d'exploitation dans le déménagement"
   },
   Testimony_Grenom: {
     id: "873642901",
     title: "raphael_grenom",
     author: "Raphaël Grenom",
-    position: "Directeur d'une agence de livraison de marchandises",
+    position: "Directeur d'une agence de livraison de marchandises"
   },
   Testimony_Mace: {
     id: "873642970",
     title: "yoan_mace",
     author: "Yoann Macé",
-    position: "Gérant d'une entreprise de déménagement",
+    position: "Gérant d'une entreprise de déménagement"
   },
   Testimony_Cohen: {
     id: "873642767",
     title: "jeremy_cohen_boulakia",
     author: "Jérémy Cohen Boulakia",
-    position: "Directeur d'une entreprise de livraison de marchandises",
+    position: "Directeur d'une entreprise de livraison de marchandises"
   },
   Testimony_Kbidi: {
     id: "873642861",
     title: "nicolas_kbidi",
     author: "Nicolas K'bidi",
-    position: "Déménageur",
-  },
+    position: "Déménageur"
+  }
 };
 
 function getCdnUrl(id) {
@@ -100,7 +100,7 @@ export const VideoFrame = ({ id, title, aspectRatio = "16/9" }) => (
         top: "0",
         left: "0",
         width: "100%",
-        height: "100%",
+        height: "100%"
       }}
       title={title}
     ></iframe>
@@ -120,13 +120,13 @@ export function VideoCard({
     <Card variant="outlined" className={classes.card} {...props}>
       <Stack direction="column" justifyContent="space-between" height="100%">
         {description && (
-      <Typography
-        variant={"h5"}
-        className={classes.description}
-        {...titleProps}
-      >
-        {description}
-      </Typography>
+          <Typography
+            variant={"h5"}
+            className={classes.description}
+            {...titleProps}
+          >
+            {description}
+          </Typography>
         )}
         <Box mb={2}>
           {author && (

@@ -18,25 +18,32 @@ const useStyles = makeStyles(theme => ({
     alignItems: "center",
     justifyContent: "space-between",
     padding: 0,
-    gap: theme.spacing(2),
+    gap: theme.spacing(2)
   },
   sectionTitle: {
     margin: 0,
-    ...theme.typography.h4,
+    ...theme.typography.h4
   },
   topLeft: {
     display: "flex",
     alignItems: "center",
-    gap: theme.spacing(2),
+    gap: theme.spacing(2)
   },
   bottomSection: {
     display: "flex",
     flexDirection: "row",
-    gap: theme.spacing(3),
+    gap: theme.spacing(3)
   }
 }));
 
-const CurrentEmployeesCountSection = ({ teams, setTeams, employeesData, handleBatchInvite, handleSingleInvite, hasMadeInvitations }) => {
+const CurrentEmployeesCountSection = ({
+  teams,
+  setTeams,
+  employeesData,
+  handleBatchInvite,
+  handleSingleInvite,
+  hasMadeInvitations
+}) => {
   const classes = useStyles();
   const adminStore = useAdminStore();
   const companyHasTeams = adminStore?.teams?.length > 0;
@@ -46,9 +53,7 @@ const CurrentEmployeesCountSection = ({ teams, setTeams, employeesData, handleBa
       <div className={classes.topSection}>
         <div className={classes.topLeft}>
           <h2 className={classes.sectionTitle}>Salariés</h2>
-          <Badge>
-            {employeesData.registeredEmployees}
-          </Badge>
+          <Badge>{employeesData.registeredEmployees}</Badge>
         </div>
         <div>
           <InviteButtons
@@ -64,18 +69,17 @@ const CurrentEmployeesCountSection = ({ teams, setTeams, employeesData, handleBa
         </div>
       </div>
       <div className={classes.bottomSection}>
-        {
-          companyHasTeams && teams && (
+        {companyHasTeams && teams && (
           <TeamFilter
-              teams={teams}
-              setTeams={setTeams}
-              orderByProperty="rankName"
+            teams={teams}
+            setTeams={setTeams}
+            orderByProperty="rankName"
           />
         )}
         <EmployeeProgressBar progressData={employeesData} />
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default CurrentEmployeesCountSection;

@@ -3,7 +3,6 @@ import { Box, Typography, LinearProgress } from "@mui/material";
 import { fr } from "@codegouvfr/react-dsfr";
 
 export function EmployeeProgressBar({ progressData }) {
-
   if (!progressData) {
     return null;
   }
@@ -11,15 +10,23 @@ export function EmployeeProgressBar({ progressData }) {
   const getProgressColor = color => {
     switch (color) {
       case "info":
-        return { backgroundColor: fr.colors.decisions.background.flat.blueFrance.default };
+        return {
+          backgroundColor:
+            fr.colors.decisions.background.flat.blueFrance.default
+        };
       case "warning":
-        return { backgroundColor: fr.colors.decisions.background.flat.warning.default };
+        return {
+          backgroundColor: fr.colors.decisions.background.flat.warning.default
+        };
       case "success":
         return { color: "success" };
       case "error":
         return { color: "error" };
       default:
-        return { backgroundColor: fr.colors.decisions.background.flat.blueFrance.default };
+        return {
+          backgroundColor:
+            fr.colors.decisions.background.flat.blueFrance.default
+        };
     }
   };
 
@@ -28,7 +35,7 @@ export function EmployeeProgressBar({ progressData }) {
   return (
     <Box sx={{ maxWidth: 400 }}>
       <Typography mb={1}>
-        Inscrits sur Mobilic : {" "}
+        Inscrits sur Mobilic :{" "}
         <span style={{ fontWeight: "bold" }}>
           {progressData.registeredEmployees} sur{" "}
           {progressData.declaredNbWorkers}

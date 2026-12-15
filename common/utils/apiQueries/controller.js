@@ -233,7 +233,11 @@ export const SEND_CONTROL_BULLETIN_EMAIL_MUTATION = gql`
     $emails: [Email!]
     $forAdmin: Boolean
   ) {
-    sendControlBulletinEmail(controlId: $controlId, emails: $emails, forAdmin: $forAdmin) {
+    sendControlBulletinEmail(
+      controlId: $controlId
+      emails: $emails
+      forAdmin: $forAdmin
+    ) {
       success
       nbEmailsSent
     }

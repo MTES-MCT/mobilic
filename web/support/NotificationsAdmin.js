@@ -99,8 +99,7 @@ export default function NotificationsAdmin() {
                 sx={{
                   fontWeight: 700,
                   marginBottom: 2,
-                  color:
-                    titleGrey
+                  color: titleGrey
                 }}
               >
                 Bandeau de souscription
@@ -176,8 +175,7 @@ export default function NotificationsAdmin() {
                   <Typography
                     variant="body2"
                     sx={{
-                      color:
-                        mentionGrey
+                      color: mentionGrey
                     }}
                   >
                     Réaffiche le bandeau pour les utilisateurs qui l'ont fermé
@@ -210,8 +208,7 @@ export default function NotificationsAdmin() {
                 sx={{
                   fontWeight: 700,
                   marginBottom: 2,
-                  color:
-                    titleGrey
+                  color: titleGrey
                 }}
               >
                 Nouvelle campagne
@@ -230,8 +227,7 @@ export default function NotificationsAdmin() {
                 sx={{
                   fontWeight: 700,
                   marginBottom: 2,
-                  color:
-                    titleGrey
+                  color: titleGrey
                 }}
               >
                 Campagnes

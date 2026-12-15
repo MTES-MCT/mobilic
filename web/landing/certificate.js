@@ -22,7 +22,7 @@ import { ExternalLink } from "../common/ExternalLink";
 import { HTTP_QUERIES } from "common/utils/apiQueries/httpQueries";
 import { PaperContainerTitle } from "../common/PaperContainer";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   container: {
     paddingTop: theme.spacing(3),
     paddingBottom: theme.spacing(7),
@@ -47,7 +47,7 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(6),
     maxWidth: 800,
     margin: "auto"
-  },
+  }
 }));
 
 export function Certificate() {
@@ -90,10 +90,7 @@ export function Certificate() {
   return (
     <>
       <MobilicHeader />
-      <Main 
-        className={`${classes.container}`}
-        sx={{ marginBottom: 15 }}
-      >
+      <Main className={`${classes.container}`} sx={{ marginBottom: 15 }}>
         <Container maxWidth="lg">
           <Box>
             <PaperContainerTitle variant="h1" className={classes.title}>
@@ -126,7 +123,7 @@ export function Certificate() {
                   label=""
                   required
                   nativeInputProps={{
-                    onChange: (e) => {
+                    onChange: e => {
                       setSearchInput(e.target.value);
                     },
                     placeholder: "Rechercher un nom d'entreprise ou un SIREN"
@@ -187,7 +184,7 @@ export function Certificate() {
                     "Date de certification",
                     "Certification"
                   ]}
-                  data={searchResults.map((r) => [
+                  data={searchResults.map(r => [
                     r.company_name,
                     r.siren,
                     r.siret,

@@ -2,7 +2,7 @@ export const DAY = 86400;
 export const WEEK = 7 * 86400;
 export const HOUR = 3600;
 export const MINUTE = 60;
-export const MONDAY = 1
+export const MONDAY = 1;
 export const SHORT_MONTHS = [
   "jan",
   "fév",
@@ -15,7 +15,7 @@ export const SHORT_MONTHS = [
   "sep",
   "oct",
   "nov",
-  "déc",
+  "déc"
 ];
 export const MONTHS = [
   "janvier",
@@ -29,7 +29,7 @@ export const MONTHS = [
   "septembre",
   "octobre",
   "novembre",
-  "décembre",
+  "décembre"
 ];
 
 export const SHORT_DAYS = ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"];
@@ -41,7 +41,7 @@ export const DAYS = [
   "mercredi",
   "jeudi",
   "vendredi",
-  "samedi",
+  "samedi"
 ];
 
 export const LONG_BREAK_DURATION = 10 * HOUR;
@@ -99,7 +99,8 @@ export function formatShortTimer(timerDuration) {
   const minutes = Math.trunc(timerDuration / 60);
   const hours = Math.trunc(minutes / 60);
   const remainingMinutes = minutes % 60;
-  if (hours > 0 && remainingMinutes > 0) return `${hours} h ${remainingMinutes} min`;
+  if (hours > 0 && remainingMinutes > 0)
+    return `${hours} h ${remainingMinutes} min`;
   if (hours > 0) return `${hours} h`;
   return `${remainingMinutes} min`;
 }
@@ -128,7 +129,7 @@ function _localFormatDate(date, withYear = false) {
   return date.toLocaleDateString(undefined, {
     month: "2-digit",
     day: "2-digit",
-    year: withYear ? "numeric" : undefined,
+    year: withYear ? "numeric" : undefined
   });
 }
 
@@ -148,7 +149,7 @@ export function formatCompleteDayOfWeek(unixTimestamp) {
 }
 
 export function formatCompleteDayOfWeekAndDay(unixTimestamp) {
-  return `${formatCompleteDayOfWeek(unixTimestamp)} ${prettyFormatDay(unixTimestamp, true)}`
+  return `${formatCompleteDayOfWeek(unixTimestamp)} ${prettyFormatDay(unixTimestamp, true)}`;
 }
 
 export function formatCompleteDateFromString(dateStr) {
@@ -245,12 +246,12 @@ export function formatDateTime(
     date.toLocaleDateString(undefined, {
       month: "2-digit",
       day: "2-digit",
-      year: showYear ? "numeric" : undefined,
+      year: showYear ? "numeric" : undefined
     }),
     separator,
     addZero(date.getHours()),
     ":",
-    addZero(date.getMinutes() % 60),
+    addZero(date.getMinutes() % 60)
   ].join("");
 }
 
@@ -423,5 +424,5 @@ export function isDateBeforeNbDays(dateToTest, nbDays) {
 export const isMoreOrLessTheSameDay = (time1, time2) =>
   Math.abs(time1 - time2) < HOUR * 3;
 
-export const strToUnixTimestamp = (dateStr) =>
+export const strToUnixTimestamp = dateStr =>
   jsToUnixTimestamp(startOfDayAsDate(new Date(dateStr)).getTime());

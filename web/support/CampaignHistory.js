@@ -59,23 +59,18 @@ function StatBlock({ label, value, hint }) {
     <Box
       sx={{
         padding: 2,
-        backgroundColor:
-          bgAltGrey,
+        backgroundColor: bgAltGrey,
         borderRadius: 1,
         textAlign: "center"
       }}
     >
-      <Typography
-        variant="h5"
-        sx={{ fontWeight: 700, marginBottom: 0.5 }}
-      >
+      <Typography variant="h5" sx={{ fontWeight: 700, marginBottom: 0.5 }}>
         {value}
       </Typography>
       <Typography
         variant="body2"
         sx={{
-          color:
-            mentionGrey
+          color: mentionGrey
         }}
       >
         {label}
@@ -84,8 +79,7 @@ function StatBlock({ label, value, hint }) {
         <Typography
           variant="caption"
           sx={{
-            color:
-              fr.colors.decisions.text.default.grey.default,
+            color: fr.colors.decisions.text.default.grey.default,
             fontSize: "0.7rem",
             display: "block",
             marginTop: 0.5,
@@ -111,8 +105,7 @@ function CampaignDetailDialog({ campaign, open, onClose }) {
         <Box
           sx={{
             padding: 3,
-            backgroundColor:
-              bgAltGrey,
+            backgroundColor: bgAltGrey,
             borderBottom: `1px solid ${borderGrey}`
           }}
         >
@@ -124,14 +117,11 @@ function CampaignDetailDialog({ campaign, open, onClose }) {
               marginBottom: 1.5
             }}
           >
-            <Badge severity={config.severity}>
-              {config.label}
-            </Badge>
+            <Badge severity={config.severity}>{config.label}</Badge>
             <Typography
               variant="body2"
               sx={{
-                color:
-                  mentionGrey
+                color: mentionGrey
               }}
             >
               {formatDate(
@@ -153,20 +143,15 @@ function CampaignDetailDialog({ campaign, open, onClose }) {
           <Typography
             variant="body2"
             sx={{
-              color:
-                mentionGrey,
+              color: mentionGrey,
               marginTop: 0.5
             }}
           >
-            {TARGET_LABELS[campaign.targetType] ||
-              campaign.targetType}
+            {TARGET_LABELS[campaign.targetType] || campaign.targetType}
           </Typography>
         </Box>
         <Box sx={{ padding: 3 }}>
-          <Typography
-            variant="body2"
-            sx={sectionLabelSx}
-          >
+          <Typography variant="body2" sx={sectionLabelSx}>
             Contenu du message
           </Typography>
           <Typography
@@ -183,10 +168,7 @@ function CampaignDetailDialog({ campaign, open, onClose }) {
           </Typography>
           {campaign.targetUsers?.length > 0 && (
             <Box sx={{ marginBottom: 3 }}>
-              <Typography
-                variant="body2"
-                sx={sectionLabelSx}
-              >
+              <Typography variant="body2" sx={sectionLabelSx}>
                 Utilisateurs ciblés ({campaign.targetUsers.length})
               </Typography>
               <Box
@@ -211,10 +193,7 @@ function CampaignDetailDialog({ campaign, open, onClose }) {
                     <Typography variant="body2" sx={{ fontWeight: 500 }}>
                       {u.firstName} {u.lastName}
                     </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{ color: mentionGrey }}
-                    >
+                    <Typography variant="body2" sx={{ color: mentionGrey }}>
                       {u.email}
                     </Typography>
                   </Box>
@@ -254,11 +233,7 @@ function CampaignDetailDialog({ campaign, open, onClose }) {
           justifyContent: "flex-end"
         }}
       >
-        <Button
-          priority="secondary"
-          size="small"
-          onClick={onClose}
-        >
+        <Button priority="secondary" size="small" onClick={onClose}>
           Fermer
         </Button>
       </DialogActions>
@@ -291,8 +266,7 @@ function HistoryRow({ campaign, onClick }) {
         cursor: "pointer",
         borderBottom: `1px solid ${borderGrey}`,
         "&:hover": {
-          backgroundColor:
-            bgAltGrey
+          backgroundColor: bgAltGrey
         },
         "&:last-child": {
           borderBottom: "none"
@@ -302,14 +276,11 @@ function HistoryRow({ campaign, onClick }) {
       <Typography
         variant="body2"
         sx={{
-          color:
-            mentionGrey
+          color: mentionGrey
         }}
       >
         {formatDate(
-          campaign.completedAt ||
-            campaign.scheduledAt ||
-            campaign.creationTime
+          campaign.completedAt || campaign.scheduledAt || campaign.creationTime
         )}
       </Typography>
       <Typography
@@ -328,8 +299,7 @@ function HistoryRow({ campaign, onClick }) {
       <Typography
         variant="body2"
         sx={{
-          color:
-            mentionGrey,
+          color: mentionGrey,
           whiteSpace: "nowrap"
         }}
       >
@@ -347,8 +317,7 @@ export default function CampaignHistory({ refreshKey }) {
   const [cancelling, setCancelling] = React.useState(null);
   const [cancelError, setCancelError] = React.useState(null);
   const [historyOpen, setHistoryOpen] = React.useState(false);
-  const [selectedCampaign, setSelectedCampaign] =
-    React.useState(null);
+  const [selectedCampaign, setSelectedCampaign] = React.useState(null);
 
   const loadCampaigns = React.useCallback(
     async (offset = 0, append = false) => {
@@ -361,10 +330,7 @@ export default function CampaignHistory({ refreshKey }) {
         );
         const page = response.data.notificationCampaigns;
         if (append) {
-          setCampaigns(prev => [
-            ...prev,
-            ...(page.results || [])
-          ]);
+          setCampaigns(prev => [...prev, ...(page.results || [])]);
         } else {
           setCampaigns(page.results || []);
         }
@@ -403,8 +369,7 @@ export default function CampaignHistory({ refreshKey }) {
     return (
       <Typography
         sx={{
-          color:
-            mentionGrey
+          color: mentionGrey
         }}
       >
         Aucune campagne pour le moment.
@@ -446,30 +411,24 @@ export default function CampaignHistory({ refreshKey }) {
                   marginBottom: 1,
                   border: `1px solid ${borderGrey}`,
                   borderRadius: 1,
-                  backgroundColor:
-                    bgAltGrey,
+                  backgroundColor: bgAltGrey,
                   cursor: "pointer",
                   "&:hover": {
                     borderColor:
-                      fr.colors.decisions.text.actionHigh
-                        .blueFrance.default
+                      fr.colors.decisions.text.actionHigh.blueFrance.default
                   }
                 }}
               >
                 <Box>
-                  <Typography sx={{ fontWeight: 600 }}>
-                    {c.title}
-                  </Typography>
+                  <Typography sx={{ fontWeight: 600 }}>{c.title}</Typography>
                   <Typography
                     variant="body2"
                     sx={{
-                      color:
-                        mentionGrey,
+                      color: mentionGrey,
                       marginTop: 0.5
                     }}
                   >
-                    {TARGET_LABELS[c.targetType] ||
-                      c.targetType}
+                    {TARGET_LABELS[c.targetType] || c.targetType}
                     {c.scheduledAt &&
                       ` · Envoi le ${formatDate(c.scheduledAt)}`}
                   </Typography>
@@ -535,9 +494,7 @@ export default function CampaignHistory({ refreshKey }) {
               padding: 2,
               cursor: "pointer",
               "&:hover": {
-                backgroundColor:
-                  fr.colors.decisions.background.alt.grey
-                    .default
+                backgroundColor: fr.colors.decisions.background.alt.grey.default
               }
             }}
           >
@@ -579,17 +536,10 @@ export default function CampaignHistory({ refreshKey }) {
                 <Button
                   priority="secondary"
                   size="small"
-                  onClick={() =>
-                    loadCampaigns(
-                      campaigns.length,
-                      true
-                    )
-                  }
+                  onClick={() => loadCampaigns(campaigns.length, true)}
                   disabled={loading}
                 >
-                  {loading
-                    ? "Chargement…"
-                    : "Charger plus"}
+                  {loading ? "Chargement…" : "Charger plus"}
                 </Button>
               </Box>
             )}

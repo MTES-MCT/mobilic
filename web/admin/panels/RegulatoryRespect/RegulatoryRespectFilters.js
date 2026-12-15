@@ -28,15 +28,15 @@ export default function RegulatoryRespectFilters() {
       setTeams([]);
     }
 
-    const isAdminOfTeams = _teams.filter((t) =>
-      t.adminUsers.map((a) => a.id).includes(adminId)
+    const isAdminOfTeams = _teams.filter(t =>
+      t.adminUsers.map(a => a.id).includes(adminId)
     );
 
     const preSelectTeamId =
       isAdminOfTeams.length === 1 ? isAdminOfTeams[0].id : null;
 
     setTeams(
-      adminStore.exportFilters.teams.map((t) => ({
+      adminStore.exportFilters.teams.map(t => ({
         ...t,
         selected: preSelectTeamId && t.id === preSelectTeamId
       }))
@@ -52,33 +52,31 @@ export default function RegulatoryRespectFilters() {
 
     let selectedTeams = [];
     // no team is selected
-    if (teams.every((t) => !t.selected)) {
+    if (teams.every(t => !t.selected)) {
       selectedTeams = teams;
     } else {
-      selectedTeams = teams.filter((t) => t.selected);
+      selectedTeams = teams.filter(t => t.selected);
     }
 
     //filter to keep only teams where current admin is an admin
-    selectedTeams = selectedTeams.filter((t) =>
-      t.adminUsers.map((ad) => ad.id).includes(adminStore.userId)
+    selectedTeams = selectedTeams.filter(t =>
+      t.adminUsers.map(ad => ad.id).includes(adminStore.userId)
     );
 
     // extract unique userIds from selected teams
     const selectedTeamsUserIds = [
-      ...new Set(selectedTeams.flatMap((team) => team.users).map((u) => u.id))
+      ...new Set(selectedTeams.flatMap(team => team.users).map(u => u.id))
     ];
-    setUsers(
-      adminStore.users.filter((u) => selectedTeamsUserIds.includes(u.id))
-    );
+    setUsers(adminStore.users.filter(u => selectedTeamsUserIds.includes(u.id)));
   }, [adminStore.users, teams]);
 
   useEffect(() => {
-    const selectedUsers = users.filter((u) => u.selected);
+    const selectedUsers = users.filter(u => u.selected);
     if (selectedUsers.length === 1) {
       onSelectUniqueUserId(selectedUsers[0].id);
     } else {
       onSelectUniqueUserId(null);
-      const selectedTeams = teams.filter((t) => t.selected);
+      const selectedTeams = teams.filter(t => t.selected);
       if (selectedTeams.length === 1) {
         onSelectTeamId(selectedTeams[0].id);
       } else if (selectedTeams.length === 0) {
@@ -102,7 +100,7 @@ export default function RegulatoryRespectFilters() {
         disableMaskedInput={true}
         maxDate={maxDate}
         minDate={minDate}
-        renderInput={(props) => (
+        renderInput={props => (
           <TextField {...props} required variant="outlined" />
         )}
       />

@@ -53,11 +53,16 @@ function getLastManagerEvent(activity) {
     ...activity,
     versions: activity.versions ? [...activity.versions] : undefined
   };
-  const events = allEventsForResource(safeCopy, MISSION_RESOURCE_TYPES.activity);
+  const events = allEventsForResource(
+    safeCopy,
+    MISSION_RESOURCE_TYPES.activity
+  );
   if (events.length === 0) return null;
   const userId = activity.user?.id || activity.userId;
   const managerEvents = events.filter(e => e.submitterId !== userId);
-  return managerEvents.length > 0 ? managerEvents[managerEvents.length - 1] : events[events.length - 1];
+  return managerEvents.length > 0
+    ? managerEvents[managerEvents.length - 1]
+    : events[events.length - 1];
 }
 
 export function DisputeBanner({ mission }) {
@@ -65,14 +70,12 @@ export function DisputeBanner({ mission }) {
   const allowOtherTask = mission?.company?.settings?.allowOtherTask ?? true;
   const { activities, userNameById } = React.useMemo(() => {
     const base = mission.activities || [];
-    const history = mission.resourcesWithHistory?.resources
-      ?.filter(r => r.type === MISSION_RESOURCE_TYPES.activity)
-      ?.map(r => r.resource) || [];
+    const history =
+      mission.resourcesWithHistory?.resources
+        ?.filter(r => r.type === MISSION_RESOURCE_TYPES.activity)
+        ?.map(r => r.resource) || [];
     const historyIds = new Set(history.map(a => a.id));
-    const merged = [
-      ...history,
-      ...base.filter(a => !historyIds.has(a.id))
-    ];
+    const merged = [...history, ...base.filter(a => !historyIds.has(a.id))];
     const names = {};
     base.forEach(a => {
       if (a.user) names[a.userId || a.user.id] = formatPersonName(a.user);
@@ -83,12 +86,13 @@ export function DisputeBanner({ mission }) {
   const byEmployee = React.useMemo(() => {
     const groups = {};
     activities
-      .filter((a) => a.dispute?.status === "created")
-      .forEach((a) => {
+      .filter(a => a.dispute?.status === "created")
+      .forEach(a => {
         const empId = a.dispute.submitter_id;
         if (!groups[empId]) {
           groups[empId] = {
-            employeeName: formatPersonName(a.user) || userNameById[a.userId] || "",
+            employeeName:
+              formatPersonName(a.user) || userNameById[a.userId] || "",
             disputes: []
           };
         }
@@ -96,7 +100,9 @@ export function DisputeBanner({ mission }) {
         let description = "";
         if (event) {
           const texts = getChangeIconAndText(event, allowOtherTask);
-          const authorName = event.submitter ? formatPersonName(event.submitter) : "";
+          const authorName = event.submitter
+            ? formatPersonName(event.submitter)
+            : "";
           description = texts.map(t => `${authorName} ${t.text}`).join(" et ");
         }
         groups[empId].disputes.push({
@@ -126,10 +132,11 @@ export function DisputeBanner({ mission }) {
               {employeeName} a contesté les modifications suivantes :
             </span>
             <ul className={classes.list}>
-              {disputes.map((d) => (
+              {disputes.map(d => (
                 <li key={d.id}>
                   {d.description}
-                  {d.text && ` (motif de la contestation : ${"\u201C"}${d.text}${"\u201D"})`}
+                  {d.text &&
+                    ` (motif de la contestation : ${"\u201C"}${d.text}${"\u201D"})`}
                 </li>
               ))}
             </ul>

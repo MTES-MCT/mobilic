@@ -11,7 +11,7 @@ import { RegulationArticlesBlock } from "./RegulationLegalArticle";
 import { Accordion } from "@codegouvfr/react-dsfr/Accordion";
 import { Stack } from "@mui/material";
 
-export const useStyles = makeStyles((theme) => ({
+export const useStyles = makeStyles(theme => ({
   container: {
     paddingTop: theme.spacing(2),
     paddingLeft: 0,

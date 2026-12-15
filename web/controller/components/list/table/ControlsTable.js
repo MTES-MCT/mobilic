@@ -29,8 +29,9 @@ const ControlsTable = ({ entries, onRowClick, period = "day" }) => {
   const isMdUp = useIsWidthUp("md");
   return (
     <div
-      className={`fr-table fr-table--bordered ${isMdUp &&
-        "fr-table--layout-fixed"}`}
+      className={`fr-table fr-table--bordered ${
+        isMdUp && "fr-table--layout-fixed"
+      }`}
     >
       <table>
         <thead>
@@ -56,15 +57,13 @@ const ControlsTable = ({ entries, onRowClick, period = "day" }) => {
                   : null;
                 return (
                   <td key={`table_cell__${entry.id}__${column.name}`}>
-                    {isBulletinColumn ? (
-                      badge && (
-                        <Badge small noIcon severity={badge.severity}>
-                          {badge.label}
-                        </Badge>
-                      )
-                    ) : (
-                      entry[column.name]
-                    )}
+                    {isBulletinColumn
+                      ? badge && (
+                          <Badge small noIcon severity={badge.severity}>
+                            {badge.label}
+                          </Badge>
+                        )
+                      : entry[column.name]}
                   </td>
                 );
               })}

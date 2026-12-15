@@ -17,7 +17,7 @@ export default function TypeformModal({
   typeformId,
   userId
 }) {
-  const useStyles = makeStyles((theme) => ({
+  const useStyles = makeStyles(theme => ({
     container: {
       display: "flex",
       flexDirection: "column",

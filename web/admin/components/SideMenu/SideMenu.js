@@ -21,7 +21,7 @@ export function AdminSideMenu({ views }) {
             alignItems: "center",
             justifyContent: "space-between",
             gap: 3,
-            width: '100%',
+            width: "100%",
             textWrap: "nowrap"
           }}
         >
@@ -55,10 +55,7 @@ export function AdminSideMenu({ views }) {
         justifyContent: "space-between"
       }}
     >
-      <SideMenu
-        align="left"
-        items={items}
-      />
+      <SideMenu align="left" items={items} />
       <JoinWebinarsCard />
     </div>
   );

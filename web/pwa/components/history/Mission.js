@@ -39,7 +39,7 @@ import { fr } from "@codegouvfr/react-dsfr";
 import { PastMissionNotice } from "../../../admin/components/MissionDetails/PastMissionNotice";
 import { HTTP_QUERIES } from "common/utils/apiQueries/httpQueries";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   alternateCard: {
     backgroundColor: theme.palette.background.default
   },
@@ -143,12 +143,15 @@ export function Mission({
   );
 
   const employeeVersionUserActivitiesToUse = React.useMemo(
-    () => employeeVersion?.activities?.filter((a) => a.userId === userId),
+    () => employeeVersion?.activities?.filter(a => a.userId === userId),
     [employeeVersion]
   );
 
   const adminVersionUserActivitiesToUse = React.useMemo(
-    () => adminVersion?.activities?.filter((a) => a.userId === userId && !a.isMissionDeleted),
+    () =>
+      adminVersion?.activities?.filter(
+        a => a.userId === userId && !a.isMissionDeleted
+      ),
     [adminVersion]
   );
 
@@ -169,7 +172,7 @@ export function Mission({
       (shouldDisplayInitialEmployeeVersion
         ? employeeVersion
         : adminVersion
-      ).expenditures.filter((a) => a.userId === userId),
+      ).expenditures.filter(a => a.userId === userId),
     [shouldDisplayInitialEmployeeVersion, adminVersion, employeeVersion]
   );
 
@@ -185,7 +188,7 @@ export function Mission({
 
   const actualDay = mission?.startTime;
 
-  const onDownloadMission = async (e) => {
+  const onDownloadMission = async e => {
     e.stopPropagation();
     e.preventDefault();
     trackLink({
@@ -217,7 +220,7 @@ export function Mission({
       createActivity={createActivity}
       editExpenditures={editExpenditures}
       editVehicle={
-        editVehicle ? (vehicle) => editVehicle({ mission, vehicle }) : null
+        editVehicle ? vehicle => editVehicle({ mission, vehicle }) : null
       }
       nullableEndTimeInEditActivity={
         currentMission ? mission.id === currentMission.id : true

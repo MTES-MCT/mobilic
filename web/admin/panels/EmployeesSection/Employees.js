@@ -8,7 +8,7 @@ import TemporaryEmployeesSection from "./TemporaryEmployeesSection";
 import CurrentEmployeesList from "./CurrentEmployeesList";
 import { useEmployeesData } from "./useEmployeesData";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   root: {
     display: "flex",
     flexDirection: "column",
@@ -25,11 +25,11 @@ const useStyles = makeStyles((theme) => ({
   separator: {
     border: `1px solid ${theme.palette.divider}`,
     padding: 0,
-    margin: '2rem 0 1rem 0'
+    margin: "2rem 0 1rem 0"
   },
   separatorReducedMarginTop: {
-    marginTop: '1rem'
-  },
+    marginTop: "1rem"
+  }
 }));
 
 export function Employees({ company, containerRef }) {
@@ -106,10 +106,11 @@ export function Employees({ company, containerRef }) {
           handleSingleInvite={handleSingleInvite}
           hasMadeInvitations={hasMadeInvitations}
         />
-        {
-          canDisplayPendingEmployments &&
+        {canDisplayPendingEmployments && (
           <PendingEmployeesSection
-            disableRemindAllPendingInvitations={disableRemindAllPendingInvitations}
+            disableRemindAllPendingInvitations={
+              disableRemindAllPendingInvitations
+            }
             sendInvitationsReminders={sendInvitationsReminders}
             pendingEmployments={pendingEmployments}
             isLessThanTwelveHoursAgo={isLessThanTwelveHoursAgo}
@@ -121,7 +122,7 @@ export function Employees({ company, containerRef }) {
             open={openPendingTable}
             onToggle={handleTogglePendingTable}
           />
-        }
+        )}
         {temporaryEmployments.length > 0 && (
           <>
             {!openPendingTable && (
@@ -144,7 +145,9 @@ export function Employees({ company, containerRef }) {
           />
         )}
         <CurrentEmployeesList
-          areThereEmploymentsWithoutBusinessType={areThereEmploymentsWithoutBusinessType}
+          areThereEmploymentsWithoutBusinessType={
+            areThereEmploymentsWithoutBusinessType
+          }
           shouldShowInactiveBanner={shouldShowInactiveBanner}
           handleDismissBanner={handleDismissBanner}
           inactiveEmployees={inactiveEmployees}
@@ -153,7 +156,11 @@ export function Employees({ company, containerRef }) {
           validEmployments={longTermEmployments}
           validEmploymentsTableRef={validEmploymentsTableRef}
           containerRef={containerRef}
-          label={temporaryEmployments.length > 0 ? "Salariés longue durée" : undefined}
+          label={
+            temporaryEmployments.length > 0
+              ? "Salariés longue durée"
+              : undefined
+          }
         />
       </div>
     </>

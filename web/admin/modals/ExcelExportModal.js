@@ -24,11 +24,11 @@ import { Checkbox } from "@codegouvfr/react-dsfr/Checkbox";
 import { validateExportParams } from "common/utils/exportValidation";
 
 export const syncUsers = (setUsers, newUsers) => {
-  setUsers((currentUsers) => [
+  setUsers(currentUsers => [
     ...currentUsers,
     ...newUsers.filter(
-      (newUser) =>
-        !currentUsers.map((currentUser) => currentUser.id).includes(newUser.id)
+      newUser =>
+        !currentUsers.map(currentUser => currentUser.id).includes(newUser.id)
     )
   ]);
 };
@@ -83,13 +83,13 @@ export default function ExcelExportModal({
     setControlFormat(false);
   }, [open]);
 
-  const handleUserFilterChange = (newUsers) => {
+  const handleUserFilterChange = newUsers => {
     const unselectedTeams = unselectAndGetAllTeams(teams);
     setTeams(unselectedTeams);
     setUsers(newUsers);
   };
 
-  const handleTeamFilterChange = (newTeams) => {
+  const handleTeamFilterChange = newTeams => {
     const usersToSelect = getUsersToSelectFromTeamSelection(newTeams, users);
     setUsers(usersToSelect);
     setTeams(newTeams);
@@ -101,15 +101,16 @@ export default function ExcelExportModal({
       return;
     }
 
-    const selectedUsers = users.filter((u) => u.selected);
-    const numUsers = selectedUsers.length === 0 ? users.length : selectedUsers.length;
+    const selectedUsers = users.filter(u => u.selected);
+    const numUsers =
+      selectedUsers.length === 0 ? users.length : selectedUsers.length;
 
     const validation = validateExportParams({
       numUsers: numUsers,
       minDate: minDate,
       maxDate: maxDate
     });
-    
+
     setExportValidation(validation);
   }, [minDate, maxDate, users, selectedCompany]);
 
@@ -120,7 +121,12 @@ export default function ExcelExportModal({
       open={open}
       handleClose={handleClose}
       title={
-        <Typography variant="h2" component="h1" mt={2} className={classes.subtitle}>
+        <Typography
+          variant="h2"
+          component="h1"
+          mt={2}
+          className={classes.subtitle}
+        >
           Télécharger le rapport d'activité
         </Typography>
       }
@@ -152,11 +158,13 @@ export default function ExcelExportModal({
             className={classes.subtitle}
             options={[
               {
-                label: "Format conforme pour un contrôle par un agent de contrôle habilité",
-                hintText: "Cochez cette case pour générer un export dans le format attendu par les agents de contrôle.",
+                label:
+                  "Format conforme pour un contrôle par un agent de contrôle habilité",
+                hintText:
+                  "Cochez cette case pour générer un export dans le format attendu par les agents de contrôle.",
                 nativeInputProps: {
                   checked: controlFormat,
-                  onChange: (e) => setControlFormat(e.target.checked)
+                  onChange: e => setControlFormat(e.target.checked)
                 }
               }
             ]}
@@ -179,27 +187,21 @@ export default function ExcelExportModal({
                   label="Entreprise"
                   options={companies}
                   defaultValue={defaultCompany}
-                  getOptionLabel={(c) => c.name}
+                  getOptionLabel={c => c.name}
                   disableClearable
                   onChange={(_, newValue) => setSelectedCompany(newValue)}
-                  renderInput={(params) => (
+                  renderInput={params => (
                     <TextField {...params} label="Entreprise" />
                   )}
                 />
               </Grid>
             )}
             {teams?.length > 0 && (
-              <Grid
-                item
-                sm={companies.length > 1 ? 6 : 12}
-              >
+              <Grid item sm={companies.length > 1 ? 6 : 12}>
                 <TeamFilter teams={teams} setTeams={handleTeamFilterChange} />
               </Grid>
             )}
-            <Grid
-              item
-              sm={companies.length > 1 ? 6 : 12}
-            >
+            <Grid item sm={companies.length > 1 ? 6 : 12}>
               <EmployeeFilter users={users} setUsers={handleUserFilterChange} />
             </Grid>
             <DateOrDateTimeRangeSelectionContext
@@ -221,7 +223,7 @@ export default function ExcelExportModal({
                   disableCloseOnSelect={false}
                   disableMaskedInput={true}
                   maxDate={today}
-                  renderInput={(props) => (
+                  renderInput={props => (
                     <TextField {...props} variant="outlined" />
                   )}
                   slotProps={{
@@ -243,7 +245,7 @@ export default function ExcelExportModal({
                   disableCloseOnSelect={false}
                   disableMaskedInput={true}
                   maxDate={today}
-                  renderInput={(props) => (
+                  renderInput={props => (
                     <TextField {...props} variant="outlined" />
                   )}
                   slotProps={{
@@ -263,16 +265,17 @@ export default function ExcelExportModal({
               className={classes.subtitle}
             />
           )}
-          
+
           {exportValidation?.canChooseConsolidated && (
             <Checkbox
               className={classes.subtitle}
               options={[
                 {
-                  label: "Télécharger un fichier unique avec les données de l'ensemble de mes salariés",
+                  label:
+                    "Télécharger un fichier unique avec les données de l'ensemble de mes salariés",
                   nativeInputProps: {
                     checked: consolidatedFile,
-                    onChange: (e) => setConsolidatedFile(e.target.checked)
+                    onChange: e => setConsolidatedFile(e.target.checked)
                   }
                 }
               ]}
@@ -284,16 +287,16 @@ export default function ExcelExportModal({
         <>
           <LoadingButton
             disabled={!isEnabledDownload}
-            onClick={async (e) =>
+            onClick={async e =>
               await alerts.withApiErrorHandling(async () => {
-                let selectedUsers = users.filter((u) => u.selected);
+                let selectedUsers = users.filter(u => u.selected);
                 const options = {
                   company_ids: [selectedCompany.id],
                   one_file_by_employee: !consolidatedFile,
                   control_format: controlFormat
                 };
                 if (selectedUsers.length > 0)
-                  options["user_ids"] = selectedUsers.map((u) => u.id);
+                  options["user_ids"] = selectedUsers.map(u => u.id);
                 if (minDate) options["min_date"] = isoFormatLocalDate(minDate);
                 if (maxDate) options["max_date"] = isoFormatLocalDate(maxDate);
                 e.preventDefault();

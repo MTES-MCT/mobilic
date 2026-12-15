@@ -34,7 +34,7 @@ export function MissionTitle({
         );
       }}
       onEdit={onEdit}
-      disabledEdit={(newName) => !newName}
+      disabledEdit={newName => !newName}
       typographyProps={{
         variant: "h3",
         component: "h1",
@@ -45,7 +45,7 @@ export function MissionTitle({
         <TextField
           label="Nom de la mission"
           value={newName}
-          onChange={(e) => setNewName(e.target.value)}
+          onChange={e => setNewName(e.target.value)}
         />
       )}
       justifyContent="center"

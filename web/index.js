@@ -8,10 +8,10 @@ import { initSentry } from "common/utils/sentry";
 import { startReactDsfr } from "@codegouvfr/react-dsfr/spa";
 import { Link } from "react-router-dom";
 
-if (typeof global === 'undefined') {
+if (typeof global === "undefined") {
   window.global = window;
 }
-if (typeof process === 'undefined') {
+if (typeof process === "undefined") {
   window.process = { env: {}, browser: true };
 }
 
@@ -21,7 +21,6 @@ startReactDsfr({
 });
 
 initSentry();
-
 
 const container = document.getElementById("root");
 const root = createRoot(container);

@@ -10,7 +10,7 @@ export default function ListInput({
   list,
   removeEntry = list.removeEntry,
   inputLabel = "Adresses e-mail ou identifiants Mobilic",
-  inputHintText = "Exemple : prenom.nom@domaine.fr ou 123456789. Séparez les entrées par un espace, une virgule ou un point-virgule.",
+  inputHintText = "Exemple : prenom.nom@domaine.fr ou 123456789. Séparez les entrées par un espace, une virgule ou un point-virgule."
 }) {
   return (
     <>
@@ -21,21 +21,21 @@ export default function ListInput({
         state={list.isError ? "error" : "default"}
         stateRelatedMessage={list.errorMessage}
         nativeTextAreaProps={{
-          onChange: (e) => list.parseText(e.target.value),
-          onBlur: (e) => list.parseText(e.target.value, false),
+          onChange: e => list.parseText(e.target.value),
+          onBlur: e => list.parseText(e.target.value, false),
           onPaste: list.handlePaste,
-          value: list.text,
+          value: list.text
         }}
         disabled={list.tooManyEntries}
       />
       <TagsGroup
-        tags={list.entries.map((entry) => ({
+        tags={list.entries.map(entry => ({
           children: entryLabel(entry),
           dismissible: true,
           nativeButtonProps: {
             onClick: () => removeEntry(entry.value),
-            "aria-label": `Retirer ${entry.value}`,
-          },
+            "aria-label": `Retirer ${entry.value}`
+          }
         }))}
       />
     </>

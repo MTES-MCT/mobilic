@@ -71,7 +71,7 @@ async function severalActionsActivity(api, mission, adminStore, modalArgs) {
 
       // update
       if (shouldCancel) {
-        mission.activities = mission.activities.map((a) =>
+        mission.activities = mission.activities.map(a =>
           a.id === activity.id
             ? {
                 ...a,
@@ -82,13 +82,17 @@ async function severalActionsActivity(api, mission, adminStore, modalArgs) {
             : a
         );
       } else {
-        mission.activities = mission.activities.map((a) =>
+        mission.activities = mission.activities.map(a =>
           a.id === activity.id
             ? {
                 ...a,
-                __virtualAction: a.__virtualAction === "create" ? "create" : "edit",
+                __virtualAction:
+                  a.__virtualAction === "create" ? "create" : "edit",
                 ...(a.__virtualAction === "create" && {
-                  __virtualContext: { ...a.__virtualContext, ...payload.context }
+                  __virtualContext: {
+                    ...a.__virtualContext,
+                    ...payload.context
+                  }
                 }),
                 __virtualEdits: [
                   ...(a.__virtualEdits || []),
@@ -134,7 +138,12 @@ async function severalActionsActivity(api, mission, adminStore, modalArgs) {
       const activity = apiResponse.data.output;
       mission.activities = [
         ...mission.activities,
-        { ...activity, user: modalArgs.user, __virtualAction: "create", __virtualContext: payload.context || null }
+        {
+          ...activity,
+          user: modalArgs.user,
+          __virtualAction: "create",
+          __virtualContext: payload.context || null
+        }
       ];
       toDispatch.push({
         type: ADMIN_ACTIONS.addVirtualActivity,
@@ -150,7 +159,7 @@ async function severalActionsActivity(api, mission, adminStore, modalArgs) {
     }
   }
 
-  toDispatch.forEach((payload) => adminStore.dispatch(payload));
+  toDispatch.forEach(payload => adminStore.dispatch(payload));
 }
 
 async function createExpenditure(
@@ -193,7 +202,7 @@ async function cancelExpenditure(api, mission, adminStore, { expenditure }) {
     }
   });
   mission.expenditures = mission.expenditures.filter(
-    (e) => e.id !== expenditure.id
+    e => e.id !== expenditure.id
   );
 }
 
@@ -291,7 +300,7 @@ async function deleteComment(api, mission, adminStore, comment) {
   await api.graphQlMutate(CANCEL_COMMENT_MUTATION, {
     commentId: comment.id
   });
-  mission.comments = mission.comments.filter((c) => c.id !== comment.id);
+  mission.comments = mission.comments.filter(c => c.id !== comment.id);
 }
 
 async function changeName(api, mission, adminStore, name) {

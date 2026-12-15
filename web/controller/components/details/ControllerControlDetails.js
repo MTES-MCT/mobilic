@@ -50,8 +50,8 @@ export function ControllerControlDetails({
   );
 
   const _onClose = () => {
-    if (natinfViewMode === 'search') {
-      setNatinfViewMode('list');
+    if (natinfViewMode === "search") {
+      setNatinfViewMode("list");
     } else {
       if (setIsReportingInfractions) {
         setIsReportingInfractions(false);
@@ -106,7 +106,7 @@ export function ControllerControlDetails({
         controlData.user.id
       );
       const _missions = augmented.filter(m => m.activities.length > 0);
-      
+
       setMissions(_missions);
       setCoworkers(_coworkers);
     } else {
@@ -130,7 +130,7 @@ export function ControllerControlDetails({
 
   return (
     <>
-      {natinfViewMode === 'list' && (
+      {natinfViewMode === "list" && (
         <ControllerControlHeader
           controlDate={legacyTokenInfo?.controlTime}
           onCloseDrawer={_onClose}
@@ -140,7 +140,9 @@ export function ControllerControlDetails({
         tabs={getTabs(checkedAlertsNumber)}
         totalAlertsNumber={totalAlertsNumber}
         tokenInfo={legacyTokenInfo}
-        controlTime={controlData.controlTime || controlData.qrCodeGenerationTime}
+        controlTime={
+          controlData.controlTime || controlData.qrCodeGenerationTime
+        }
         missions={missions}
         employments={employments}
         businesses={businesses}
@@ -149,7 +151,9 @@ export function ControllerControlDetails({
         periodOnFocus={periodOnFocus}
         setPeriodOnFocus={setPeriodOnFocus}
         workingDaysNumber={workingDaysAnalysis.workingDaysNumber}
-        daysAddedPosterioriNumber={workingDaysAnalysis.daysAddedPosterioriNumber}
+        daysAddedPosterioriNumber={
+          workingDaysAnalysis.daysAddedPosterioriNumber
+        }
         daysModifiedNumber={workingDaysAnalysis.daysModifiedNumber}
         allowC1BExport={false}
         controlId={controlData.id}

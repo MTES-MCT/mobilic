@@ -6,9 +6,7 @@ import { useAdminStore } from "../store/store";
 import { ADMIN_ACTIONS } from "../store/reducers/root";
 import { useMatomo } from "@datapunt/matomo-tracker-react";
 import { useLoadAdminPanelData } from "../hooks/useLoadAdminPanelData";
-import {
-  ACTIVITY_FILTER_EMPLOYEE,
-} from "common/utils/matomoTags";
+import { ACTIVITY_FILTER_EMPLOYEE } from "common/utils/matomoTags";
 import { usePageTitle } from "../../common/UsePageTitle";
 import { fr } from "@codegouvfr/react-dsfr";
 import ActivitiesPanelHeader from "./ActivitiesSection/ActivitiesPanelHeader";
@@ -18,7 +16,7 @@ import { useActivitiesWorkTimeEntries } from "./ActivitiesSection/useActivitiesW
 import LogHolidayDrawer from "./ActivitiesSection/LogHolidayDrawer";
 import NewMissionDrawer from "./ActivitiesSection/NewMissionDrawer";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   container: {
     height: "100%",
     flexGrow: 1,
@@ -36,11 +34,12 @@ const useStyles = makeStyles((theme) => ({
     flexGrow: 1,
     paddingTop: theme.spacing(1),
     "& .ReactVirtualized__Table__headerRow": {
-      backgroundColor: fr.colors.decisions.background.contrastRaised.grey.default,
+      backgroundColor:
+        fr.colors.decisions.background.contrastRaised.grey.default,
       borderTop: "none",
       borderBottom: `2px solid ${fr.colors.decisions.border.plain.grey.default}`
     }
-  },
+  }
 }));
 
 const MIN_DISPLAYED_ROWS_BEFORE_AUTO_LOAD = 20;
@@ -50,14 +49,24 @@ function ActivitiesPanel() {
   const adminStore = useAdminStore();
   const { trackEvent } = useMatomo();
   const { users, teams } = adminStore.activitiesFilters;
-  const [period, setPeriod] = useState(
-    adminStore.activitiesFilters.period
-  );
+  const [period, setPeriod] = useState(adminStore.activitiesFilters.period);
   const [openNewMission, setOpenNewMission] = useState(false);
   const [openLogHoliday, setOpenLogHoliday] = useState(false);
 
-  const { minDate, setMinDate, maxDate, setMaxDate, dateRangeError, loading, refreshCurrentWorkDays, isLoadingMoreWorkDays, loadMoreWorkDays, company, companies, appliedDateRange } = useActivitiesData()
-
+  const {
+    minDate,
+    setMinDate,
+    maxDate,
+    setMaxDate,
+    dateRangeError,
+    loading,
+    refreshCurrentWorkDays,
+    isLoadingMoreWorkDays,
+    loadMoreWorkDays,
+    company,
+    companies,
+    appliedDateRange
+  } = useActivitiesData();
 
   useLoadAdminPanelData();
 
@@ -79,7 +88,7 @@ function ActivitiesPanel() {
     selectedWorkDaysCount
   } = useActivitiesWorkTimeEntries({
     period,
-    appliedDateRange,
+    appliedDateRange
   });
 
   // Keep auto-loading more pages while the filtered view has too few rows,

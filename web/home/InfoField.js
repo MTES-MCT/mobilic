@@ -44,8 +44,8 @@ export function InfoItem({
         justifyContent="space-between"
         columnGap={1}
       >
-        <Stack 
-          direction={direction} 
+        <Stack
+          direction={direction}
           component="div"
           sx={{ flexGrow: 1, maxWidth }}
           alignItems={direction === "row" ? "baseline" : "flex-start"}

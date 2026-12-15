@@ -104,7 +104,10 @@ function LocationRow({
     <Box className={classes.row}>
       <span className={classes.label}>{label}</span>
       <Box className={classes.valueGroup}>
-        <span className={`fr-icon--sm fr-icon-map-pin-2-line ${classes.dsfrIcon}`} aria-hidden="true" />
+        <span
+          className={`fr-icon--sm fr-icon-map-pin-2-line ${classes.dsfrIcon}`}
+          aria-hidden="true"
+        />
         <EditableMissionInfo
           fullWidth
           value={location}
@@ -186,7 +189,10 @@ export function MissionDetailsVehicleAndLocations({
       <Box className={classes.row}>
         <span className={classes.label}>Véhicule</span>
         <Box className={classes.valueGroup}>
-          <DirectionsCarOutlinedIcon className={classes.icon} aria-hidden="true" />
+          <DirectionsCarOutlinedIcon
+            className={classes.icon}
+            aria-hidden="true"
+          />
           <MissionVehicleInfo
             vehicle={mission.vehicle}
             editVehicle={isEditable ? missionActions.updateVehicle : null}
@@ -200,10 +206,19 @@ export function MissionDetailsVehicleAndLocations({
         location={mission.startLocation}
         editLocation={
           isEditable
-            ? address => missionActions.updateLocation(address, true, mission.startLocation?.kilometerReading)
+            ? address =>
+                missionActions.updateLocation(
+                  address,
+                  true,
+                  mission.startLocation?.kilometerReading
+                )
             : null
         }
-        editKm={isEditable ? km => missionActions.updateKilometerReading(km, true) : null}
+        editKm={
+          isEditable
+            ? km => missionActions.updateKilometerReading(km, true)
+            : null
+        }
         showKm={showKilometerReading}
         kmReading={mission.startLocation?.kilometerReading}
         maxKmReading={mission.endLocation?.kilometerReading}
@@ -216,10 +231,19 @@ export function MissionDetailsVehicleAndLocations({
         location={mission.endLocation}
         editLocation={
           isEditable
-            ? address => missionActions.updateLocation(address, false, mission.endLocation?.kilometerReading)
+            ? address =>
+                missionActions.updateLocation(
+                  address,
+                  false,
+                  mission.endLocation?.kilometerReading
+                )
             : null
         }
-        editKm={isEditable ? km => missionActions.updateKilometerReading(km, false) : null}
+        editKm={
+          isEditable
+            ? km => missionActions.updateKilometerReading(km, false)
+            : null
+        }
         showKm={showKilometerReading}
         kmReading={mission.endLocation?.kilometerReading}
         minKmReading={mission.startLocation?.kilometerReading}

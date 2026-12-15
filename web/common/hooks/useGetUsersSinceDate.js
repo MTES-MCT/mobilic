@@ -13,7 +13,7 @@ export const useGetUsersSinceDate = () => {
   const earliestDate = React.useRef(null);
   const memo = React.useRef(null);
 
-  const getUsersSinceDate = async (fromDate) => {
+  const getUsersSinceDate = async fromDate => {
     if (!earliestDate.current || fromDate < earliestDate.current) {
       try {
         const payload = await api.graphQlQuery(ADMIN_USERS_SINCE_DATE, {

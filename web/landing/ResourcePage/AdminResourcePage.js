@@ -62,8 +62,7 @@ export function AdminResourcePage() {
               size="small"
               className={classes.viewAllButton}
               linkProps={{
-                href:
-                  "https://www.youtube.com/channel/UCqJlEoGiU1jcFjJWAr1BcVg/videos",
+                href: "https://www.youtube.com/channel/UCqJlEoGiU1jcFjJWAr1BcVg/videos",
                 target: "_blank"
               }}
             >
@@ -88,8 +87,7 @@ export function AdminResourcePage() {
                   className={classes.viewAllButton}
                   priority="secondary"
                   linkProps={{
-                    href:
-                      "https://drive.google.com/drive/folders/1xc1tvfWNoTksyuIANnUXvUh9RrD1utHF"
+                    href: "https://drive.google.com/drive/folders/1xc1tvfWNoTksyuIANnUXvUh9RrD1utHF"
                   }}
                 >
                   Voir toutes les notices
@@ -125,8 +123,7 @@ export function AdminResourcePage() {
                   size="small"
                   className={classes.viewAllButton}
                   linkProps={{
-                    href:
-                      "https://drive.google.com/drive/folders/1xc1tvfWNoTksyuIANnUXvUh9RrD1utHF"
+                    href: "https://drive.google.com/drive/folders/1xc1tvfWNoTksyuIANnUXvUh9RrD1utHF"
                   }}
                 >
                   Voir toutes les notices

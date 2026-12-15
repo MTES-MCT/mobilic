@@ -53,7 +53,13 @@ const useStyles = makeStyles(theme => ({
   })
 }));
 
-export const Notification = ({ title, content, historyOnClick, read, buttonLabel }) => {
+export const Notification = ({
+  title,
+  content,
+  historyOnClick,
+  read,
+  buttonLabel
+}) => {
   const classes = useStyles({ read });
   return (
     <Stack direction="column" width="100%" p={2} className={classes.container}>

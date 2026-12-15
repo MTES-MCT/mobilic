@@ -45,10 +45,8 @@ export default function NewMissionForm({
   const [endAddress, setEndAddress] = React.useState(null);
   const [kilometerReading, setKilometerReading] = React.useState("");
   const [defaultAddresses, setDefaultAddresses] = React.useState([]);
-  const [
-    pastRegistrationJustification,
-    setPastRegistrationJustification
-  ] = React.useState("");
+  const [pastRegistrationJustification, setPastRegistrationJustification] =
+    React.useState("");
 
   React.useEffect(() => {
     if (onSelectNoAdminCompany && company.hasNoAdmin) {

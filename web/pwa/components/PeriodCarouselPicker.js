@@ -104,8 +104,9 @@ export function PeriodCarouselPicker({
                 px={2}
                 ref={period === selectedPeriod ? periodRef : null}
                 key={period}
-                className={`${classes.periodContainer} ${period ===
-                  selectedPeriod && classes.selectedPeriod}`}
+                className={`${classes.periodContainer} ${
+                  period === selectedPeriod && classes.selectedPeriod
+                }`}
                 onClick={() => {
                   onPeriodChange(period);
                 }}

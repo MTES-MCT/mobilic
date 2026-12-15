@@ -8,10 +8,10 @@ import Box from "@mui/material/Box";
 import { LinkButton } from "../../common/LinkButton";
 import { MOBILIC_BLUE } from "common/utils/theme";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   highlightedText: {
-    color: MOBILIC_BLUE,
-  },
+    color: MOBILIC_BLUE
+  }
 }));
 
 export function SoftwareSection() {

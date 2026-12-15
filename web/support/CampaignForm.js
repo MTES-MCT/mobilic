@@ -73,8 +73,7 @@ export default function CampaignForm({ onCreated }) {
   const [emailsWarning, setEmailsWarning] = React.useState(null);
 
   const isSpecific =
-    targetType === "specific_employees" ||
-    targetType === "specific_managers";
+    targetType === "specific_employees" || targetType === "specific_managers";
 
   const submitLabel = scheduled ? "Programmer" : "Envoyer";
 
@@ -102,9 +101,7 @@ export default function CampaignForm({ onCreated }) {
         },
         { context: { nonPublicApi: true } }
       );
-      setSearchResults(
-        response.data.searchUsersForCampaign.results || []
-      );
+      setSearchResults(response.data.searchUsersForCampaign.results || []);
     } catch {
       setSearchResults([]);
     } finally {
@@ -121,9 +118,7 @@ export default function CampaignForm({ onCreated }) {
     setEmailsLoading(true);
     setEmailsWarning(null);
 
-    const uniqueEmails = [
-      ...new Set(rawEmails.map(e => e.toLowerCase()))
-    ];
+    const uniqueEmails = [...new Set(rawEmails.map(e => e.toLowerCase()))];
     const duplicateCount = rawEmails.length - uniqueEmails.length;
 
     const found = [];
@@ -137,11 +132,8 @@ export default function CampaignForm({ onCreated }) {
           },
           { context: { nonPublicApi: true } }
         );
-        const results =
-          response.data.searchUsersForCampaign.results || [];
-        const exact = results.find(
-          u => u.email.toLowerCase() === email
-        );
+        const results = response.data.searchUsersForCampaign.results || [];
+        const exact = results.find(u => u.email.toLowerCase() === email);
         if (exact) found.push(exact);
       } catch {
         // skip
@@ -156,20 +148,14 @@ export default function CampaignForm({ onCreated }) {
 
     const warnings = [];
     if (duplicateCount > 0) {
-      warnings.push(
-        `${duplicateCount} doublon(s) ignoré(s)`
-      );
+      warnings.push(`${duplicateCount} doublon(s) ignoré(s)`);
     }
     if (alreadySelected > 0) {
-      warnings.push(
-        `${alreadySelected} déjà sélectionné(s)`
-      );
+      warnings.push(`${alreadySelected} déjà sélectionné(s)`);
     }
     const notFound = uniqueEmails.length - found.length;
     if (notFound > 0) {
-      warnings.push(
-        `${notFound} email(s) non trouvé(s)`
-      );
+      warnings.push(`${notFound} email(s) non trouvé(s)`);
     }
     if (warnings.length > 0) {
       setEmailsWarning(warnings.join(", "));
@@ -185,9 +171,7 @@ export default function CampaignForm({ onCreated }) {
   };
 
   const removeUser = userId => {
-    setSelectedUsers(prev =>
-      prev.filter(u => u.id !== userId)
-    );
+    setSelectedUsers(prev => prev.filter(u => u.id !== userId));
   };
 
   const handleSubmit = async () => {
@@ -279,18 +263,14 @@ export default function CampaignForm({ onCreated }) {
           <Box sx={{ display: "flex", gap: 1, marginBottom: 2 }}>
             <Button
               size="small"
-              priority={
-                pickerMode === "search" ? "primary" : "secondary"
-              }
+              priority={pickerMode === "search" ? "primary" : "secondary"}
               onClick={() => setPickerMode("search")}
             >
               Rechercher
             </Button>
             <Button
               size="small"
-              priority={
-                pickerMode === "emails" ? "primary" : "secondary"
-              }
+              priority={pickerMode === "emails" ? "primary" : "secondary"}
               onClick={() => setPickerMode("emails")}
             >
               Coller des emails
@@ -315,24 +295,18 @@ export default function CampaignForm({ onCreated }) {
                     <Input
                       label=""
                       nativeInputProps={{
-                        placeholder:
-                          "Nom, prénom ou email (min. 3 caractères)",
+                        placeholder: "Nom, prénom ou email (min. 3 caractères)",
                         value: searchInput,
-                        onChange: e =>
-                          setSearchInput(e.target.value)
+                        onChange: e => setSearchInput(e.target.value)
                       }}
                     />
                   </Box>
                   <Button
                     type="submit"
                     size="small"
-                    disabled={
-                      searchInput.length < 3 || searchLoading
-                    }
+                    disabled={searchInput.length < 3 || searchLoading}
                   >
-                    {searchLoading
-                      ? "Recherche…"
-                      : "Rechercher"}
+                    {searchLoading ? "Recherche…" : "Rechercher"}
                   </Button>
                 </Box>
               </form>
@@ -373,8 +347,7 @@ export default function CampaignForm({ onCreated }) {
                   value: emailsInput,
                   onChange: e => setEmailsInput(e.target.value),
                   rows: 4,
-                  placeholder:
-                    "email1@exemple.fr, email2@exemple.fr"
+                  placeholder: "email1@exemple.fr, email2@exemple.fr"
                 }}
               />
               <Button
@@ -389,8 +362,7 @@ export default function CampaignForm({ onCreated }) {
                   variant="body2"
                   sx={{
                     marginTop: 1,
-                    color:
-                      mentionGrey
+                    color: mentionGrey
                   }}
                 >
                   {emailsWarning}
@@ -400,16 +372,10 @@ export default function CampaignForm({ onCreated }) {
           )}
           {selectedUsers.length > 0 && (
             <Box sx={{ marginTop: 2 }}>
-              <Typography
-                variant="body2"
-                sx={{ marginBottom: 1 }}
-              >
-                {selectedUsers.length} utilisateur(s)
-                sélectionné(s)
+              <Typography variant="body2" sx={{ marginBottom: 1 }}>
+                {selectedUsers.length} utilisateur(s) sélectionné(s)
               </Typography>
-              <Box
-                sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}
-              >
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                 {selectedUsers.map(user => (
                   <Chip
                     key={user.id}
@@ -477,23 +443,17 @@ export default function CampaignForm({ onCreated }) {
           <Box
             sx={{
               padding: 3,
-              backgroundColor:
-                fr.colors.decisions.background.alt.grey.default,
+              backgroundColor: fr.colors.decisions.background.alt.grey.default,
               borderBottom: `1px solid ${borderGrey}`
             }}
           >
-            <Typography
-              sx={{ fontWeight: 700, fontSize: "1.1rem" }}
-            >
-              {scheduled
-                ? "Confirmer la programmation"
-                : "Confirmer l'envoi"}
+            <Typography sx={{ fontWeight: 700, fontSize: "1.1rem" }}>
+              {scheduled ? "Confirmer la programmation" : "Confirmer l'envoi"}
             </Typography>
             <Typography
               variant="body2"
               sx={{
-                color:
-                  mentionGrey,
+                color: mentionGrey,
                 marginTop: 0.5
               }}
             >
@@ -503,21 +463,13 @@ export default function CampaignForm({ onCreated }) {
             </Typography>
           </Box>
           <Box sx={{ padding: 3 }}>
-            <Typography
-              variant="body2"
-              sx={labelSx}
-            >
+            <Typography variant="body2" sx={labelSx}>
               Titre
             </Typography>
-            <Typography
-              sx={{ fontWeight: 500, marginBottom: 2 }}
-            >
+            <Typography sx={{ fontWeight: 500, marginBottom: 2 }}>
               {title}
             </Typography>
-            <Typography
-              variant="body2"
-              sx={labelSx}
-            >
+            <Typography variant="body2" sx={labelSx}>
               Message
             </Typography>
             <Typography
@@ -546,8 +498,7 @@ export default function CampaignForm({ onCreated }) {
                     fontSize: "0.75rem",
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
-                    color:
-                      mentionGrey,
+                    color: mentionGrey,
                     marginBottom: 0.5
                   }}
                 >
@@ -555,8 +506,7 @@ export default function CampaignForm({ onCreated }) {
                 </Typography>
                 <Typography sx={{ fontWeight: 500 }}>
                   {TARGET_LABELS[targetType] || targetType}
-                  {isSpecific &&
-                    ` (${selectedUsers.length})`}
+                  {isSpecific && ` (${selectedUsers.length})`}
                 </Typography>
               </Box>
               {scheduled && scheduledAt && (
@@ -567,17 +517,14 @@ export default function CampaignForm({ onCreated }) {
                       fontSize: "0.75rem",
                       textTransform: "uppercase",
                       letterSpacing: "0.05em",
-                      color:
-                        mentionGrey,
+                      color: mentionGrey,
                       marginBottom: 0.5
                     }}
                   >
                     Envoi programmé
                   </Typography>
                   <Typography sx={{ fontWeight: 500 }}>
-                    {new Date(scheduledAt).toLocaleString(
-                      "fr-FR"
-                    )}
+                    {new Date(scheduledAt).toLocaleString("fr-FR")}
                   </Typography>
                 </Box>
               )}
@@ -598,11 +545,7 @@ export default function CampaignForm({ onCreated }) {
           >
             Annuler
           </Button>
-          <Button
-            size="small"
-            onClick={handleSubmit}
-            disabled={submitting}
-          >
+          <Button size="small" onClick={handleSubmit} disabled={submitting}>
             {submitting ? "Envoi…" : submitLabel}
           </Button>
         </DialogActions>

@@ -24,7 +24,14 @@ import {
   missionToValidationEntries,
   entryToBeValidatedByAdmin
 } from "../selectors/validationEntriesSelectors";
-import { RunningTag, ToValidateTag, ValidatedTag, WaitingTag, DeletedTag, AllValidatedTag } from "../drawers/Tags";
+import {
+  RunningTag,
+  ToValidateTag,
+  ValidatedTag,
+  WaitingTag,
+  DeletedTag,
+  AllValidatedTag
+} from "../drawers/Tags";
 import {
   MISSION_STATUS,
   computeMissionStatus,
@@ -41,7 +48,7 @@ const STATUS_VALUE_TO_KEY = Object.fromEntries(
   Object.entries(MISSION_STATUS).map(([key, value]) => [value, key])
 );
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   expenditures: {
     padding: theme.spacing(4)
   },
@@ -102,8 +109,7 @@ const InfractionsNumber = ({ nbAlerts }) => (
 
 const formatInfractions = (_, entry) => {
   const missionStatus = entry.statusKey ? entry.statusKey : null;
-  const isValidatedMissionStatus =
-    missionStatus === MISSION_STATUS.validated;
+  const isValidatedMissionStatus = missionStatus === MISSION_STATUS.validated;
 
   if (!entry.totalWork) {
     return null;
@@ -119,7 +125,7 @@ const formatInfractions = (_, entry) => {
   // If a user has multiple missions on the same day and not all of them are validated,
   // we display the "waiting validation" icon to make it clear that infractions are
   // hidden because some missions are still unvalidated, not because there are none.
-  if (!entry.regulationComputations  || isValidatedMissionStatus) {
+  if (!entry.regulationComputations || isValidatedMissionStatus) {
     const tooltipTitle = isValidatedMissionStatus
       ? "Autre(s) mission(s) en attente de validation"
       : "Mission(s) en attente de validation";
@@ -152,35 +158,33 @@ const formatStatus = (status, entry, openMission, openWorkday) => {
   if (!status || !entry || !openMission) {
     return null;
   }
-  const missionId = Object.keys(entry.missionNames)[0]
+  const missionId = Object.keys(entry.missionNames)[0];
 
   switch (status) {
     case MISSION_STATUS.ongoing:
-      tag = <RunningTag/>;
+      tag = <RunningTag />;
       break;
     case MISSION_STATUS.toValidateAdmin:
       tag = <ToValidateTag printIcon={false} />;
       break;
     case MISSION_STATUS.waitingWorker:
-      tag = <WaitingTag/>;
+      tag = <WaitingTag />;
       break;
     case MISSION_STATUS.validated:
-      tag = <ValidatedTag/>;
+      tag = <ValidatedTag />;
       break;
     case MISSION_STATUS.allValidated:
-      tag = <AllValidatedTag/>;
+      tag = <AllValidatedTag />;
       break;
     case MISSION_STATUS.deleted:
-      tag = <DeletedTag/>;
+      tag = <DeletedTag />;
       break;
   }
   return (
     <MissionStatusTagBtn
       missionId={missionId}
       openWorkDay={
-        status === MISSION_STATUS.allValidated
-          ? () => openWorkday(entry)
-          : null
+        status === MISSION_STATUS.allValidated ? () => openWorkday(entry) : null
       }
       openMission={status === MISSION_STATUS.allValidated ? null : openMission}
     >
@@ -196,8 +200,7 @@ const formatMissionNamesList = (_, entry, openMission) => {
 
   const missionNames = entry.missionNames;
   const missionsStatus = entry.statusKey;
-  const missionsAreClickable =
-    missionsStatus !== MISSION_STATUS.allValidated;
+  const missionsAreClickable = missionsStatus !== MISSION_STATUS.allValidated;
 
   return (
     <MissionNamesList
@@ -207,12 +210,7 @@ const formatMissionNamesList = (_, entry, openMission) => {
   );
 };
 
-const getStatusForEntry = (
-  entry,
-  missionsById,
-  currentUserId,
-  openMission
-) => {
+const getStatusForEntry = (entry, missionsById, currentUserId, openMission) => {
   if (
     !entry ||
     !missionsById ||
@@ -227,13 +225,12 @@ const getStatusForEntry = (
   // Get missions ids from entry
   const missionsIds = Object.keys(entry.missionNames);
   // Get missions from ids
-  const missions = missionsIds.map(id => missionsById[id])
+  const missions = missionsIds.map(id => missionsById[id]);
 
   // 2.If missions found, determine status
-  if (missions.length === 0)
-    return null;
+  if (missions.length === 0) return null;
 
-  const validationEntries = missions.flatMap((mission) =>
+  const validationEntries = missions.flatMap(mission =>
     missionToValidationEntries(mission)
   );
 
@@ -264,26 +261,26 @@ const getMostRecentMissionId = (entry, missionsById, missionIds) => {
 };
 
 const getMissionStatuses = (wte, missionsById, currentUserId, openMission) =>
-      Object.keys(wte.missionNames || {}).map((missionId) => {
-        const mission = missionsById[missionId];
+  Object.keys(wte.missionNames || {}).map(missionId => {
+    const mission = missionsById[missionId];
 
-        if (!mission) {
-          return null;
-        }
+    if (!mission) {
+      return null;
+    }
 
-        return getStatusForEntry(
-          {
-            missionNames: { [missionId]: wte.missionNames[missionId] },
-            user: wte.user,
-            endTime: mission.endTime
-          },
-          missionsById,
-          currentUserId,
-          openMission
-        );
-      })
+    return getStatusForEntry(
+      {
+        missionNames: { [missionId]: wte.missionNames[missionId] },
+        user: wte.user,
+        endTime: mission.endTime
+      },
+      missionsById,
+      currentUserId,
+      openMission
+    );
+  });
 
-const buildAllValidatedEntry = (wte) => ({
+const buildAllValidatedEntry = wte => ({
   ...wte,
   rest: wte.rest || null,
   service: wte.service || null,
@@ -319,7 +316,8 @@ const buildMissionEntry = (
     totalWork: userStats ? userStats.totalWorkDuration : null,
     regulationComputations:
       missionId === mostRecentMissionId ? wte.regulationComputations : null,
-    hasHiddenInfractionsBecauseNewerMissionExists: missionId !== mostRecentMissionId,
+    hasHiddenInfractionsBecauseNewerMissionExists:
+      missionId !== mostRecentMissionId,
     id: wte.user.id + wte.periodStart.toString() + missionId,
     workerName: formatPersonName(wte.user),
     statusKey: getStatusForEntry(
@@ -345,7 +343,7 @@ const preFormatWorkTimeEntries = (
 ) => {
   // Mission-level rows only make sense for the day view; week/month entries are already aggregated per employee.
   if (period !== "day") {
-    return workTimeEntries.map((wte) => ({
+    return workTimeEntries.map(wte => ({
       ...wte,
       id: wte.user.id + wte.periodStart.toString(),
       workerName: formatPersonName(wte.user),
@@ -353,7 +351,7 @@ const preFormatWorkTimeEntries = (
     }));
   }
 
-  return workTimeEntries.flatMap((wte) => {
+  return workTimeEntries.flatMap(wte => {
     const missionIds = Object.keys(wte.missionNames || {});
     const mostRecentMissionId = getMostRecentMissionId(
       wte,
@@ -367,20 +365,18 @@ const preFormatWorkTimeEntries = (
       openMission
     );
     const nonDeletedStatuses = missionsStatus.filter(
-      (status) => status !== MISSION_STATUS.deleted
+      status => status !== MISSION_STATUS.deleted
     );
     const areAllMissionsValidated =
       nonDeletedStatuses.length > 0 &&
-      nonDeletedStatuses.every(
-        (status) => status === MISSION_STATUS.validated
-      );
+      nonDeletedStatuses.every(status => status === MISSION_STATUS.validated);
 
     if (areAllMissionsValidated) {
       return [buildAllValidatedEntry(wte)];
     }
 
     const entries = missionIds
-      .map((missionId) =>
+      .map(missionId =>
         buildMissionEntry(
           wte,
           missionId,
@@ -393,17 +389,19 @@ const preFormatWorkTimeEntries = (
       .filter(Boolean);
 
     if (entries.length === 0) {
-      return [{
-        ...wte,
-        rest: wte.rest || null,
-        service: wte.service || null,
-        totalWork: wte.totalWork || null,
-        regulationComputations: wte.regulationComputations || null,
-        id: wte.user.id + wte.periodStart.toString(),
-        workerName: formatPersonName(wte.user),
-        statusKey: null,
-        selectable: true
-      }];
+      return [
+        {
+          ...wte,
+          rest: wte.rest || null,
+          service: wte.service || null,
+          totalWork: wte.totalWork || null,
+          regulationComputations: wte.regulationComputations || null,
+          id: wte.user.id + wte.periodStart.toString(),
+          workerName: formatPersonName(wte.user),
+          statusKey: null,
+          selectable: true
+        }
+      ];
     }
 
     return entries;
@@ -411,7 +409,12 @@ const preFormatWorkTimeEntries = (
 };
 
 const onRowClick = (entry, trackEvent, openWorkday, openMission) => {
-  if (!entry.day || trackEvent === null || openWorkday === null || openMission === null) {
+  if (
+    !entry.day ||
+    trackEvent === null ||
+    openWorkday === null ||
+    openMission === null
+  ) {
     return false;
   }
 
@@ -424,7 +427,7 @@ const onRowClick = (entry, trackEvent, openWorkday, openMission) => {
 
   openWorkday(entry);
   return true;
-}
+};
 
 export function WorkTimeTable({
   period,
@@ -446,7 +449,7 @@ export function WorkTimeTable({
     DEFAULT_VISIBLE_MISSION_STATUSES
   );
 
-  const handleStatusFilterChange = (newStatuses) => {
+  const handleStatusFilterChange = newStatuses => {
     if (
       onDeletedStatusSelected &&
       newStatuses.includes("deleted") &&
@@ -468,7 +471,7 @@ export function WorkTimeTable({
     periodFormatter = textualPrettyFormatDay;
   } else if (period === "week") {
     periodLabel = "Semaine";
-    periodFormatter = (ts) => textualPrettyFormatWeek(getStartOfWeek(ts));
+    periodFormatter = ts => textualPrettyFormatWeek(getStartOfWeek(ts));
   } else if (period === "month") {
     periodLabel = "Mois";
     periodFormatter = prettyFormatMonth;
@@ -519,7 +522,7 @@ export function WorkTimeTable({
     label: "Pause",
     baseWidth: 125,
     name: "rest",
-    format: (time) => (time ? formatTimer(time, false) : '0min'),
+    format: time => (time ? formatTimer(time, false) : "0min"),
     align: "center",
     minWidth: 90,
     flexGrow: 0
@@ -528,12 +531,12 @@ export function WorkTimeTable({
     label: "Amplitude",
     baseWidth: 125,
     name: "service",
-    format: (time) => (time ? formatTimer(time, false) : null),
+    format: time => (time ? formatTimer(time, false) : null),
     align: "center",
     minWidth: 90,
     flexGrow: 0
   };
-  const renderValidateButton = (entry) => {
+  const renderValidateButton = entry => {
     if (entry.statusKey !== MISSION_STATUS.toValidateAdmin || !entry.user) {
       return null;
     }
@@ -542,9 +545,12 @@ export function WorkTimeTable({
       return null;
     }
     const userEntry = missionToValidationEntries(mission).find(
-      (e) => e.user?.id === entry.user.id
+      e => e.user?.id === entry.user.id
     );
-    if (!userEntry || !entryToBeValidatedByAdmin(userEntry, adminStore.userId)) {
+    if (
+      !userEntry ||
+      !entryToBeValidatedByAdmin(userEntry, adminStore.userId)
+    ) {
       return null;
     }
     return <ValidateMissionButton mission={mission} user={entry.user} />;
@@ -574,7 +580,7 @@ export function WorkTimeTable({
         style={{
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between",
+          justifyContent: "space-between"
         }}
       >
         <span>Statut</span>
@@ -588,7 +594,7 @@ export function WorkTimeTable({
   const expenditureCol = {
     label: "Frais",
     name: "expenditureAggs",
-    format: (exps) => (exps ? formatExpendituresAsOneString(exps) : null),
+    format: exps => (exps ? formatExpendituresAsOneString(exps) : null),
     align: "left",
     minWidth: 200,
     overflowTooltip: true,
@@ -629,7 +635,7 @@ export function WorkTimeTable({
       align: "center",
       minWidth: 120,
       flexGrow: 0,
-      format: (v) => v != null ? formatTimer(v, false) : null
+      format: v => (v != null ? formatTimer(v, false) : null)
     };
     const formatWithAlert = (key, formatter) => (v, row) => {
       if (v == null) return null;
@@ -643,17 +649,16 @@ export function WorkTimeTable({
         thresholds: userThresholds
       });
     };
-    const withAlert = (col, key, formatter) => withThreshold
-      ? { ...col, format: formatWithAlert(key, formatter) }
-      : col;
+    const withAlert = (col, key, formatter) =>
+      withThreshold ? { ...col, format: formatWithAlert(key, formatter) } : col;
 
     columns = [
       employeeCol,
       dailyInfractionsCol,
       weeklyInfractionsCol,
       withAlert(workTimeCol, "work", formatTimer),
-      withAlert(restCol, "rest", (v) => formatTimer(v, false)),
-      withAlert(workedDaysCol, "workedDays", (v) => v),
+      withAlert(restCol, "rest", v => formatTimer(v, false)),
+      withAlert(workedDaysCol, "workedDays", v => v),
       showExpenditures && expenditureCol
     ];
   }
@@ -671,7 +676,7 @@ export function WorkTimeTable({
   // Status filter only applies to the day view (the only view with a status column).
   const visibleWorkTimeEntries =
     period === "day"
-      ? preFormattedWorkTimeEntries.filter((entry) => {
+      ? preFormattedWorkTimeEntries.filter(entry => {
           if (!entry.statusKey) return true;
           const statusKey = STATUS_VALUE_TO_KEY[entry.statusKey];
           return !statusKey || selectedStatuses.includes(statusKey);
@@ -691,7 +696,7 @@ export function WorkTimeTable({
         defaultSortType="desc"
         className={className}
         virtualized
-        onRowClick={(entry) =>
+        onRowClick={entry =>
           onRowClick(entry, trackEvent, openWorkday, openMission)
         }
         onRowsRendered={
@@ -716,7 +721,10 @@ export function WorkTimeTable({
 
       {isLoadingMore && (
         <div className={classes.loadMoreIndicator}>
-          <CircularProgress size="2rem" sx={{ color: fr.colors.decisions.artwork.major.blueFrance.default }} />
+          <CircularProgress
+            size="2rem"
+            sx={{ color: fr.colors.decisions.artwork.major.blueFrance.default }}
+          />
           <span>Chargement…</span>
         </div>
       )}

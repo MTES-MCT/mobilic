@@ -11,7 +11,11 @@ function getDaysInMonth(timestamp) {
   return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
 }
 
-function computeMaxConsecutiveRest(workDayGroup, periodStart, periodDurationDays) {
+function computeMaxConsecutiveRest(
+  workDayGroup,
+  periodStart,
+  periodDurationDays
+) {
   if (workDayGroup.length === 0) return null;
   const periodEnd = periodStart + periodDurationDays * 24 * 3600;
   const workDays = workDayGroup
@@ -28,7 +32,7 @@ function computeMaxConsecutiveRest(workDayGroup, periodStart, periodDurationDays
   return maxRest;
 }
 
-const hasWorkActivity = (workDay) =>
+const hasWorkActivity = workDay =>
   Object.entries(workDay.activityDurations).some(
     ([type, duration]) => type !== ACTIVITIES.off.name && duration > 0
   );
@@ -44,8 +48,8 @@ function computeWorkDayGroupAggregates(workDayGroup, periodDurationDays) {
   let maxEndTime;
   let dailyAlerts = 0;
   let weeklyAlerts = 0;
-  workDayGroup.forEach((wd) => {
-    Object.keys(wd.activityDurations).forEach((key) => {
+  workDayGroup.forEach(wd => {
+    Object.keys(wd.activityDurations).forEach(key => {
       aggregateTimers[key] =
         (aggregateTimers[key] || 0) + wd.activityDurations[key];
     });
@@ -54,7 +58,7 @@ function computeWorkDayGroupAggregates(workDayGroup, periodDurationDays) {
     transferDuration = aggregateTimers[ACTIVITIES.transfer.name] || 0;
     offDuration = aggregateTimers[ACTIVITIES.off.name] || 0;
     if (wd.expenditures) {
-      Object.keys(wd.expenditures).forEach((exp) => {
+      Object.keys(wd.expenditures).forEach(exp => {
         aggregateExpenditures[exp] =
           (aggregateExpenditures[exp] || 0) + wd.expenditures[exp];
       });
@@ -71,7 +75,7 @@ function computeWorkDayGroupAggregates(workDayGroup, periodDurationDays) {
   const user = workDayGroup[0].user;
   const periodStart = workDayGroup[0].periodStart;
   const lastActivityStartTime = workDayGroup[0].lastActivityStartTime;
-  const allDaysComplete = workDayGroup.every((wd) => wd.endTime);
+  const allDaysComplete = workDayGroup.every(wd => wd.endTime);
   const maxConsecutiveRest = allDaysComplete
     ? computeMaxConsecutiveRest(workDayGroup, periodStart, periodDurationDays)
     : null;
@@ -89,7 +93,7 @@ function computeWorkDayGroupAggregates(workDayGroup, periodDurationDays) {
       : null,
     maxConsecutiveRest,
     timers: aggregateTimers,
-    companyIds: uniq(workDayGroup.map((wd) => wd.companyId)),
+    companyIds: uniq(workDayGroup.map(wd => wd.companyId)),
     missionNames: workDayGroup.reduce(
       (acc, wd) => Object.assign(acc, wd.missionNames),
       {}
@@ -110,7 +114,7 @@ export function aggregateWorkDayPeriods(workDays, period) {
   if (period === "month") {
     periodFunction = getStartOfMonth;
   }
-  workDays.forEach((wd) => {
+  workDays.forEach(wd => {
     const periodStart = periodFunction(wd.startTime);
     const key = `${wd.user.id}${periodStart}`;
     if (!workDaysGroupedByUserAndPeriod[key])
@@ -120,10 +124,9 @@ export function aggregateWorkDayPeriods(workDays, period) {
   });
   const flatAggregatedWorkDays = Object.values(
     workDaysGroupedByUserAndPeriod
-  ).map((group) => {
-    const periodDays = period === "month"
-      ? getDaysInMonth(group[0].periodStart)
-      : 7;
+  ).map(group => {
+    const periodDays =
+      period === "month" ? getDaysInMonth(group[0].periodStart) : 7;
     const aggregateMetrics = computeWorkDayGroupAggregates(group, periodDays);
     return period === "day"
       ? { ...group[0], ...aggregateMetrics }

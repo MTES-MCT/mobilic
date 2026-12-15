@@ -2,7 +2,7 @@ import React from "react";
 import { makeStyles } from "@mui/styles";
 import { fr } from "@codegouvfr/react-dsfr";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   expandBtn: {
     display: "flex",
     alignItems: "center",

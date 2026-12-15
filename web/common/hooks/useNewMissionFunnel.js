@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 import { useModals } from "common/utils/modals";
 import { useStoreSyncedWithLocalStorage } from "common/store/store";
 import { useLoadingScreen } from "common/utils/loading";
@@ -23,23 +23,23 @@ export const useNewMissionFunnel = () => {
     modals.open("firstActivity", {
       team,
       handleActivitySelection: async (
-          activityType,
-          driverId,
-          vehicle,
-          kilometerReading
+        activityType,
+        driverId,
+        vehicle,
+        kilometerReading
       ) => {
         await withLoadingScreen(
           async () => {
             await actions.beginNewMission({
-                firstActivityType: activityType,
-                driverId,
-                companyId: missionInfos.company.id,
-                name: missionInfos.mission,
-                vehicle: vehicle || missionInfos.vehicle || null,
-                startLocation: missionInfos.address,
-                kilometerReading:
-                    kilometerReading || missionInfos.kilometerReading,
-                team
+              firstActivityType: activityType,
+              driverId,
+              companyId: missionInfos.company.id,
+              name: missionInfos.mission,
+              vehicle: vehicle || missionInfos.vehicle || null,
+              startLocation: missionInfos.address,
+              kilometerReading:
+                kilometerReading || missionInfos.kilometerReading,
+              team
             });
             await modals.closeAll();
           },

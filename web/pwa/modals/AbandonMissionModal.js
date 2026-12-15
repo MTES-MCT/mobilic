@@ -2,7 +2,11 @@ import React from "react";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import Modal from "../../common/Modal";
 
-export default function AbandonMissionModal({ open, handleClose, handleSubmit }) {
+export default function AbandonMissionModal({
+  open,
+  handleClose,
+  handleSubmit
+}) {
   return (
     <Modal
       open={open}

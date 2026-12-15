@@ -45,7 +45,7 @@ import { ActivitiesRedirectBanner } from "./components/ActivitiesRedirectBanner"
 import { useExportsContext } from "./utils/contextExports";
 import { pluralizeEntrepriseLabel } from "common/utils/pluralize";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   container: {
     display: "flex",
     flexGrow: 1,
@@ -66,7 +66,10 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 function resolveCompanyId(companies, lastSelectedCompanyId) {
-  return companies.find((company) => company.id === lastSelectedCompanyId)?.id || companies[0].id;
+  return (
+    companies.find(company => company.id === lastSelectedCompanyId)?.id ||
+    companies[0].id
+  );
 }
 
 function InternalAdmin() {
@@ -88,7 +91,7 @@ function InternalAdmin() {
   const isMdUp = useIsWidthUp("md");
   const hasReportedDashboardReady = React.useRef(false);
 
-  const views = ADMIN_VIEWS.map((view) => {
+  const views = ADMIN_VIEWS.map(view => {
     const viewLabel = pluralizeEntrepriseLabel(view.label, companies.length);
 
     const absPath = `${path}${view.path}`;
@@ -114,7 +117,10 @@ function InternalAdmin() {
               });
 
               const lastSelectedCompanyId = store.lastSelectedCompanyId();
-              const companyId = resolveCompanyId(companies, lastSelectedCompanyId);
+              const companyId = resolveCompanyId(
+                companies,
+                lastSelectedCompanyId
+              );
 
               adminStore.dispatch({
                 type: ADMIN_ACTIONS.updateCompanyId,
@@ -191,16 +197,19 @@ function InternalAdmin() {
     if (adminStore.areEmploymentsLoaded && adminStore.areTeamsLoaded) {
       adminStore.dispatch({
         type: ADMIN_ACTIONS.updateTeams,
-        payload: { teams: adminStore.teams, employments: adminStore.employments }
+        payload: {
+          teams: adminStore.teams,
+          employments: adminStore.employments
+        }
       });
     }
   }, [adminStore.areEmploymentsLoaded, adminStore.areTeamsLoaded]);
 
   const ref = React.useRef(null);
 
-  const shouldRefreshDataSetter = (val) => setShouldRefreshData({ value: val });
+  const shouldRefreshDataSetter = val => setShouldRefreshData({ value: val });
 
-  const defaultView = views.find((view) => view.isDefault);
+  const defaultView = views.find(view => view.isDefault);
   return (
     <>
       {!!adminStore.business &&
@@ -225,14 +234,14 @@ function InternalAdmin() {
             >
               <ExportsBanner />
               <Switch>
-                {views.map((view) => (
+                {views.map(view => (
                   <Route
                     key={view.label}
                     path={view.path}
                     render={() => (
                       <view.component
                         containerRef={ref}
-                        setShouldRefreshData={(val) =>
+                        setShouldRefreshData={val =>
                           setShouldRefreshData(shouldRefreshDataSetter)
                         }
                         refreshData={refreshData}

@@ -68,7 +68,7 @@ const useStyles = makeStyles(theme => ({
       borderBottom: "unset"
     },
     "&:hover": {
-      background: "#DAE9FF",
+      background: "#DAE9FF"
     },
     borderBottom: `1px solid var(--border-default-grey)`,
     "&:first-child": {
@@ -78,7 +78,7 @@ const useStyles = makeStyles(theme => ({
   clickableRow: {
     "&:hover": {
       cursor: "pointer",
-      backgroundColor: "#DAE9FF",
+      backgroundColor: "#DAE9FF"
     }
   },
   interGroupRow: {
@@ -190,7 +190,13 @@ export const AugmentedTable = React.forwardRef(
       align: "center",
       format: (value, entry) =>
         entry.__groupKey ? (
-          <IconButton size="small" color="inherit" style={{ color: fr.colors.decisions.text.actionHigh.blueFrance.default }}>
+          <IconButton
+            size="small"
+            color="inherit"
+            style={{
+              color: fr.colors.decisions.text.actionHigh.blueFrance.default
+            }}
+          >
             {entry.__collapsedGroup ? (
               <KeyboardArrowRightIcon fontSize="inherit" />
             ) : (
@@ -415,9 +421,11 @@ export const AugmentedTable = React.forwardRef(
           baseClassName = rowClassName;
         } else baseClassName = rowClassName(entry);
       }
-      return `${baseClassName} ${entry.__endOfGroup ? classes.interGroupRow : ""
-        } ${entry.__groupKey ? `${classes.groupRow}` : ""} ${isRowCollapsed(entry) ? classes.collapsed : ""
-        } ${entry.__collapsedGroup ? "__a__" : ""}`;
+      return `${baseClassName} ${
+        entry.__endOfGroup ? classes.interGroupRow : ""
+      } ${entry.__groupKey ? `${classes.groupRow}` : ""} ${
+        isRowCollapsed(entry) ? classes.collapsed : ""
+      } ${entry.__collapsedGroup ? "__a__" : ""}`;
     }
 
     function rowId(entry) {
@@ -442,11 +450,7 @@ export const AugmentedTable = React.forwardRef(
     sortTypes.push(...alwaysSortBy.map(asb => asb[1]));
 
     if (sortBy && sortType) {
-      sortBys.push(item =>
-        get(item, sortBy)
-          ?.toString()
-          ?.toLowerCase()
-      );
+      sortBys.push(item => get(item, sortBy)?.toString()?.toLowerCase());
       sortTypes.push(sortType);
     }
 
@@ -513,7 +517,7 @@ export const AugmentedTable = React.forwardRef(
     const virtualizedRowHeightFunc = entry =>
       entry.__endOfGroup
         ? (groupByColumn && groupByColumn.interGroupHeight) ||
-        DEFAULT_INTER_GROUP_ROW_HEIGHT
+          DEFAULT_INTER_GROUP_ROW_HEIGHT
         : isRowCollapsed(entry)
           ? 0
           : typeof virtualizedRowHeight === "number"
@@ -659,8 +663,9 @@ const MaterialUITable = React.forwardRef(
       >
         <TableHead>
           <TableRow
-            className={`${classes.header} ${headerClassName ? headerClassName : ""
-              }`}
+            className={`${classes.header} ${
+              headerClassName ? headerClassName : ""
+            }`}
           >
             {columns.map(column => (
               <TableCell
@@ -694,10 +699,11 @@ const MaterialUITable = React.forwardRef(
                 }
                 isAddingRow={isRowBeingAdded}
                 isEditingRow={isRowUnderEdit}
-                rowClassName={`${classes.row} ${onRowClickFunc && !entry.__groupKey && !entry.__endOfGroup
+                rowClassName={`${classes.row} ${
+                  onRowClickFunc && !entry.__groupKey && !entry.__endOfGroup
                     ? classes.clickableRow
                     : ""
-                  } ${rowClassName(entry)}`}
+                } ${rowClassName(entry)}`}
                 renderCell={renderCell}
                 renderRow={renderRow}
                 renderRowContainer={props => <TableRow hover {...props} />}
@@ -751,8 +757,8 @@ const VirtualizedTableComponent = React.forwardRef(
       minHeight,
       headerHeight,
       rowHeightFunc,
-      onScroll = () => { },
-      onScrollAction = () => { },
+      onScroll = () => {},
+      onScrollAction = () => {},
       onRowsRendered,
       scrollTop = null,
       autoHeight = false,
@@ -815,12 +821,13 @@ const VirtualizedTableComponent = React.forwardRef(
         rowHeight={({ index }) => rowHeightFunc(entries[index])}
         rowClassName={({ index }) =>
           index >= 0
-            ? `${classes.row} ${onRowClick(entries[index]) &&
-              !entries[index].__groupKey &&
-              !entries[index].__endOfGroup
-              ? classes.clickableRow
-              : ""
-            } ${rowClassName && rowClassName(entries[index])}`
+            ? `${classes.row} ${
+                onRowClick(entries[index]) &&
+                !entries[index].__groupKey &&
+                !entries[index].__endOfGroup
+                  ? classes.clickableRow
+                  : ""
+              } ${rowClassName && rowClassName(entries[index])}`
             : `${classes.header} ${headerClassName ? headerClassName : ""}`
         }
         onScroll={args => {
@@ -892,7 +899,7 @@ const VirtualizedTable = React.forwardRef(
       headerClassName,
       loading,
       classes,
-      onScroll = () => { },
+      onScroll = () => {},
       onRowsRendered,
       rowId
     },

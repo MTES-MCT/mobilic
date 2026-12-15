@@ -100,7 +100,8 @@ export const MODAL_DICT = {
   controllerHelp: ControllerHelp,
   companyTeamCreationRevisionModal: CompanyTeamCreationRevisionModal,
   employeesTeamRevisionModal: EmployeesTeamRevisionModal,
-  confirmationCancelControlBulletinModal: ConfirmationCancelControlBulletinModal,
+  confirmationCancelControlBulletinModal:
+    ConfirmationCancelControlBulletinModal,
   confirmationRemoveInfringementModal: ConfirmationRemoveInfringementModal,
   confirmationCancelInfringementModal: ConfirmationCancelInfringementModal,
   typeformModal: TypeformModal,
@@ -112,5 +113,5 @@ export const MODAL_DICT = {
   overrideValidation: OverrideValidationJustificationModal,
   handDeliveryConfirmation: ControlHandDeliveryModal,
   controlSendEmail: ControlSendEmailModal,
-  controllerUpdateTime: ControllerUpdateTimeModal,
+  controllerUpdateTime: ControllerUpdateTimeModal
 };

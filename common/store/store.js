@@ -35,9 +35,8 @@ export class StoreSyncedWithLocalStorageProvider extends React.Component {
       this.state[entry] = LOCAL_STORAGE_SCHEMA[entry].deserialize(null);
     });
     Object.keys(NON_PERSISTENT_SCHEMA).forEach(entry => {
-      this.nonPersistentState[entry] = NON_PERSISTENT_SCHEMA[entry].deserialize(
-        null
-      );
+      this.nonPersistentState[entry] =
+        NON_PERSISTENT_SCHEMA[entry].deserialize(null);
     });
 
     this.allowOfflineMode = this.testStorage();
@@ -295,9 +294,8 @@ export class StoreSyncedWithLocalStorageProvider extends React.Component {
       request.id,
       request.watchFields
     );
-    this.nonPersistentState.pendingRequests = this.nonPersistentState.pendingRequests.filter(
-      r => r.id !== request.id
-    );
+    this.nonPersistentState.pendingRequests =
+      this.nonPersistentState.pendingRequests.filter(r => r.id !== request.id);
     this.batchUpdate();
     if (this.allowOfflineMode)
       this.storage.setItem(

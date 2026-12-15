@@ -55,8 +55,8 @@ export default function BatchInviteModal({
               <>
                 <p>
                   Invitez plusieurs salariés en une fois en renseignant leur
-                  adresse e-mail ou identifiant Mobilic, ou en copiant une
-                  liste dans l'encadré ci-dessous.
+                  adresse e-mail ou identifiant Mobilic, ou en copiant une liste
+                  dans l'encadré ci-dessous.
                 </p>
                 <p>
                   Une fois le compte créé, ils seront rattachés à votre
@@ -67,8 +67,8 @@ export default function BatchInviteModal({
             ) : (
               <p>
                 Invitez plusieurs salariés en une fois en renseignant leur
-                adresse e-mail ou identifiant Mobilic, ou en copiant une
-                liste dans l'encadré ci-dessous.
+                adresse e-mail ou identifiant Mobilic, ou en copiant une liste
+                dans l'encadré ci-dessous.
               </p>
             ))}
           <ListInput

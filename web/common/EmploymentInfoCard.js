@@ -44,7 +44,7 @@ import {
   REQUEST_DETACHMENT_MUTATION
 } from "common/utils/apiQueries/employments";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   companyName: {
     fontWeight: 500,
     color: fr.colors.decisions.text.actionHigh.blueFrance.default,
@@ -100,7 +100,7 @@ export function EmploymentInfoCard({
 
   const emailsCurrentAdmins = useMemo(
     () =>
-      employment?.company.currentAdmins?.map((admin) => admin.email).join(";"),
+      employment?.company.currentAdmins?.map(admin => admin.email).join(";"),
     [employment]
   );
 
@@ -116,7 +116,7 @@ export function EmploymentInfoCard({
           margin: "0px"
         }}
       >
-        {employment?.company.currentAdmins?.map((admin) => (
+        {employment?.company.currentAdmins?.map(admin => (
           <li
             key={admin.email}
             style={{
@@ -195,7 +195,7 @@ export function EmploymentInfoCard({
         await broadCastChannel.postMessage("update");
       },
       "validate-employment",
-      (graphQLError) => {
+      graphQLError => {
         if (graphQLErrorMatchesCode(graphQLError, "INVALID_RESOURCE")) {
           return "Opération impossible. Veuillez réessayer ultérieurement.";
         }

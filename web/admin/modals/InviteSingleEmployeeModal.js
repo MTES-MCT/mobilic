@@ -10,27 +10,27 @@ import { fr } from "@codegouvfr/react-dsfr";
 import { isoFormatLocalDate } from "common/utils/time";
 import { formatApiError } from "common/utils/errors";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   form: {
     display: "flex",
     flexDirection: "column",
-    gap: theme.spacing(2),
+    gap: theme.spacing(2)
   },
   settingsHint: {
     marginTop: theme.spacing(1),
-    display: "block",
+    display: "block"
   },
   toggleRow: {
     borderBottom: `1px solid ${fr.colors.decisions.border.default.grey.default}`,
-    paddingBottom: theme.spacing(1),
-  },
+    paddingBottom: theme.spacing(1)
+  }
 }));
 
 export default function InviteSingleEmployeeModal({
   open,
   handleClose,
   handleSubmit,
-  allowTemporaryEmployees,
+  allowTemporaryEmployees
 }) {
   const classes = useStyles();
   const history = useHistory();
@@ -60,7 +60,7 @@ export default function InviteSingleEmployeeModal({
         idOrEmail: idOrEmail.trim(),
         hasAdminRights,
         isTemporary,
-        endDate: isTemporary ? endDate : null,
+        endDate: isTemporary ? endDate : null
       });
       handleClose();
     } catch (e) {
@@ -87,8 +87,8 @@ export default function InviteSingleEmployeeModal({
             hintText="Exemple : prenom.nom@domaine.fr ou 123456789"
             nativeInputProps={{
               value: idOrEmail,
-              onChange: (e) => setIdOrEmail(e.target.value),
-              type: "text",
+              onChange: e => setIdOrEmail(e.target.value),
+              type: "text"
             }}
             state={error ? "error" : "default"}
             stateRelatedMessage={error}
@@ -98,7 +98,7 @@ export default function InviteSingleEmployeeModal({
               label="Accès gestionnaire"
               labelPosition="left"
               checked={hasAdminRights}
-              onChange={(checked) => setHasAdminRights(checked)}
+              onChange={checked => setHasAdminRights(checked)}
               disabled={isTemporary}
             />
           </div>
@@ -108,7 +108,7 @@ export default function InviteSingleEmployeeModal({
               labelPosition="left"
               checked={isTemporary}
               disabled={!allowTemporaryEmployees}
-              onChange={(checked) => {
+              onChange={checked => {
                 setIsTemporary(checked);
                 if (checked) setHasAdminRights(false);
               }}
@@ -122,9 +122,9 @@ export default function InviteSingleEmployeeModal({
                         "fr-link",
                         "fr-link--sm",
                         "fr-icon-arrow-right-line",
-                        "fr-link--icon-right",
+                        "fr-link--icon-right"
                       )}
-                      onClick={(e) => {
+                      onClick={e => {
                         e.preventDefault();
                         handleClose();
                         history.push("/admin/company?tab=settings");
@@ -143,8 +143,8 @@ export default function InviteSingleEmployeeModal({
               nativeInputProps={{
                 type: "date",
                 value: endDate,
-                onChange: (e) => setEndDate(e.target.value),
-                min: todayStr,
+                onChange: e => setEndDate(e.target.value),
+                min: todayStr
               }}
             />
           )}

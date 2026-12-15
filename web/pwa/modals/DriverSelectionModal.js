@@ -108,8 +108,10 @@ export default function DriverSelectionModal({
                           teamMateId === store.userId()
                             ? formatPersonName(store.userInfo())
                             : coworkers[teamMateId.toString()]
-                            ? formatPersonName(coworkers[teamMateId.toString()])
-                            : "Inconnu"
+                              ? formatPersonName(
+                                  coworkers[teamMateId.toString()]
+                                )
+                              : "Inconnu"
                         }${
                           currentDriverId && teamMateId === currentDriverId
                             ? ` (conduit depuis ${formatTimer(

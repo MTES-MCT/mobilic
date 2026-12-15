@@ -40,12 +40,8 @@ export function updateCompaniesListReducer(state, { companiesPayload }) {
 }
 
 export function updateCompanyNameAndPhoneNumberReducer(state, action) {
-  const {
-    companyId,
-    companyName,
-    companyPhoneNumber,
-    companyNbWorkers
-  } = action;
+  const { companyId, companyName, companyPhoneNumber, companyNbWorkers } =
+    action;
 
   const updatedCompanies = state.companies.map(({ id, ...rest }) => {
     if (id !== companyId) {
@@ -56,7 +52,9 @@ export function updateCompanyNameAndPhoneNumberReducer(state, action) {
       id,
       ...rest,
       ...(companyName !== undefined && { name: companyName }),
-      ...(companyPhoneNumber !== undefined && { phoneNumber: companyPhoneNumber }),
+      ...(companyPhoneNumber !== undefined && {
+        phoneNumber: companyPhoneNumber
+      }),
       ...(companyNbWorkers !== undefined && { nbWorkers: companyNbWorkers })
     };
   });
@@ -149,7 +147,10 @@ export function updateCompanyDetailsReducer(
   };
 }
 
-export function updateCompanyActivitiesReducer(state, { companiesData, minDate }) {
+export function updateCompanyActivitiesReducer(
+  state,
+  { companiesData, minDate }
+) {
   return addWorkDaysReducer(state, {
     companiesPayload: companiesData,
     minDate,
@@ -157,7 +158,10 @@ export function updateCompanyActivitiesReducer(state, { companiesData, minDate }
   });
 }
 
-export const updateCompanyEmploymentsReducer = (state, { companiesPayload }) => {
+export const updateCompanyEmploymentsReducer = (
+  state,
+  { companiesPayload }
+) => {
   const allEmployments = flatMap(
     companiesPayload.map(c =>
       c.employments.map(e => ({

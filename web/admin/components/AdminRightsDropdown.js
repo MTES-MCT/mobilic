@@ -18,7 +18,7 @@ export function AdminRightsDropdown({
   const adminStore = useAdminStore();
   const alerts = useSnackbarAlerts();
 
-  const handleChange = async (e) => {
+  const handleChange = async e => {
     const newValue = e.target.value === "true";
     try {
       const apiResponse = await api.graphQlMutate(CHANGE_EMPLOYEE_ROLE, {
@@ -34,7 +34,7 @@ export function AdminRightsDropdown({
             id: employmentId,
             entity: "employments",
             update: {
-              ...employments.find((e) => e.id === employmentId),
+              ...employments.find(e => e.id === employmentId),
               companyId,
               adminStore
             }

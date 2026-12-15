@@ -27,8 +27,11 @@ export function Footer({ withFollow = true }) {
             >
               La Fabrique Numérique de l'Écologie (MTE-MCT)
             </a>{" "}
-            et sponsorisé par la <span style={{ fontWeight: "bold" }}>Direction générale des infrastructures, des
-            transports et des mobilités.</span>
+            et sponsorisé par la{" "}
+            <span style={{ fontWeight: "bold" }}>
+              Direction générale des infrastructures, des transports et des
+              mobilités.
+            </span>
           </>
         }
         operatorLogo={{

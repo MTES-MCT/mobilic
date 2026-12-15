@@ -45,8 +45,8 @@ export const PasswordInput = React.forwardRef(
                     !value && !forceValidation
                       ? "info"
                       : rule.validator(value)
-                      ? "valid"
-                      : "error"
+                        ? "valid"
+                        : "error"
                 };
               })
             : []

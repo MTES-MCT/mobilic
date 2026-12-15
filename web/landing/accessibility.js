@@ -29,7 +29,10 @@ function AccessibilityDeclaration() {
       </p>
       <p>
         Cette déclaration d'accessibilité s'applique au site Mobilic (
-        <Link href="https://mobilic.beta.gouv.fr">https://mobilic.beta.gouv.fr</Link>).
+        <Link href="https://mobilic.beta.gouv.fr">
+          https://mobilic.beta.gouv.fr
+        </Link>
+        ).
       </p>
 
       <h2>État de conformité</h2>
@@ -45,24 +48,23 @@ function AccessibilityDeclaration() {
       </p>
       <p>
         Un audit interne a été mené en février 2025. Cet audit détecte les
-        défauts d'accessibilité les plus évidents à partir d'un échantillon
-        des grilles d'évaluation officielles (grille d'évaluation Pidila,
-        critères et tests du RGAA). Les non-conformités relevées sont listées
-        ci-dessous.
+        défauts d'accessibilité les plus évidents à partir d'un échantillon des
+        grilles d'évaluation officielles (grille d'évaluation Pidila, critères
+        et tests du RGAA). Les non-conformités relevées sont listées ci-dessous.
       </p>
 
       <h2>Contenus non accessibles</h2>
       <p>
-        Les contenus listés ci-dessous ne sont pas accessibles pour les
-        raisons suivantes.
+        Les contenus listés ci-dessous ne sont pas accessibles pour les raisons
+        suivantes.
       </p>
 
       <h3>Non conformité</h3>
       <p>
-        Les non-conformités les plus bloquantes pour les utilisateurs
-        concernent les intitulés de liens et d'actions (critères 6.1, 6.2 et
-        11.9), l'étiquetage des champs de formulaire (critères 11.1, 11.2 et
-        11.5) et la navigation au clavier (critères 12.8 et 12.9).
+        Les non-conformités les plus bloquantes pour les utilisateurs concernent
+        les intitulés de liens et d'actions (critères 6.1, 6.2 et 11.9),
+        l'étiquetage des champs de formulaire (critères 11.1, 11.2 et 11.5) et
+        la navigation au clavier (critères 12.8 et 12.9).
       </p>
 
       <div>
@@ -73,8 +75,8 @@ function AccessibilityDeclaration() {
         <p>
           Sur la page de connexion salarié, les liens « J'ai oublié mon mot de
           passe » et « Je n'ai pas de mot de passe » constituent en réalité un
-          seul lien dont les deux lignes sont séparées par un retour à la
-          ligne porteur de sens.
+          seul lien dont les deux lignes sont séparées par un retour à la ligne
+          porteur de sens.
         </p>
       </div>
 
@@ -88,8 +90,8 @@ function AccessibilityDeclaration() {
           n'ont pas de nom accessible (bouton contenant uniquement une icône
           masquée aux technologies d'assistance). Sur la page d'historique de
           mission, le bouton de téléchargement du détail de mission n'a pas de
-          nom accessible ; les jours de la frise n'ont pas de rôle approprié,
-          si bien que le texte n'est pas correctement regroupé par jour.
+          nom accessible ; les jours de la frise n'ont pas de rôle approprié, si
+          bien que le texte n'est pas correctement regroupé par jour.
         </p>
       </div>
 
@@ -108,15 +110,15 @@ function AccessibilityDeclaration() {
         <p>
           Critère 8.2 :{" "}
           <i>
-            Pour chaque page web, le code source généré est-il valide selon
-            le type de document spécifié ?
+            Pour chaque page web, le code source généré est-il valide selon le
+            type de document spécifié ?
           </i>
         </p>
         <p>
           Le code généré comporte des erreurs de validité : des éléments en
-          ligne contiennent des éléments de type bloc, certains boutons
-          portent des attributs de lien là où un élément de lien serait
-          sémantiquement attendu, et des identifiants sont dupliqués.
+          ligne contiennent des éléments de type bloc, certains boutons portent
+          des attributs de lien là où un élément de lien serait sémantiquement
+          attendu, et des identifiants sont dupliqués.
         </p>
       </div>
 
@@ -129,9 +131,9 @@ function AccessibilityDeclaration() {
           </i>
         </p>
         <p>
-          La hiérarchie des titres présente des ruptures de niveau (sauts
-          dans la hiérarchie) et une structuration pas toujours pertinente.
-          Pages concernées : connexion salarié, historique des missions.
+          La hiérarchie des titres présente des ruptures de niveau (sauts dans
+          la hiérarchie) et une structuration pas toujours pertinente. Pages
+          concernées : connexion salarié, historique des missions.
         </p>
       </div>
 
@@ -139,8 +141,8 @@ function AccessibilityDeclaration() {
         <p>
           Critère 10.1 :{" "}
           <i>
-            Dans le site web, des feuilles de styles sont-elles utilisées
-            pour contrôler la présentation de l'information ?
+            Dans le site web, des feuilles de styles sont-elles utilisées pour
+            contrôler la présentation de l'information ?
           </i>
         </p>
       </div>
@@ -150,8 +152,7 @@ function AccessibilityDeclaration() {
           Critère 10.2 :{" "}
           <i>
             Dans chaque page web, le contenu visible porteur d'information
-            reste-t-il présent lorsque les feuilles de styles sont
-            désactivées ?
+            reste-t-il présent lorsque les feuilles de styles sont désactivées ?
           </i>
         </p>
       </div>
@@ -174,9 +175,9 @@ function AccessibilityDeclaration() {
         <p>
           Critère 10.4 :{" "}
           <i>
-            Dans chaque page web, le texte reste-t-il lisible lorsque la
-            taille des caractères est augmentée jusqu'à 200 %, au moins (hors
-            cas particuliers) ?
+            Dans chaque page web, le texte reste-t-il lisible lorsque la taille
+            des caractères est augmentée jusqu'à 200 %, au moins (hors cas
+            particuliers) ?
           </i>
         </p>
         <p>
@@ -190,15 +191,15 @@ function AccessibilityDeclaration() {
         <p>
           Critère 10.11 :{" "}
           <i>
-            Pour chaque page web, les contenus peuvent-ils être présentés
-            sans avoir recours à un défilement vertical pour une fenêtre
-            ayant une hauteur de 256 px ou à un défilement horizontal pour
-            une fenêtre ayant une largeur de 320 px (hors cas particuliers) ?
+            Pour chaque page web, les contenus peuvent-ils être présentés sans
+            avoir recours à un défilement vertical pour une fenêtre ayant une
+            hauteur de 256 px ou à un défilement horizontal pour une fenêtre
+            ayant une largeur de 320 px (hors cas particuliers) ?
           </i>
         </p>
         <p>
-          Sur la page de connexion, un lien ne peut pas être cliqué car il
-          est recouvert par le bouton de support.
+          Sur la page de connexion, un lien ne peut pas être cliqué car il est
+          recouvert par le bouton de support.
         </p>
       </div>
 
@@ -208,8 +209,8 @@ function AccessibilityDeclaration() {
           <i>Chaque champ de formulaire a-t-il une étiquette ?</i>
         </p>
         <p>
-          Sur la page des saisies à valider, les filtres « Tous les groupes »
-          et « Tous les salariés » n'ont pas d'étiquette associée.
+          Sur la page des saisies à valider, les filtres « Tous les groupes » et
+          « Tous les salariés » n'ont pas d'étiquette associée.
         </p>
       </div>
 
@@ -222,9 +223,9 @@ function AccessibilityDeclaration() {
           </i>
         </p>
         <p>
-          Sur la page de connexion salarié, les astérisques marquant les
-          champs requis ne sont jamais explicitées : aucune mention n'en
-          indique la signification.
+          Sur la page de connexion salarié, les astérisques marquant les champs
+          requis ne sont jamais explicitées : aucune mention n'en indique la
+          signification.
         </p>
       </div>
 
@@ -237,9 +238,9 @@ function AccessibilityDeclaration() {
           </i>
         </p>
         <p>
-          Les groupes de cases à cocher et de boutons radio (par exemple «
-          Qui sont vos coéquipiers ? ») ne sont pas regroupés dans une liste
-          de champs porteuse de sens avec sa légende.
+          Les groupes de cases à cocher et de boutons radio (par exemple « Qui
+          sont vos coéquipiers ? ») ne sont pas regroupés dans une liste de
+          champs porteuse de sens avec sa légende.
         </p>
       </div>
 
@@ -247,18 +248,17 @@ function AccessibilityDeclaration() {
         <p>
           Critère 11.9 :{" "}
           <i>
-            Dans chaque formulaire, l'intitulé de chaque bouton est-il
-            pertinent (hors cas particuliers) ?
+            Dans chaque formulaire, l'intitulé de chaque bouton est-il pertinent
+            (hors cas particuliers) ?
           </i>
         </p>
         <p>
-          Sur la page de connexion salarié, le bouton de connexion est
-          désactivé tant que le formulaire n'est pas rempli, ce qui empêche
-          l'utilisateur d'accéder aux messages d'erreur avant la saisie. Sur
-          la page des saisies à valider, les lignes de mission cliquables
-          contiennent aussi le bouton « Valider », produisant un intitulé peu
-          clair qui regroupe le libellé de la mission et l'action (« Mission
-          … Valider »).
+          Sur la page de connexion salarié, le bouton de connexion est désactivé
+          tant que le formulaire n'est pas rempli, ce qui empêche l'utilisateur
+          d'accéder aux messages d'erreur avant la saisie. Sur la page des
+          saisies à valider, les lignes de mission cliquables contiennent aussi
+          le bouton « Valider », produisant un intitulé peu clair qui regroupe
+          le libellé de la mission et l'action (« Mission … Valider »).
         </p>
       </div>
 
@@ -266,10 +266,10 @@ function AccessibilityDeclaration() {
         <p>
           Critère 12.6 :{" "}
           <i>
-            Les zones de regroupement de contenus présentes dans plusieurs
-            pages web (zones d'en-tête, de navigation principale, de contenu
-            principal, de pied de page et de moteur de recherche)
-            peuvent-elles être atteintes ou évitées ?
+            Les zones de regroupement de contenus présentes dans plusieurs pages
+            web (zones d'en-tête, de navigation principale, de contenu
+            principal, de pied de page et de moteur de recherche) peuvent-elles
+            être atteintes ou évitées ?
           </i>
         </p>
       </div>
@@ -279,14 +279,13 @@ function AccessibilityDeclaration() {
           Critère 12.7 :{" "}
           <i>
             Dans chaque page web, un lien d'évitement ou d'accès rapide à la
-            zone de contenu principal est-il présent (hors cas
-            particuliers) ?
+            zone de contenu principal est-il présent (hors cas particuliers) ?
           </i>
         </p>
         <p>
           Aucun lien d'évitement ou d'accès rapide à la zone de contenu
-          principal n'est présent. Cette non-conformité concerne l'ensemble
-          du service.
+          principal n'est présent. Cette non-conformité concerne l'ensemble du
+          service.
         </p>
       </div>
 
@@ -296,11 +295,11 @@ function AccessibilityDeclaration() {
           <i>Dans chaque page web, l'ordre de tabulation est-il cohérent ?</i>
         </p>
         <p>
-          Sur la page d'accueil, l'ordre de tabulation est incohérent : le
-          menu est sauté lors de la navigation au clavier. Côté gestionnaire,
-          dans le détail d'une mission, lors du passage en édition d'un
-          champ, le focus reste sur le bouton au lieu de revenir sur le champ
-          concerné, qui le précède pourtant dans l'ordre de lecture.
+          Sur la page d'accueil, l'ordre de tabulation est incohérent : le menu
+          est sauté lors de la navigation au clavier. Côté gestionnaire, dans le
+          détail d'une mission, lors du passage en édition d'un champ, le focus
+          reste sur le bouton au lieu de revenir sur le champ concerné, qui le
+          précède pourtant dans l'ordre de lecture.
         </p>
       </div>
 
@@ -308,13 +307,13 @@ function AccessibilityDeclaration() {
         <p>
           Critère 12.9 :{" "}
           <i>
-            Dans chaque page web, la navigation ne doit pas contenir de piège
-            au clavier. Cette règle est-elle respectée ?
+            Dans chaque page web, la navigation ne doit pas contenir de piège au
+            clavier. Cette règle est-elle respectée ?
           </i>
         </p>
         <p>
-          Sur la page de création de mission salarié, le focus est perdu lors
-          de la sélection d'un lieu dans la liste déroulante.
+          Sur la page de création de mission salarié, le focus est perdu lors de
+          la sélection d'un lieu dans la liste déroulante.
         </p>
       </div>
 
@@ -382,13 +381,14 @@ function AccessibilityDeclaration() {
       <p>
         Vous avez signalé au responsable du site internet un défaut
         d'accessibilité qui vous empêche d'accéder à un contenu ou à un des
-        services du portail et vous n'avez pas obtenu de réponse
-        satisfaisante.
+        services du portail et vous n'avez pas obtenu de réponse satisfaisante.
       </p>
       <ul>
         <li>
           Écrire un message au{" "}
-          <Link href="https://www.defenseurdesdroits.fr/nous-contacter-355">Défenseur des droits</Link>
+          <Link href="https://www.defenseurdesdroits.fr/nous-contacter-355">
+            Défenseur des droits
+          </Link>
         </li>
         <li>
           Contacter{" "}

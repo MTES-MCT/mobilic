@@ -9,13 +9,17 @@ export function AccordionActions({ open, onDelete }) {
         {open ? (
           <div
             className="fr-icon-arrow-up-s-line fr-icon--sm"
-            style={{ color: fr.colors.decisions.text.actionHigh.blueFrance.default }}
+            style={{
+              color: fr.colors.decisions.text.actionHigh.blueFrance.default
+            }}
             aria-hidden="true"
           />
         ) : (
           <div
             className="fr-icon-arrow-down-s-line fr-icon--sm"
-            style={{ color: fr.colors.decisions.text.actionHigh.blueFrance.default }}
+            style={{
+              color: fr.colors.decisions.text.actionHigh.blueFrance.default
+            }}
             aria-hidden="true"
           />
         )}

@@ -6,14 +6,14 @@ import { useSnackbarAlerts } from "../../common/Snackbar";
 import { loadTeamsData } from "../utils/teams";
 
 export const useEnsureTeams = () => {
-    const adminStore = useAdminStore();
-    const alerts = useSnackbarAlerts();
-    const api = useApi();
-    const withLoadingScreen = useLoadingScreen();
+  const adminStore = useAdminStore();
+  const alerts = useSnackbarAlerts();
+  const api = useApi();
+  const withLoadingScreen = useLoadingScreen();
 
-    React.useEffect(() => {
+  React.useEffect(() => {
     if (adminStore.companyId && !adminStore.areTeamsLoaded) {
-        loadTeamsData({ adminStore, alerts, api, withLoadingScreen });
+      loadTeamsData({ adminStore, alerts, api, withLoadingScreen });
     }
-    }, [adminStore.companyId]);
-}
+  }, [adminStore.companyId]);
+};

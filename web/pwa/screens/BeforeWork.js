@@ -122,7 +122,7 @@ export function BeforeWork({ openHistory, missions }) {
   const userId = store.userId();
   const userInfo = store.userInfo();
 
-  const { onEnterNewMissionFunnel } = useNewMissionFunnel(); 
+  const { onEnterNewMissionFunnel } = useNewMissionFunnel();
   const onEnterNewHolidayFunnel = () => openHolidaysModal();
 
   const classes = useStyles();
@@ -176,9 +176,7 @@ export function BeforeWork({ openHistory, missions }) {
         )}
         {shouldShowRealTimeEntryWarning && (
           <Box sx={{ gridArea: "1 / 1", zIndex: 1 }}>
-            <WarningRealTimeEntry
-              dismissKey={`${userId}-${lastMission?.id}`}
-            />
+            <WarningRealTimeEntry dismissKey={`${userId}-${lastMission?.id}`} />
           </Box>
         )}
       </Box>
@@ -298,8 +296,9 @@ function MissionItem({ mission, openHistory }) {
         </Avatar>
       </ListItemAvatar>
       <ListItemText
-        primary={`Mission ${mission.name ||
-          `du ${prettyFormatDay(mission.startTime)}`}`}
+        primary={`Mission ${
+          mission.name || `du ${prettyFormatDay(mission.startTime)}`
+        }`}
         primaryTypographyProps={{ className: classes.missionName }}
         secondary={`${formatTimeOfDay(mission.startTime)} - ${formatTimeOfDay(
           mission.endTime

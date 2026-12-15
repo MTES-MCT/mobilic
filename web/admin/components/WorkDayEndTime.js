@@ -7,7 +7,7 @@ import Tooltip from "@mui/material/Tooltip";
 import { useMatomo } from "@datapunt/matomo-tracker-react";
 import { OPEN_MISSION_DRAWER_WITH_ACTIVITY_TOO_LONG } from "common/utils/matomoTags";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   warningText: {
     color: theme.palette.warning.main,
     fontWeight: "bold"
@@ -36,7 +36,7 @@ export function WorkDayEndTime({ endTime, dayAggregate, openMission }) {
     <Link
       key={lastMissionId()}
       to="#"
-      onClick={(e) => {
+      onClick={e => {
         e.stopPropagation();
         trackEvent(OPEN_MISSION_DRAWER_WITH_ACTIVITY_TOO_LONG);
         openMission(lastMissionId());

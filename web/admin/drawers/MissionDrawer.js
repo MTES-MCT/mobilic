@@ -27,7 +27,7 @@ export function MissionDrawerContextProvider({
   const adminStore = useAdminStore();
   const { trackEvent } = useMatomo();
 
-  const handleCloseTab = (ev) => {
+  const handleCloseTab = ev => {
     if (
       adminStore.virtualActivities.length > 0 ||
       adminStore.virtualExpenditureActions.length > 0

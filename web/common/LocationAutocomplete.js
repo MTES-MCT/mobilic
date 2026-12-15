@@ -7,18 +7,18 @@ import { MandatorySuffix } from "./forms/MandatorySuffix";
 import { GEOPLATEFORME_MAX_RESPONSES } from "./utils/geoplateforme";
 import { useGeoplateforme } from "./utils/useGeoplateforme";
 
-const mapMunicipalityResults = (results) => {
+const mapMunicipalityResults = results => {
   const municipalityMap = new Map();
-  
+
   results.forEach(result => {
     const city = result.names?.[0];
     const postcode = result.zipcode;
     const uniqueKey = postcode || city;
-    
+
     if (city && !municipalityMap.has(uniqueKey)) {
       municipalityMap.set(uniqueKey, {
         name: city,
-        label: `${city}${postcode ? ` (${postcode})` : ''}`
+        label: `${city}${postcode ? ` (${postcode})` : ""}`
       });
     }
   });
@@ -28,18 +28,18 @@ const mapMunicipalityResults = (results) => {
 
 const mapLocationResults = (results, communePostcode = null) => {
   if (!results || !Array.isArray(results)) return [];
-  
+
   const uniqueResults = new Map();
-  
-  results.forEach((result) => {
+
+  results.forEach(result => {
     if (communePostcode && result.zipcode !== communePostcode) {
       return;
     }
-    
+
     const name = result.names?.[0] || result.street || result.fulltext || "";
     const isPOI = result.poiType && result.poiType.length > 0;
     const fulltext = result.fulltext || name;
-    
+
     if (!uniqueResults.has(fulltext)) {
       uniqueResults.set(fulltext, {
         type: isPOI ? "poi" : "address",
@@ -49,7 +49,7 @@ const mapLocationResults = (results, communePostcode = null) => {
       });
     }
   });
-  
+
   return Array.from(uniqueResults.values());
 };
 
@@ -100,14 +100,16 @@ function GeoplateformeAutocomplete({
   }, [departmentCode, JSON.stringify(apiParams)]);
 
   const searchQuery = React.useMemo(() => {
-    return searchQueryTransform ? searchQueryTransform(debouncedInputValue) : debouncedInputValue;
+    return searchQueryTransform
+      ? searchQueryTransform(debouncedInputValue)
+      : debouncedInputValue;
   }, [debouncedInputValue, searchQueryTransform]);
 
   const { options, loading } = useGeoplateforme({
     endpoint: "completion",
     inputValue: searchQuery,
     params,
-    resultMapper: (json) => {
+    resultMapper: json => {
       const results = json.results || [];
       return resultMapper(results);
     },
@@ -119,7 +121,7 @@ function GeoplateformeAutocomplete({
       <Typography
         mb={0.5}
         className={
-          (error || (showErrors && required && !value))
+          error || (showErrors && required && !value)
             ? "fr-label--error"
             : "fr-label"
         }
@@ -176,12 +178,15 @@ export function MunicipalityAutocomplete({
   showErrors = false,
   error = false
 }) {
-  const apiParams = React.useMemo(() => ({ 
-    type: "PositionOfInterest", 
-    poiType: "administratif" 
-  }), []);
+  const apiParams = React.useMemo(
+    () => ({
+      type: "PositionOfInterest",
+      poiType: "administratif"
+    }),
+    []
+  );
 
-  const getOptionLabelFn = React.useCallback((option) => {
+  const getOptionLabelFn = React.useCallback(option => {
     if (typeof option === "string") return option;
     return option.label || option.name || "";
   }, []);
@@ -223,7 +228,7 @@ export function LocationAutocomplete({
   }, [commune]);
 
   const apiParams = React.useMemo(() => {
-    const params = { 
+    const params = {
       type: "StreetAddress,PositionOfInterest",
       limit: "15"
     };
@@ -233,21 +238,26 @@ export function LocationAutocomplete({
     return params;
   }, [communePostcode]);
 
-  const getSearchQuery = React.useCallback((input) => {
-    if (!input) return "";
-    if (!commune) return input;
-    const communeName = commune.replace(/ ?\(\d{5}\)$/, "");
-    return `${input} ${communeName}`;
-  }, [commune]);
+  const getSearchQuery = React.useCallback(
+    input => {
+      if (!input) return "";
+      if (!commune) return input;
+      const communeName = commune.replace(/ ?\(\d{5}\)$/, "");
+      return `${input} ${communeName}`;
+    },
+    [commune]
+  );
 
-  const getOptionLabelFn = React.useCallback((option) => {
+  const getOptionLabelFn = React.useCallback(option => {
     if (typeof option === "string") return option;
     return option.fullLabel || option.label || option.name || "";
   }, []);
 
-  const groupByFn = React.useCallback((option) => {
+  const groupByFn = React.useCallback(option => {
     if (typeof option === "string") return undefined;
-    return option.type === "PositionOfInterest" ? "Points d'intérêt" : "Adresses";
+    return option.type === "PositionOfInterest"
+      ? "Points d'intérêt"
+      : "Adresses";
   }, []);
 
   return (
@@ -256,7 +266,7 @@ export function LocationAutocomplete({
       onChange={onChange}
       departmentCode={departmentCode}
       apiParams={apiParams}
-      resultMapper={(results) => mapLocationResults(results, communePostcode)}
+      resultMapper={results => mapLocationResults(results, communePostcode)}
       label={label}
       required={required}
       disabled={disabled}

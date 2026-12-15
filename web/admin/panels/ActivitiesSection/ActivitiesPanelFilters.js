@@ -11,7 +11,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { ADMIN_ACTIONS } from "../../store/reducers/root";
 import {
   getUsersToSelectFromTeamSelection,
-  unselectAndGetAllTeams,
+  unselectAndGetAllTeams
 } from "../../store/reducers/team";
 import { useAdminStore, useAdminCompanies } from "../../store/store";
 import { useModals } from "common/utils/modals";
@@ -19,7 +19,7 @@ import {
   ACTIVITY_FILTER_MAX_DATE,
   ACTIVITY_FILTER_MIN_DATE,
   ADMIN_EXPORT_EXCEL,
-  ADMIN_EXPORT_C1B,
+  ADMIN_EXPORT_C1B
 } from "common/utils/matomoTags";
 import { EmployeeFilter } from "../../components/EmployeeFilter";
 import { TeamFilter } from "../../components/TeamFilter";
@@ -29,23 +29,23 @@ import { useGetUsersSinceDate } from "../../../common/hooks/useGetUsersSinceDate
 import { isoFormatLocalDate, startOfDayAsDate } from "common/utils/time";
 import { addDays } from "date-fns";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(theme => ({
   filterGrid: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     flexWrap: "nowrap",
     gap: theme.spacing(2),
-    flexShrink: 0,
+    flexShrink: 0
   },
   datePickerSection: {
     display: "flex",
     alignItems: "center",
-    gap: theme.spacing(2),
-  },
+    gap: theme.spacing(2)
+  }
 }));
 
-const ActivitiesPanelFilters = (props) => {
+const ActivitiesPanelFilters = props => {
   const {
     teams,
     users,
@@ -56,7 +56,7 @@ const ActivitiesPanelFilters = (props) => {
     maxDate,
     setMaxDate,
     dateRangeError,
-    companies,
+    companies
   } = props;
 
   const [exportMenuAnchorEl, setExportMenuAnchorEl] = React.useState(null);
@@ -68,17 +68,17 @@ const ActivitiesPanelFilters = (props) => {
   const { getUsersSinceDate } = useGetUsersSinceDate();
   const [, company] = useAdminCompanies();
 
-  const datePickerAriaText = (label) => ({
+  const datePickerAriaText = label => ({
     openDatePickerDialogue: (value, utils) =>
       value && utils.isValid(value)
         ? `${label}, ${utils.format(value, "fullDate")}`
-        : label,
+        : label
   });
 
   const dsfrTextFieldSlotProps = (
     id,
     label,
-    { hideHelperTextVisually = false } = {},
+    { hideHelperTextVisually = false } = {}
   ) => ({
     id,
     label,
@@ -88,31 +88,31 @@ const ActivitiesPanelFilters = (props) => {
     helperText: dateRangeError,
     sx: {
       "& .MuiFormLabel-asterisk": {
-        display: "none",
-      },
+        display: "none"
+      }
     },
     InputProps: {
       disableUnderline: true,
       sx: {
         padding: 0,
         "&.MuiInputBase-formControl": {
-          marginTop: 0,
+          marginTop: 0
         },
         "& .MuiInputBase-input": {
-          fontFamily: "inherit",
-        },
-      },
+          fontFamily: "inherit"
+        }
+      }
     },
     inputProps: {
-      className: "fr-input",
+      className: "fr-input"
     },
     InputLabelProps: {
       shrink: true,
-      className: "fr-sr-only",
+      className: "fr-sr-only"
     },
     FormHelperTextProps: hideHelperTextVisually
       ? {
-          className: "fr-sr-only",
+          className: "fr-sr-only"
         }
       : {
           className: "fr-error-text",
@@ -123,28 +123,28 @@ const ActivitiesPanelFilters = (props) => {
             color: "error.main",
             fontSize: "0.75rem",
             margin: 0,
-            whiteSpace: "nowrap",
-          },
-        },
+            whiteSpace: "nowrap"
+          }
+        }
   });
 
   const today = new Date();
   // 1-year limit to avoid performance issues
   const maxAllowedEndDate = minDate ? addDays(new Date(minDate), 365) : today;
 
-  const handleTeamFilterChange = (newTeams) => {
+  const handleTeamFilterChange = newTeams => {
     const usersToSelect = getUsersToSelectFromTeamSelection(newTeams, users);
     adminStore.dispatch({
       type: ADMIN_ACTIONS.updateActivitiesFilters,
-      payload: { teams: newTeams, users: usersToSelect },
+      payload: { teams: newTeams, users: usersToSelect }
     });
   };
 
-  const handleUserFilterChange = (newUsers) => {
+  const handleUserFilterChange = newUsers => {
     const unselectedTeams = unselectAndGetAllTeams(teams);
     adminStore.dispatch({
       type: ADMIN_ACTIONS.updateActivitiesFilters,
-      payload: { teams: unselectedTeams, users: newUsers },
+      payload: { teams: unselectedTeams, users: newUsers }
     });
   };
 
@@ -173,7 +173,7 @@ const ActivitiesPanelFilters = (props) => {
         Du
         <MobileDatePicker
           value={new Date(minDate)}
-          onAccept={(val) => {
+          onAccept={val => {
             trackEvent(ACTIVITY_FILTER_MIN_DATE);
             setMinDate(isoFormatLocalDate(val));
           }}
@@ -183,8 +183,8 @@ const ActivitiesPanelFilters = (props) => {
             textField: dsfrTextFieldSlotProps(
               "activities-min-date",
               "Du (date de début)",
-              { hideHelperTextVisually: true },
-            ),
+              { hideHelperTextVisually: true }
+            )
           }}
         />
       </div>
@@ -196,7 +196,7 @@ const ActivitiesPanelFilters = (props) => {
         au
         <MobileDatePicker
           value={new Date(maxDate)}
-          onAccept={(val) => {
+          onAccept={val => {
             trackEvent(ACTIVITY_FILTER_MAX_DATE);
             setMaxDate(isoFormatLocalDate(val));
           }}
@@ -205,14 +205,14 @@ const ActivitiesPanelFilters = (props) => {
           slotProps={{
             textField: dsfrTextFieldSlotProps(
               "activities-max-date",
-              "Au (date de fin)",
-            ),
+              "Au (date de fin)"
+            )
           }}
         />
       </div>
       <div>
         <Button
-          onClick={(e) => setExportMenuAnchorEl(e.currentTarget)}
+          onClick={e => setExportMenuAnchorEl(e.currentTarget)}
           size="medium"
         >
           Exporter
@@ -236,7 +236,7 @@ const ActivitiesPanelFilters = (props) => {
                 defaultMaxDate: maxDate
                   ? new Date(maxDate)
                   : startOfDayAsDate(new Date()),
-                getUsersSinceDate,
+                getUsersSinceDate
               });
             }}
           >
@@ -258,7 +258,7 @@ const ActivitiesPanelFilters = (props) => {
                 defaultMaxDate: maxDate
                   ? new Date(maxDate)
                   : startOfDayAsDate(new Date()),
-                getUsersSinceDate,
+                getUsersSinceDate
               });
             }}
           >

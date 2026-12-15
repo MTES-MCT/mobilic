@@ -59,8 +59,7 @@ export function AdminObservationCard({ comment, onDelete }) {
   const modals = useModals();
 
   const canDelete =
-    onDelete &&
-    (comment.submitter?.id ?? store.userId()) === store.userId();
+    onDelete && (comment.submitter?.id ?? store.userId()) === store.userId();
 
   return (
     <Box className={classes.container}>

@@ -73,11 +73,11 @@ export const DEFINITIONS = {
           shortLabel
         />{" "}
         du Code du travail et{" "}
-         <RegulationLegalArticleLink
+        <RegulationLegalArticleLink
           article={LEGAL_ARTICLES.calendarWeekTransportRules}
           shortLabel
-        />
-        {" "}du Code des transports).
+        />{" "}
+        du Code des transports).
       </span>
     )
   }

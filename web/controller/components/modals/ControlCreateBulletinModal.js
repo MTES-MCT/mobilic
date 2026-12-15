@@ -7,7 +7,7 @@ export default function ControlCreateBulletinModal({
   handleClose,
   handleCreate,
   handleCloseControl,
-  askCompanyEmail = false,
+  askCompanyEmail = false
 }) {
   return (
     <Modal
@@ -24,8 +24,8 @@ export default function ControlCreateBulletinModal({
             </strong>
           </p>
           <p>
-            Vous pourrez l’envoyer à l’entreprise de manière dématérialisée.
-            La création comme l’envoi peuvent aussi être réalisés a posteriori.
+            Vous pourrez l’envoyer à l’entreprise de manière dématérialisée. La
+            création comme l’envoi peuvent aussi être réalisés a posteriori.
           </p>
           {askCompanyEmail && (
             <p>Pensez à demander l’adresse e-mail de l’entreprise.</p>

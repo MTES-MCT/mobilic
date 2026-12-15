@@ -17,7 +17,7 @@ export const GEOPLATEFORME_MAX_RESPONSES = "15";
 /**
  * Check if input is long enough to trigger a search
  */
-export const isInputSearchable = (input) =>
+export const isInputSearchable = input =>
   input?.trim()?.length >= GEOPLATEFORME_MIN_SEARCHABLE_CHARACTER;
 
 /**
@@ -28,18 +28,18 @@ export const isInputSearchable = (input) =>
  * @param {function} [resultExtractor] - Optional function to extract results from response
  */
 export const fetchGeoplateforme = throttle(
-  (endpoint, queryArgs, callback, resultExtractor = (json) => json) => {
+  (endpoint, queryArgs, callback, resultExtractor = json => json) => {
     const url = `${GEOPLATEFORME_API_BASE_URL}/${endpoint}/?${queryArgs.toString()}`;
 
     fetch(url)
       .then(
-        (response) => response.json(),
-        (err) => {
+        response => response.json(),
+        err => {
           captureSentryException(err);
           return null;
         }
       )
-      .then((json) => {
+      .then(json => {
         if (json) {
           callback(resultExtractor(json));
         } else {
@@ -49,4 +49,3 @@ export const fetchGeoplateforme = throttle(
   },
   GEOPLATEFORME_THROTTLE_MS
 );
-

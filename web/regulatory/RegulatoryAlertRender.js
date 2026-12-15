@@ -3,7 +3,7 @@ import { SimplerRegulationCheck } from "../pwa/components/SimplerRegulationCheck
 
 export const renderRegulationCheck = (
   regulationCheck,
-  employeeView = false,
+  employeeView = false
 ) => (
   <SimplerRegulationCheck
     key={regulationCheck.type}
