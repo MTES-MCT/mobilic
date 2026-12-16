@@ -598,6 +598,7 @@ export default function ActivityRevisionOrCreationModal({
                 value={userComment}
                 onChange={setUserComment}
                 required={motifRequired}
+                isCreation={isCreation}
               />
             </Box>
           )}
