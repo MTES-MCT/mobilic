@@ -4,15 +4,20 @@ import { MOTIFS, MOTIF_TECHNICAL_MALFUNCTION } from "common/utils/motifs";
 import { MandatorySuffix } from "./forms/MandatorySuffix";
 import Notice from "./Notice";
 
-export default function MotifSelect({ value, onChange, required = false }) {
+export default function MotifSelect({
+  value,
+  onChange,
+  required = false,
+  isCreation = true
+}) {
+  const title = isCreation ? "Motif de l'ajout" : "Motif de la modification";
   const isTechnicalMalfunction = value === MOTIF_TECHNICAL_MALFUNCTION;
-
   return (
     <>
       <Select
         label={
           <>
-            Motif de l'ajout
+            {title}
             {required && <MandatorySuffix />}
           </>
         }
