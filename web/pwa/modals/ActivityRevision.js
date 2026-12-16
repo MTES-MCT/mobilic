@@ -593,7 +593,7 @@ export default function ActivityRevisionOrCreationModal({
             </Box>
           )}
           {!skipMotif && (
-            <Box py={4}>
+            <Box mt={1}>
               <MotifSelect
                 value={userComment}
                 onChange={setUserComment}
