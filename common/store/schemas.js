@@ -24,6 +24,10 @@ export const LOCAL_STORAGE_SCHEMA = {
   lastSelectedCompanyId: {
     deserialize: value => (value ? Number.parseInt(value) : value),
     serialize: String.serialize
+  },
+  organizationalUnitModalDismissed: {
+    deserialize: value => value === "true",
+    serialize: value => (value ? "true" : "false")
   }
 };
 
