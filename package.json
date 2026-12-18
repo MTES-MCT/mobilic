@@ -113,7 +113,6 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
     "lint": "NODE_ENV=development eslint --config eslint.config.mjs --ext .js,.jsx ./",
-    "prepare": "husky",
     "commitlint": "commitlint --edit"
   },
   "engines": {
