@@ -159,6 +159,10 @@ Il utilise donc les technologies suivantes :
 - `scripts` qui contient les scripts create-react-app, notamment `start`et `build`
 - `web` qui contient le JS des différents outils (PWA, dashboard, contrôle, landing, ...)
 
+## Sécurité
+
+Si vous détectez un problème de sécurité, merci de ne pas ouvrir d'issue publique et de nous contacter à [admin@mobilic.beta.gouv.fr](mailto:admin@mobilic.beta.gouv.fr). Voir [SECURITY.md](./SECURITY.md) pour plus de détails.
+
 ## Licence
 
 [Licence MIT](./LICENSE.txt)
