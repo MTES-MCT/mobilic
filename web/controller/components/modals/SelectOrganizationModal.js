@@ -81,6 +81,7 @@ export default function SelectOrganizationModal({ open }) {
           </p>
           <Select
             label="Service de rattachement"
+            required
             nativeSelectProps={{
               onChange: (e) => {
                 setSelectedId(e.target.value);

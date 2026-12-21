@@ -283,10 +283,6 @@ export const ORGANIZATIONAL_UNIT_CONTACT_CANDIDATES_QUERY = gql`
     organizationalUnitContactCandidates {
       id
       organizationalUnit
-      address
-      phoneNumber
-      email
-      score
     }
   }
 `;
