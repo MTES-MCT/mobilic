@@ -1,7 +1,7 @@
 name: Lier la PR à Trello
 on:
   pull_request:
-    types: [opened, edited]
+    types: [opened, edited, closed, reopened]
 
 permissions: {}
 
@@ -15,22 +15,32 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_MERGED: ${{ github.event.pull_request.merged }}
+          PR_STATE: ${{ github.event.pull_request.state }}
           KEY: ${{ secrets.TRELLO_KEY }}
           TOKEN: ${{ secrets.TRELLO_TOKEN }}
         run: |
           API="https://api.trello.com/1/cards"
           AUTH="key=$KEY&token=$TOKEN"
+          NAME="Front - $PR_TITLE"
+          if [ "$PR_MERGED" = "true" ]; then NAME="Fusionnée - $NAME"
+          elif [ "$PR_STATE" = "closed" ]; then NAME="Fermée - $NAME"; fi
           CARDS=$(printf '%s' "$PR_BODY" | { grep -oE 'trello\.com/c/[A-Za-z0-9]+' || true; } | cut -d/ -f3 | sort -u)
           [ -n "$CARDS" ] || echo "::notice::Aucune carte Trello dans le corps de la PR"
           for CARD in $CARDS; do
             echo "Carte : $CARD"
-            if curl -sS "$API/$CARD/attachments?$AUTH" \
-                | jq -e --arg u "$PR_URL" 'any(.[]; .url == $u)' >/dev/null 2>&1; then
-              echo "Déjà liée"; continue
+            EXISTING=$(curl -sS "$API/$CARD/attachments?$AUTH" \
+              | jq -c --arg u "$PR_URL" '[.[] | select(.url == $u)]' 2>/dev/null || echo '[]')
+            if printf '%s' "$EXISTING" | jq -e --arg n "$NAME" 'any(.[]; .name == $n)' >/dev/null; then
+              echo "Déjà liée et à jour"; continue
             fi
+            for ID in $(printf '%s' "$EXISTING" | jq -r '.[].id'); do
+              echo "Remplacement de l'ancienne pièce jointe $ID"
+              curl -sS -o /dev/null -X DELETE "$API/$CARD/attachments/$ID?$AUTH"
+            done
             CODE=$(curl -sS -o resp.txt -w '%{http_code}' -X POST \
               --data-urlencode "url=$PR_URL" \
-              --data-urlencode "name=PR : $PR_TITLE" \
+              --data-urlencode "name=$NAME" \
               "$API/$CARD/attachments?$AUTH")
             echo "HTTP $CODE : $(cat resp.txt)"
             [ "$CODE" -lt 300 ] || exit 1
