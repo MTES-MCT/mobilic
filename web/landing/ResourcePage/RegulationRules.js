@@ -44,12 +44,12 @@ export const REGULATION_RULES = {
           <Emphasis>supérieure à 13 heures ou à 12 heures</Emphasis>.
         </p>
         <p>
-          En TRM comme en TRV (lignes régulières et occasionnelles), l'amplitude est
-          limitée à <Emphasis>14 heures</Emphasis> en équipage simple, car le salarié
-          doit bénéficier d'au moins <Emphasis>10 heures</Emphasis> consécutives de
-          repos quotidien sur toute période de 24 heures. En <Emphasis>déménagement
-          </Emphasis>, cette limite est portée à <Emphasis>18 heures
-          en double équipage</Emphasis>.
+          En TRM comme en TRV (lignes régulières et occasionnelles), l'amplitude
+          est limitée à <Emphasis>14 heures</Emphasis> en équipage simple, car
+          le salarié doit bénéficier d'au moins <Emphasis>10 heures</Emphasis>{" "}
+          consécutives de repos quotidien sur toute période de 24 heures. En{" "}
+          <Emphasis>déménagement</Emphasis>, cette limite est portée à{" "}
+          <Emphasis whiteSpace="normal">18 heures en double équipage</Emphasis>.
         </p>
         <p>
           En T3P (taxi, VTC) et LOTI, l'amplitude est quant à elle limitée à{" "}
