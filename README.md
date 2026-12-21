@@ -2,7 +2,7 @@
 
 **Simplifier le suivi du temps de travail dans le transport routier léger pour lutter contre le travail illégal**
 
-> Review apps (déploiement d'une PR sur Scalingo) : voir [`docs/review-apps.md`](../mobilic-api/docs/review-apps.md) dans le repo back.
+> Review apps (déploiement d'une PR sur Scalingo, via le script `.scripts/review-app.sh` à lancer en local) : voir [`docs/review-apps.md`](https://github.com/MTES-MCT/mobilic-api/blob/master/docs/review-apps.md) dans le repo back.
 
 <img height="100px" style="margin-right: 20px" src="./common/assets/images/mobilic-logo-with-text.svg" alt="mobilic-logo"></img>
 
