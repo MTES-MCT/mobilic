@@ -1,4 +1,4 @@
-const VALID_EMAIL_RE = /^[a-z0-9._+-]+[@][a-z0-9-]+(\.[a-z0-9-]+)+$/;
+const VALID_EMAIL_RE = /^[a-z0-9._+'-]+[@][a-z0-9-]+(\.[a-z0-9-]+)+$/;
 
 export function validateCleanEmailString(cleanString) {
   return VALID_EMAIL_RE.test(cleanString);
