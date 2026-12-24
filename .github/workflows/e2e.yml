@@ -57,6 +57,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Générer les assets DSFR (CSS, polices, icônes)
+        run: |
+          NODE_ENV=production pnpm exec react-dsfr copy-static-assets
+          pnpm exec react-dsfr update-icons
+
       - run: pnpm exec playwright install --with-deps chromium
 
       - name: Lancer les tests E2E
