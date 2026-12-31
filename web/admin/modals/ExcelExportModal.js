@@ -55,7 +55,7 @@ export default function ExcelExportModal({
   const [teams, setTeams] = React.useState(initialTeams);
 
   const [isEnabledDownload, setIsEnabledDownload] = React.useState(true);
-  const [consolidatedFile, setConsolidatedFile] = React.useState(true);
+  const [oneFileByEmployee, setOneFileByEmployee] = React.useState(false);
   const [controlFormat, setControlFormat] = React.useState(false);
   const [exportValidation, setExportValidation] = React.useState(null);
 
@@ -79,7 +79,7 @@ export default function ExcelExportModal({
   React.useEffect(() => {
     setMinDate(defaultMinDate);
     setMaxDate(defaultMaxDate);
-    setConsolidatedFile(true);
+    setOneFileByEmployee(false);
     setControlFormat(false);
   }, [open]);
 
@@ -107,11 +107,12 @@ export default function ExcelExportModal({
     const validation = validateExportParams({
       numUsers: numUsers,
       minDate: minDate,
-      maxDate: maxDate
+      maxDate: maxDate,
+      oneFileByEmployee: oneFileByEmployee
     });
-    
+
     setExportValidation(validation);
-  }, [minDate, maxDate, users, selectedCompany]);
+  }, [minDate, maxDate, users, selectedCompany, oneFileByEmployee]);
 
   const classes = modalStyles();
 
@@ -264,6 +265,22 @@ export default function ExcelExportModal({
             />
           )}
           
+          {exportValidation?.canChoosePerEmployeeFullPeriod && (
+            <Checkbox
+              className={classes.subtitle}
+              options={[
+                {
+                  label: "Télécharger un fichier par salarié",
+                  hintText: "Chaque fichier contiendra les données d'un salarié sur toute la période sélectionnée.",
+                  nativeInputProps: {
+                    checked: oneFileByEmployee,
+                    onChange: (e) => setOneFileByEmployee(e.target.checked)
+                  }
+                }
+              ]}
+            />
+          )}
+
           {exportValidation?.canChooseConsolidated && (
             <Checkbox
               className={classes.subtitle}
@@ -271,8 +288,8 @@ export default function ExcelExportModal({
                 {
                   label: "Télécharger un fichier unique avec les données de l'ensemble de mes salariés",
                   nativeInputProps: {
-                    checked: consolidatedFile,
-                    onChange: (e) => setConsolidatedFile(e.target.checked)
+                    checked: !oneFileByEmployee,
+                    onChange: (e) => setOneFileByEmployee(!e.target.checked)
                   }
                 }
               ]}
@@ -289,7 +306,7 @@ export default function ExcelExportModal({
                 let selectedUsers = users.filter((u) => u.selected);
                 const options = {
                   company_ids: [selectedCompany.id],
-                  one_file_by_employee: !consolidatedFile,
+                  one_file_by_employee: oneFileByEmployee,
                   control_format: controlFormat
                 };
                 if (selectedUsers.length > 0)

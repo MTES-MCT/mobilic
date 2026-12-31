@@ -7,15 +7,34 @@ export function calculateDaysBetween(minDate, maxDate) {
   return diffDays + 1;
 }
 
-export function validateExportParams({ numUsers, minDate, maxDate }) {
+export function validateExportParams({
+  numUsers,
+  minDate,
+  maxDate,
+  oneFileByEmployee = false
+}) {
   if (!minDate || !maxDate || numUsers === 0) {
     return {
       message: null,
-      canChooseConsolidated: false
+      canChooseConsolidated: false,
+      canChoosePerEmployeeFullPeriod: false
     };
   }
 
   const numDays = calculateDaysBetween(minDate, maxDate);
+  const canChoosePerEmployeeFullPeriod = numDays > 31 || numUsers > 100;
+
+  if (oneFileByEmployee && canChoosePerEmployeeFullPeriod) {
+    return {
+      message: (
+        <>
+          Vous recevrez <b>un fichier par salarié pour toute la période sélectionnée.</b>
+        </>
+      ),
+      canChooseConsolidated: false,
+      canChoosePerEmployeeFullPeriod: true
+    };
+  }
 
   // Case 1: >= 365 days → 1 file per year per employee
   if (numDays >= 365) {
@@ -27,7 +46,8 @@ export function validateExportParams({ numUsers, minDate, maxDate }) {
           tranche de 365 jours et par salarié.</b>
         </>
       ),
-      canChooseConsolidated: false
+      canChooseConsolidated: false,
+      canChoosePerEmployeeFullPeriod
     };
   }
 
@@ -49,7 +69,8 @@ export function validateExportParams({ numUsers, minDate, maxDate }) {
     
     return {
       message: message,
-      canChooseConsolidated: false
+      canChooseConsolidated: false,
+      canChoosePerEmployeeFullPeriod
     };
   }
 
@@ -63,13 +84,15 @@ export function validateExportParams({ numUsers, minDate, maxDate }) {
           tranche de 100 salariés.</b>
         </>
       ),
-      canChooseConsolidated: false
+      canChooseConsolidated: false,
+      canChoosePerEmployeeFullPeriod
     };
   }
 
   // Case 4: < 365 days AND < 31 days AND < 100 employees → consolidated OR individual file choice
   return {
     message: null,
-    canChooseConsolidated: true
+    canChooseConsolidated: true,
+    canChoosePerEmployeeFullPeriod
   };
 }
